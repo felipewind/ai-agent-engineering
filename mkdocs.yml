@@ -4,9 +4,45 @@ repo_url: https://github.com/felipewind/ai-agent-engineering
 theme:
   name: material
   palette:
-    primary: indigo
-  features: [navigation.sections]
+    - scheme: default
+      primary: custom
+      accent: light blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: light blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
 extra_css: [assets/css/theme.css]
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 plugins:
   - search
   - i18n:
@@ -25,9 +61,11 @@ plugins:
             "A2A: Basics": "A2A: Básico"
             "A2A: Intermediate": "A2A: Intermediário"
             "A2A: Advanced": "A2A: Avançado"
+            "Learning path": "Trilha de aprendizado"
             "Workflow vs. AI Agent": "Workflow com IA vs. Agente de IA"
 nav:
   - Home: index.md
+  - Learning path: learning-path.md
   - Tips:
       - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
   - Protocols:
