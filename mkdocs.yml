@@ -21,9 +21,17 @@ plugins:
           build: true
           nav_translations:
             Tips: Dicas
+            Protocols: Protocolos
+            "A2A: Basics": "A2A: Básico"
+            "A2A: Intermediate": "A2A: Intermediário"
+            "A2A: Advanced": "A2A: Avançado"
             "Workflow vs. AI Agent": "Workflow com IA vs. Agente de IA"
 nav:
   - Home: index.md
   - Tips:
       - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
+  - Protocols:
+      - "A2A: Basics": protocols/a2a-01-basics.md
+      - "A2A: Intermediate": protocols/a2a-02-intermediate.md
+      - "A2A: Advanced": protocols/a2a-03-advanced.md
   - Style guide: style-guide.md
