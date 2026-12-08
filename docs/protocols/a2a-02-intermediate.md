@@ -7,6 +7,8 @@
 
 Published at a well-known URL, it declares the agent's name, description, endpoint, supported transports, capabilities (streaming, push notifications), authentication schemes and **skills**. Clients read it to decide whether and how to call the agent.
 
+![Agent Card](../assets/img/a2a-card.en.svg)
+
 ## Task lifecycle
 
 ![Task lifecycle](../assets/img/a2a-task.en.svg)
@@ -27,6 +29,8 @@ A task moves through states such as submitted, working, input-required, complete
 | Push notification (webhook) | Tasks run for minutes or hours |
 
 ## Minimal flow
+
+![Streaming](../assets/img/a2a-stream.en.svg)
 
 1. Client fetches the Agent Card.
 2. Client sends a message, creating a task.

@@ -7,6 +7,8 @@
 
 Publicado em uma URL conhecida, declara nome, descrição, endpoint, transportes suportados, capacidades (streaming, push notifications), esquemas de autenticação e **skills**. O cliente lê o card para decidir se e como chamar o agente.
 
+![Agent Card](../assets/img/a2a-card.pt.svg)
+
 ## Ciclo de vida da Task
 
 ![Ciclo de vida da Task](../assets/img/a2a-task.pt.svg)
@@ -27,6 +29,8 @@ Uma task passa por estados como submitted, working, input-required, completed, f
 | Push notification (webhook) | Tarefas de minutos ou horas |
 
 ## Fluxo mínimo
+
+![Streaming](../assets/img/a2a-stream.pt.svg)
 
 1. O cliente busca o Agent Card.
 2. O cliente envia uma mensagem, criando uma task.
