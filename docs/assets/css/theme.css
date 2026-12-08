@@ -1,0 +1,8 @@
+:root{--navy:#0b2a6b;--workflow:#4a90e2;--workflow-bg:#e8f1fd;--agent:#7b4bc4;--agent-bg:#efe8fb}
+.md-header,.md-tabs{background:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{border-radius:16px;padding:1rem;border:1.5px solid}
+.card.workflow{background:var(--workflow-bg);border-color:var(--workflow)}
+.card.agent{background:var(--agent-bg);border-color:var(--agent)}
+.keypoint{border-radius:16px;padding:1rem;background:var(--agent-bg);border:1.5px solid var(--agent)}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
