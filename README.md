@@ -17,3 +17,7 @@ A practical, open-source guide with tips on AI agent engineering: concepts, arch
 ## Languages
 
 English is the primary language. Every page has a Portuguese (PT-BR) sibling file ending in `.pt.md`.
+
+## Protocols
+
+- **A2A (Agent2Agent):** [Basics](docs/protocols/a2a-01-basics.md) · [Intermediate](docs/protocols/a2a-02-intermediate.md) · [Advanced](docs/protocols/a2a-03-advanced.md)
