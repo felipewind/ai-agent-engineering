@@ -21,15 +21,14 @@ hide:
 
 <p class="ae-sub">Oito áreas da engenharia de agentes de IA. Cards marcados "Em breve" estão planejados, mas ainda sem conteúdo.</p>
 
-<div class="ae-grid">
-<a class="ae-card" href="tips/01-workflow-vs-agent/"><span class="ico" aria-hidden="true">🧠</span><strong>Fundamentos de Agentes</strong><span class="d">Como agentes diferem de workflows e os conceitos centrais.</span><span><span class="ae-badge">Iniciante</span></span></a>
-<a class="ae-card" href="tips/01-workflow-vs-agent/"><span class="ico" aria-hidden="true">🏗️</span><strong>Arquitetura de Agentes</strong><span class="d">O loop do agente, planejamento, memória, estado e design de workflows.</span><span><span class="ae-badge">Iniciante–Intermediário</span></span></a>
-<a class="ae-card" href="protocols/a2a-01-basics/"><span class="ico" aria-hidden="true">🔌</span><strong>Ferramentas e Protocolos</strong><span class="d">Comunicação entre agentes com A2A; function calling e MCP estão planejados.</span><span><span class="ae-badge">Intermediário</span></span></a>
+<div class="ae-grid"><a class="ae-card" href="fundamentals/01-llm-basics/"><span class="ico" aria-hidden="true">🧠</span><strong>Fundamentos de Agentes</strong><span class="d">Como agentes diferem de workflows e os conceitos centrais.</span><span><span class="ae-badge">Iniciante</span></span></a>
+<a class="ae-card" href="architecture/01-agent-loop/"><span class="ico" aria-hidden="true">🏗️</span><strong>Arquitetura de Agentes</strong><span class="d">O loop do agente, planejamento, memória, estado e design de workflows.</span><span><span class="ae-badge">Iniciante–Intermediário</span></span></a>
+<a class="ae-card" href="protocols/mcp-01-basics/"><span class="ico" aria-hidden="true">🔌</span><strong>Ferramentas e Protocolos</strong><span class="d">Conecte agentes a ferramentas com MCP e a outros agentes com A2A.</span><span><span class="ae-badge">Intermediário</span></span></a>
 <div class="ae-card soon"><span class="ico" aria-hidden="true">🧰</span><strong>Frameworks</strong><span class="d">Padrões independentes de framework primeiro, depois comparações.</span><span class="ae-badge soon">Em breve</span></div>
 <a class="ae-card" href="protocols/a2a-02-intermediate/"><span class="ico" aria-hidden="true">🕸️</span><strong>Sistemas Multiagente</strong><span class="d">Delegação, coordenação, tarefas e streaming entre agentes.</span><span><span class="ae-badge">Avançado</span></span></a>
-<div class="ae-card soon"><span class="ico" aria-hidden="true">✅</span><strong>Avaliação e Qualidade</strong><span class="d">Testes, datasets, tracing e confiabilidade.</span><span class="ae-badge soon">Em breve</span></div>
-<a class="ae-card" href="protocols/a2a-03-advanced/"><span class="ico" aria-hidden="true">🛡️</span><strong>Segurança e Governança</strong><span class="d">Segurança em chamadas entre agentes hoje; guardrails e permissões planejados.</span><span><span class="ae-badge">Intermediário–Avançado</span> <span class="ae-badge soon">Parcial</span></span></a>
-<div class="ae-card soon"><span class="ico" aria-hidden="true">🚀</span><strong>Deploy e AgentOps</strong><span class="d">Contêineres, observabilidade, escala e custo.</span><span class="ae-badge soon">Em breve</span></div>
+<a class="ae-card" href="quality/01-evaluating-agents/"><span class="ico" aria-hidden="true">✅</span><strong>Avaliação e Qualidade</strong><span class="d">Testes, datasets, tracing e confiabilidade.</span><span><span class="ae-badge">Intermediário–Avançado</span></span></a>
+<a class="ae-card" href="quality/01-evaluating-agents/#verificacoes-de-seguranca"><span class="ico" aria-hidden="true">🛡️</span><strong>Segurança e Governança</strong><span class="d">Prompt injection, menor privilégio, guardrails e segurança em A2A.</span><span><span class="ae-badge">Intermediário–Avançado</span></span></a>
+<a class="ae-card" href="deployment/01-agentops/"><span class="ico" aria-hidden="true">🚀</span><strong>Deploy e AgentOps</strong><span class="d">Contêineres, observabilidade, escala e custo.</span><span><span class="ae-badge">Avançado</span></span></a>
 </div>
 
 ## Trilha de aprendizado
@@ -45,6 +44,7 @@ hide:
 <div class="ae-grid">
 <a class="ae-card" href="tips/01-workflow-vs-agent/"><strong>Dica 1: Workflow com IA vs. Agente de IA</strong><span class="d">Iniciante · A primeira decisão: workflow fixo ou agente.</span></a>
 <a class="ae-card" href="protocols/a2a-01-basics/"><strong>A2A: Básico</strong><span class="d">Intermediário · Como agentes se descobrem e conversam.</span></a>
+<a class="ae-card" href="labs/01-tool-using-agent/"><strong>Lab 1: Um agente com ferramentas</strong><span class="d">Iniciante–Intermediário · Construa um agente pequeno com limite de passos e tracing, com qualquer modelo.</span></a>
 <a class="ae-card" href="protocols/a2a-03-advanced/"><strong>A2A: Avançado</strong><span class="d">Avançado · Streaming, tarefas e segurança entre agentes.</span></a>
 </div>
 

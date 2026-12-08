@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block extrahead %}
+<meta property="og:title" content="{{ page.title ~ ' · ' if page and page.title and not page.is_homepage }}AI Agent Engineering">
+<meta property="og:description" content="A practical, open-source guide to designing, building, evaluating and operating AI agents.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ config.site_url }}assets/img/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}

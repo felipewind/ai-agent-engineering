@@ -21,15 +21,14 @@ hide:
 
 <p class="ae-sub">Eight areas of AI agent engineering. Cards marked "Coming soon" are planned but have no content yet.</p>
 
-<div class="ae-grid">
-<a class="ae-card" href="tips/01-workflow-vs-agent/"><span class="ico" aria-hidden="true">🧠</span><strong>Agent Fundamentals</strong><span class="d">How agents differ from workflows, and the core concepts behind them.</span><span><span class="ae-badge">Beginner</span></span></a>
-<a class="ae-card" href="tips/01-workflow-vs-agent/"><span class="ico" aria-hidden="true">🏗️</span><strong>Agent Architecture</strong><span class="d">The agent loop, planning, memory, state and workflow design.</span><span><span class="ae-badge">Beginner–Intermediate</span></span></a>
-<a class="ae-card" href="protocols/a2a-01-basics/"><span class="ico" aria-hidden="true">🔌</span><strong>Tools & Protocols</strong><span class="d">Agent-to-agent communication with A2A; function calling and MCP are planned.</span><span><span class="ae-badge">Intermediate</span></span></a>
+<div class="ae-grid"><a class="ae-card" href="fundamentals/01-llm-basics/"><span class="ico" aria-hidden="true">🧠</span><strong>Agent Fundamentals</strong><span class="d">How agents differ from workflows, and the core concepts behind them.</span><span><span class="ae-badge">Beginner</span></span></a>
+<a class="ae-card" href="architecture/01-agent-loop/"><span class="ico" aria-hidden="true">🏗️</span><strong>Agent Architecture</strong><span class="d">The agent loop, planning, memory, state and workflow design.</span><span><span class="ae-badge">Beginner–Intermediate</span></span></a>
+<a class="ae-card" href="protocols/mcp-01-basics/"><span class="ico" aria-hidden="true">🔌</span><strong>Tools & Protocols</strong><span class="d">Connect agents to tools with MCP and to other agents with A2A.</span><span><span class="ae-badge">Intermediate</span></span></a>
 <div class="ae-card soon"><span class="ico" aria-hidden="true">🧰</span><strong>Frameworks</strong><span class="d">Framework-independent patterns first, then framework comparisons.</span><span class="ae-badge soon">Coming soon</span></div>
 <a class="ae-card" href="protocols/a2a-02-intermediate/"><span class="ico" aria-hidden="true">🕸️</span><strong>Multi-Agent Systems</strong><span class="d">Delegation, coordination, tasks and streaming between agents.</span><span><span class="ae-badge">Advanced</span></span></a>
-<div class="ae-card soon"><span class="ico" aria-hidden="true">✅</span><strong>Evaluation & Quality</strong><span class="d">Testing, datasets, tracing and reliability.</span><span class="ae-badge soon">Coming soon</span></div>
-<a class="ae-card" href="protocols/a2a-03-advanced/"><span class="ico" aria-hidden="true">🛡️</span><strong>Security & Governance</strong><span class="d">Securing agent-to-agent calls today; guardrails and permissions planned.</span><span><span class="ae-badge">Intermediate–Advanced</span> <span class="ae-badge soon">Partial</span></span></a>
-<div class="ae-card soon"><span class="ico" aria-hidden="true">🚀</span><strong>Deployment & AgentOps</strong><span class="d">Containers, observability, scaling and cost.</span><span class="ae-badge soon">Coming soon</span></div>
+<a class="ae-card" href="quality/01-evaluating-agents/"><span class="ico" aria-hidden="true">✅</span><strong>Evaluation & Quality</strong><span class="d">Testing, datasets, tracing and reliability.</span><span><span class="ae-badge">Intermediate–Advanced</span></span></a>
+<a class="ae-card" href="quality/01-evaluating-agents/#security-checks"><span class="ico" aria-hidden="true">🛡️</span><strong>Security & Governance</strong><span class="d">Prompt injection, least privilege, guardrails and securing A2A.</span><span><span class="ae-badge">Intermediate–Advanced</span></span></a>
+<a class="ae-card" href="deployment/01-agentops/"><span class="ico" aria-hidden="true">🚀</span><strong>Deployment & AgentOps</strong><span class="d">Containers, observability, scaling and cost.</span><span><span class="ae-badge">Advanced</span></span></a>
 </div>
 
 ## Learning path
@@ -45,6 +44,7 @@ hide:
 <div class="ae-grid">
 <a class="ae-card" href="tips/01-workflow-vs-agent/"><strong>Tip 1: AI Workflow vs. AI Agent</strong><span class="d">Beginner · The first decision: when to use a fixed workflow and when an agent.</span></a>
 <a class="ae-card" href="protocols/a2a-01-basics/"><strong>A2A: Basics</strong><span class="d">Intermediate · How agents discover and talk to each other.</span></a>
+<a class="ae-card" href="labs/01-tool-using-agent/"><strong>Lab 1: A tool-using agent</strong><span class="d">Beginner–Intermediate · Build a small agent with a step limit and tracing, with any model.</span></a>
 <a class="ae-card" href="protocols/a2a-03-advanced/"><strong>A2A: Advanced</strong><span class="d">Advanced · Streaming, tasks and securing agent-to-agent calls.</span></a>
 </div>
 

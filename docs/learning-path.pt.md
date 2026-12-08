@@ -6,11 +6,11 @@ Uma sequência sugerida, não uma certificação. Ela mapeia os guias existentes
 
 | Etapa | Disponível agora | Planejado (lacunas) |
 |---|---|---|
-| 1. Fundamentos | [Dica 1: Workflow com IA vs. Agente de IA](tips/01-workflow-vs-agent.md) | Como LLMs funcionam, tokens e janelas de contexto, embeddings, prompting, saídas estruturadas, engenharia de contexto |
-| 2. Desenvolvimento | Dica 1 (decisão workflow vs. agente) | Loop do agente, estado, tool calling, memória, retrieval, orquestração, padrões independentes de framework |
-| 3. Agentes Avançados | [A2A: Básico](protocols/a2a-01-basics.md), [Intermediário](protocols/a2a-02-intermediate.md), [Avançado](protocols/a2a-03-advanced.md) | MCP, padrões multiagente, delegação, human-in-the-loop |
-| 4. Qualidade e Avaliação | Segurança em A2A (em [A2A: Avançado](protocols/a2a-03-advanced.md)) | Testes, datasets e métricas de avaliação, tracing, confiabilidade, guardrails, prompt injection |
-| 5. Produção | Nenhum ainda | APIs, contêineres, Kubernetes, escala, custo, monitoramento, AgentOps |
+| 1. Fundamentos | [Fundamentos de LLMs](fundamentals/01-llm-basics.md), [Dica 1: Workflow vs. Agente](tips/01-workflow-vs-agent.md) | Embeddings e retrieval em profundidade, prompting avançado |
+| 2. Desenvolvimento | [O loop do agente](architecture/01-agent-loop.md), [Lab 1: Agente com ferramentas](labs/01-tool-using-agent.md) | Padrões de memória e retrieval, orquestração de workflows, padrões independentes de framework, comparação de frameworks |
+| 3. Agentes Avançados | [MCP: Básico](protocols/mcp-01-basics.md), [A2A: Básico](protocols/a2a-01-basics.md), [Intermediário](protocols/a2a-02-intermediate.md), [Avançado](protocols/a2a-03-advanced.md) | MCP intermediário (construir servidores), padrões multiagente, human-in-the-loop |
+| 4. Qualidade e Avaliação | [Avaliando agentes](quality/01-evaluating-agents.md) | LLM-as-judge em profundidade, ferramentas de tracing, red-teaming e governança |
+| 5. Produção | [Deploy e AgentOps](deployment/01-agentops.md) | Guias de Kubernetes e escala, gestão de custo, um lab completo de produção |
 
 !!! info "Contribua"
     Quer preencher uma lacuna? Abra uma issue ou pull request no [GitHub](https://github.com/felipewind/ai-agent-engineering).

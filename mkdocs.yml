@@ -16,6 +16,8 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+  favicon: assets/img/favicon.svg
+  custom_dir: overrides
   icon:
     repo: fontawesome/brands/github
   features:
@@ -56,6 +58,18 @@ plugins:
           name: Português (BR)
           build: true
           nav_translations:
+            Fundamentals: Fundamentos
+            Architecture: Arquitetura
+            Quality: Qualidade
+            Deployment: Deploy
+            Labs: Laboratórios
+            Contributing: Contribuindo
+            "LLM fundamentals": "Fundamentos de LLMs"
+            "The agent loop": "O loop do agente"
+            "MCP: Basics": "MCP: Básico"
+            "Evaluating agents": "Avaliando agentes"
+            "Deployment and AgentOps": "Deploy e AgentOps"
+            "Lab 1: Tool-using agent": "Lab 1: Agente com ferramentas"
             Tips: Dicas
             Protocols: Protocolos
             "A2A: Basics": "A2A: Básico"
@@ -66,10 +80,22 @@ plugins:
 nav:
   - Home: index.md
   - Learning path: learning-path.md
+  - Fundamentals:
+      - "LLM fundamentals": fundamentals/01-llm-basics.md
+  - Architecture:
+      - "The agent loop": architecture/01-agent-loop.md
   - Tips:
       - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
   - Protocols:
+      - "MCP: Basics": protocols/mcp-01-basics.md
       - "A2A: Basics": protocols/a2a-01-basics.md
       - "A2A: Intermediate": protocols/a2a-02-intermediate.md
       - "A2A: Advanced": protocols/a2a-03-advanced.md
+  - Quality:
+      - "Evaluating agents": quality/01-evaluating-agents.md
+  - Deployment:
+      - "Deployment and AgentOps": deployment/01-agentops.md
+  - Labs:
+      - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md
+  - Contributing: contributing.md
   - Style guide: style-guide.md
