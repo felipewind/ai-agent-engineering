@@ -70,6 +70,12 @@ plugins:
             "Reasoning and planning": "Raciocínio e planejamento"
             "Memory and retrieval (RAG)": "Memória e recuperação (RAG)"
             "Multi-agent patterns": "Padrões multiagente"
+            "Human-in-the-loop": "Humano no loop"
+            Frameworks: Frameworks
+            "Frameworks overview": "Visão geral de frameworks"
+            "MCP: Building servers": "MCP: Construindo servidores"
+            "LLM-as-judge and tracing": "LLM-as-judge e tracing"
+            "Cost control and routing": "Controle de custo e roteamento"
             "Security and governance": "Segurança e governança"
             "MCP: Basics": "MCP: Básico"
             "Evaluating agents": "Avaliando agentes"
@@ -93,18 +99,24 @@ nav:
       - "Reasoning and planning": architecture/02-reasoning-and-planning.md
       - "Memory and retrieval (RAG)": architecture/03-memory-and-rag.md
       - "Multi-agent patterns": architecture/04-multi-agent-patterns.md
+      - "Human-in-the-loop": architecture/05-human-in-the-loop.md
+  - Frameworks:
+      - "Frameworks overview": frameworks/01-overview.md
   - Tips:
       - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
   - Protocols:
       - "MCP: Basics": protocols/mcp-01-basics.md
+      - "MCP: Building servers": protocols/mcp-02-building-servers.md
       - "A2A: Basics": protocols/a2a-01-basics.md
       - "A2A: Intermediate": protocols/a2a-02-intermediate.md
       - "A2A: Advanced": protocols/a2a-03-advanced.md
   - Quality:
       - "Evaluating agents": quality/01-evaluating-agents.md
       - "Security and governance": quality/02-security-and-governance.md
+      - "LLM-as-judge and tracing": quality/03-judges-and-tracing.md
   - Deployment:
       - "Deployment and AgentOps": deployment/01-agentops.md
+      - "Cost control and routing": deployment/02-cost-and-routing.md
   - Labs:
       - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md
   - Contributing: contributing.md

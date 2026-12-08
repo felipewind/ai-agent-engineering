@@ -19,12 +19,12 @@ hide:
 
 ## Áreas de aprendizado
 
-<p class="ae-sub">Oito áreas da engenharia de agentes de IA. Cards marcados "Em breve" estão planejados, mas ainda sem conteúdo.</p>
+<p class="ae-sub">Oito áreas da engenharia de agentes de IA.</p>
 
 <div class="ae-grid"><a class="ae-card" href="fundamentals/01-llm-basics/"><span class="ico" aria-hidden="true">🧠</span><strong>Fundamentos de Agentes</strong><span class="d">Como agentes diferem de workflows e os conceitos centrais.</span><span><span class="ae-badge">Iniciante</span></span></a>
 <a class="ae-card" href="architecture/01-agent-loop/"><span class="ico" aria-hidden="true">🏗️</span><strong>Arquitetura de Agentes</strong><span class="d">O loop do agente, planejamento, memória, estado e design de workflows.</span><span><span class="ae-badge">Iniciante–Intermediário</span></span></a>
 <a class="ae-card" href="protocols/mcp-01-basics/"><span class="ico" aria-hidden="true">🔌</span><strong>Ferramentas e Protocolos</strong><span class="d">Conecte agentes a ferramentas com MCP e a outros agentes com A2A.</span><span><span class="ae-badge">Intermediário</span></span></a>
-<div class="ae-card soon"><span class="ico" aria-hidden="true">🧰</span><strong>Frameworks</strong><span class="d">Padrões independentes de framework primeiro, depois comparações.</span><span class="ae-badge soon">Em breve</span></div>
+<a class="ae-card" href="frameworks/01-overview/"><span class="ico" aria-hidden="true">🧰</span><strong>Frameworks</strong><span class="d">Padrões independentes de framework primeiro, depois comparações.</span><span><span class="ae-badge">Intermediário</span></span></a>
 <a class="ae-card" href="architecture/04-multi-agent-patterns/"><span class="ico" aria-hidden="true">🕸️</span><strong>Sistemas Multiagente</strong><span class="d">Delegação, coordenação, tarefas e streaming entre agentes.</span><span><span class="ae-badge">Avançado</span></span></a>
 <a class="ae-card" href="quality/01-evaluating-agents/"><span class="ico" aria-hidden="true">✅</span><strong>Avaliação e Qualidade</strong><span class="d">Testes, datasets, tracing e confiabilidade.</span><span><span class="ae-badge">Intermediário–Avançado</span></span></a>
 <a class="ae-card" href="quality/02-security-and-governance/"><span class="ico" aria-hidden="true">🛡️</span><strong>Segurança e Governança</strong><span class="d">Prompt injection, menor privilégio, guardrails e segurança em A2A.</span><span><span class="ae-badge">Intermediário–Avançado</span></span></a>
