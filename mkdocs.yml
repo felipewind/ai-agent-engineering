@@ -66,6 +66,11 @@ plugins:
             Contributing: Contribuindo
             "LLM fundamentals": "Fundamentos de LLMs"
             "The agent loop": "O loop do agente"
+            "Prompting and agent instructions": "Prompts e instruções do agente"
+            "Reasoning and planning": "Raciocínio e planejamento"
+            "Memory and retrieval (RAG)": "Memória e recuperação (RAG)"
+            "Multi-agent patterns": "Padrões multiagente"
+            "Security and governance": "Segurança e governança"
             "MCP: Basics": "MCP: Básico"
             "Evaluating agents": "Avaliando agentes"
             "Deployment and AgentOps": "Deploy e AgentOps"
@@ -82,8 +87,12 @@ nav:
   - Learning path: learning-path.md
   - Fundamentals:
       - "LLM fundamentals": fundamentals/01-llm-basics.md
+      - "Prompting and agent instructions": fundamentals/02-prompting-and-personas.md
   - Architecture:
       - "The agent loop": architecture/01-agent-loop.md
+      - "Reasoning and planning": architecture/02-reasoning-and-planning.md
+      - "Memory and retrieval (RAG)": architecture/03-memory-and-rag.md
+      - "Multi-agent patterns": architecture/04-multi-agent-patterns.md
   - Tips:
       - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
   - Protocols:
@@ -93,6 +102,7 @@ nav:
       - "A2A: Advanced": protocols/a2a-03-advanced.md
   - Quality:
       - "Evaluating agents": quality/01-evaluating-agents.md
+      - "Security and governance": quality/02-security-and-governance.md
   - Deployment:
       - "Deployment and AgentOps": deployment/01-agentops.md
   - Labs:
