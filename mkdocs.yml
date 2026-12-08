@@ -1,0 +1,29 @@
+site_name: AI Agent Engineering
+site_url: https://felipewind.github.io/ai-agent-engineering/
+repo_url: https://github.com/felipewind/ai-agent-engineering
+theme:
+  name: material
+  palette:
+    primary: indigo
+  features: [navigation.sections]
+extra_css: [assets/css/theme.css]
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: pt
+          name: Português (BR)
+          build: true
+          nav_translations:
+            Tips: Dicas
+            "Workflow vs. AI Agent": "Workflow com IA vs. Agente de IA"
+nav:
+  - Home: index.md
+  - Tips:
+      - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
+  - Style guide: style-guide.md
