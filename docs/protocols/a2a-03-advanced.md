@@ -1,5 +1,9 @@
 # A2A advanced: security and production
 
+<div class="keypoint" markdown>
+**New: step-by-step slide deck.** [Open the A2A presentation](../slides/a2a.html){ target=_blank } and use the arrow keys to walk from first principles to the full message flow.
+</div>
+
 ![Secure multi-agent setup](../assets/img/a2a-secure.en.svg)
 
 ## Security

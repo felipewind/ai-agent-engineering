@@ -1,5 +1,9 @@
 # A2A avançado: segurança e produção
 
+<div class="keypoint" markdown>
+**Novo: apresentação passo a passo.** <a href="../../../slides/a2a.html?lang=pt" target="_blank">Abrir a apresentação de A2A</a> e use as setas do teclado para ir dos primeiros princípios ao fluxo completo de mensagens.
+</div>
+
 ![Setup multiagente seguro](../assets/img/a2a-secure.pt.svg)
 
 ## Segurança

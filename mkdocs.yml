@@ -86,6 +86,7 @@ plugins:
             "A2A: Basics": "A2A: Básico"
             "A2A: Intermediate": "A2A: Intermediário"
             "A2A: Advanced": "A2A: Avançado"
+            "A2A: Slide deck": "A2A: Apresentação"
             "Learning path": "Trilha de aprendizado"
             "Workflow vs. AI Agent": "Workflow com IA vs. Agente de IA"
 nav:
@@ -110,6 +111,7 @@ nav:
       - "A2A: Basics": protocols/a2a-01-basics.md
       - "A2A: Intermediate": protocols/a2a-02-intermediate.md
       - "A2A: Advanced": protocols/a2a-03-advanced.md
+      - "A2A: Slide deck": slides/a2a.html
   - Quality:
       - "Evaluating agents": quality/01-evaluating-agents.md
       - "Security and governance": quality/02-security-and-governance.md

@@ -1,5 +1,9 @@
 # A2A basics: how agents talk to agents
 
+<div class="keypoint" markdown>
+**New: step-by-step slide deck.** [Open the A2A presentation](../slides/a2a.html){ target=_blank } and use the arrow keys to walk from first principles to the full message flow.
+</div>
+
 **A2A (Agent2Agent)** is an open protocol, now under the Linux Foundation, that lets AI agents built by different teams or frameworks discover each other and work together.
 
 ![A2A vs. MCP](../assets/img/a2a-basic.en.svg)

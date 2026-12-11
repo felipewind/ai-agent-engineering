@@ -1,5 +1,9 @@
 # A2A intermediate: cards, tasks and messages
 
+<div class="keypoint" markdown>
+**New: step-by-step slide deck.** [Open the A2A presentation](../slides/a2a.html){ target=_blank } and use the arrow keys to walk from first principles to the full message flow.
+</div>
+
 !!! note
     A2A evolves (v1.0 is out). Field names below are illustrative; always confirm against the [official spec](https://a2a-protocol.org).
 

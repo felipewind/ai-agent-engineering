@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A step by step · AI Agent Engineering</title>
+<style>
+:root{--bg:#0f172a;--fg:#e2e8f0;--mut:#94a3b8;--acc:#38bdf8;--acc2:#a78bfa;--card:#1e293b;--ok:#4ade80;--warn:#fbbf24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+[data-lang=en] .pt,[data-lang=pt] .en{display:none!important}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0 0 56px 0;padding:4vh 7vw;display:none;flex-direction:column;justify-content:center;overflow:auto}
+.slide.on{display:flex;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 .4em;line-height:1.1}
+h2{font-size:clamp(1.5rem,3.2vw,2.4rem);margin:0 0 .6em;color:var(--acc)}
+p,li{font-size:clamp(1rem,1.9vw,1.4rem);line-height:1.5;margin:.3em 0}
+ul{padding-left:1.2em}
+.step{display:inline-block;background:var(--acc2);color:#0f172a;font-weight:700;border-radius:999px;padding:.1em .8em;font-size:.9rem;margin-bottom:.6em;align-self:flex-start}
+pre{background:#020617;border:1px solid #334155;border-radius:10px;padding:1em 1.2em;font-size:clamp(.75rem,1.45vw,1.05rem);line-height:1.45;overflow:auto;margin:.6em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.k{color:var(--acc)}.s{color:var(--ok)}.c{color:var(--mut)}.h{background:#38bdf833;border-radius:3px;padding:0 2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:12px;padding:1em 1.2em;border-left:4px solid var(--acc)}
+.card.b{border-color:var(--acc2)}
+.mut{color:var(--mut)}
+.pill{display:inline-block;padding:.1em .7em;border-radius:999px;background:#334155;margin:.15em;font-size:clamp(.85rem,1.6vw,1.2rem)}
+.pill.on{background:var(--acc);color:#0f172a;font-weight:700}
+.seq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.7rem,1.4vw,1rem);line-height:1.7}
+.nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#020617;border-top:1px solid #334155}
+button{background:#334155;color:var(--fg);border:0;border-radius:8px;padding:.5em 1em;font-size:1rem;cursor:pointer}
+button:hover{background:var(--acc);color:#0f172a}
+.bar{flex:1;height:6px;background:#334155;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.nav a{color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body data-lang="en">
+<div class="deck" id="deck">
+
+<section class="slide">
+<h1>A2A <span class="en">step by step</span><span class="pt">passo a passo</span></h1>
+<p class="en">How AI agents talk to other AI agents: from the first idea to the actual messages on the wire.</p>
+<p class="pt">Como agentes de IA conversam com outros agentes de IA: da ideia inicial até as mensagens reais trafegadas.</p>
+<p class="mut en">Use → / ← or Space, or the buttons below. Press L to switch language.</p>
+<p class="mut pt">Use → / ← ou Espaço, ou os botões abaixo. Tecle L para trocar o idioma.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">The problem</span><span class="pt">O problema</span></h2>
+<div class="en"><p>You built a travel agent. Another team built a hotel agent. A vendor sells a payments agent.</p>
+<p>Each uses a different framework, language and server. How can they work together <b>without</b> sharing code or internals?</p></div>
+<div class="pt"><p>Você criou um agente de viagens. Outro time criou um agente de hotéis. Um fornecedor vende um agente de pagamentos.</p>
+<p>Cada um usa framework, linguagem e servidor diferentes. Como fazê-los trabalhar juntos <b>sem</b> compartilhar código ou detalhes internos?</p></div>
+<p><span class="pill">Travel agent</span> ⇄ <span class="pill">Hotel agent</span> ⇄ <span class="pill">Payments agent</span></p>
+<p class="en"><b>Answer:</b> a common language over HTTP. That is A2A (Agent2Agent).</p>
+<p class="pt"><b>Resposta:</b> uma linguagem comum sobre HTTP. Isso é o A2A (Agent2Agent).</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">A2A vs. MCP</span><span class="pt">A2A vs. MCP</span></h2>
+<div class="cols">
+<div class="card b"><b>MCP</b> · agent ↔ tool
+<p class="en">Gives one agent hands: a database, an API, files. Fixed inputs and outputs, no thinking on the other side.</p>
+<p class="pt">Dá "mãos" a um agente: banco de dados, API, arquivos. Entradas e saídas fixas, sem raciocínio do outro lado.</p></div>
+<div class="card"><b>A2A</b> · agent ↔ agent
+<p class="en">Gives an agent colleagues. You hand over a goal; the other agent decides how, may ask questions, may take minutes.</p>
+<p class="pt">Dá "colegas" a um agente. Você entrega um objetivo; o outro agente decide como, pode fazer perguntas e levar minutos.</p></div>
+</div>
+<p class="en mut">They are complementary: each agent uses MCP for its own tools and A2A to talk to peers.</p>
+<p class="pt mut">São complementares: cada agente usa MCP para suas ferramentas e A2A para falar com os pares.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Two roles</span><span class="pt">Dois papéis</span></h2>
+<div class="cols">
+<div class="card"><b>Client agent</b>
+<p class="en">Has a goal, finds a helper, sends the request.</p><p class="pt">Tem um objetivo, encontra um ajudante e envia o pedido.</p></div>
+<div class="card b"><b>Remote agent</b>
+<p class="en">Publishes what it can do, receives requests, works and returns results. A black box.</p><p class="pt">Publica o que sabe fazer, recebe pedidos, trabalha e devolve resultados. Uma caixa-preta.</p></div>
+</div>
+<p class="en">Four building blocks: <span class="pill">Agent Card</span><span class="pill">Message</span><span class="pill">Task</span><span class="pill">Artifact</span></p>
+<p class="pt">Quatro blocos: <span class="pill">Agent Card</span><span class="pill">Message</span><span class="pill">Task</span><span class="pill">Artifact</span></p>
+<p class="mut en">Everything is JSON, carried over HTTPS (JSON-RPC 2.0 in this deck).</p>
+<p class="mut pt">Tudo é JSON, trafegado por HTTPS (JSON-RPC 2.0 neste deck).</p>
+</section>
+
+<section class="slide">
+<span class="step en">Step 1 · Discovery</span><span class="step pt">Passo 1 · Descoberta</span>
+<h2><span class="en">The client fetches the Agent Card</span><span class="pt">O cliente busca o Agent Card</span></h2>
+<p class="en">Like a business card at a well-known URL. No auth needed to read it.</p>
+<p class="pt">Como um cartão de visitas em uma URL conhecida. Normalmente não exige autenticação.</p>
+<pre><code><span class="c">GET https://hotel.example.com/.well-known/agent-card.json</span>
+
+{
+  <span class="k">"name"</span>: <span class="s">"Hotel Agent"</span>,
+  <span class="k">"description"</span>: <span class="s">"Finds and books hotel rooms"</span>,
+  <span class="k">"url"</span>: <span class="s">"https://hotel.example.com/a2a"</span>,
+  <span class="k">"version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="k">"capabilities"</span>: { <span class="k">"streaming"</span>: true, <span class="k">"pushNotifications"</span>: true },
+  <span class="k">"securitySchemes"</span>: { <span class="k">"oauth"</span>: { <span class="k">"type"</span>: <span class="s">"oauth2"</span> } },
+  <span class="k">"skills"</span>: [{
+    <span class="k">"id"</span>: <span class="s">"book-room"</span>,
+    <span class="k">"name"</span>: <span class="s">"Book a room"</span>,
+    <span class="k">"description"</span>: <span class="s">"Search and book rooms by city and dates"</span>
+  }]
+}</code></pre>
+</section>
+
+<section class="slide">
+<span class="step en">Step 1 · Discovery</span><span class="step pt">Passo 1 · Descoberta</span>
+<h2><span class="en">What the client reads from the card</span><span class="pt">O que o cliente lê no card</span></h2>
+<ul class="en">
+<li><b>url</b>: where to send requests.</li>
+<li><b>skills</b>: is this agent right for my goal?</li>
+<li><b>capabilities</b>: can I stream? Can it call me back?</li>
+<li><b>securitySchemes</b>: how must I authenticate?</li>
+</ul>
+<ul class="pt">
+<li><b>url</b>: para onde enviar os pedidos.</li>
+<li><b>skills</b>: este agente serve para o meu objetivo?</li>
+<li><b>capabilities</b>: posso usar streaming? Ele pode me chamar de volta?</li>
+<li><b>securitySchemes</b>: como preciso me autenticar?</li>
+</ul>
+<p class="mut en">Field names follow the A2A spec but evolve between versions. Check a2a-protocol.org.</p>
+<p class="mut pt">Os nomes seguem a especificação A2A, mas mudam entre versões. Confira em a2a-protocol.org.</p>
+</section>
+
+<section class="slide">
+<span class="step en">Step 2 · Request</span><span class="step pt">Passo 2 · Pedido</span>
+<h2><span class="en">The client sends a Message</span><span class="pt">O cliente envia uma Message</span></h2>
+<p class="en">A message has a <b>role</b> (user = the client) and <b>parts</b> (text, files, data).</p>
+<p class="pt">Uma message tem um <b>role</b> (user = o cliente) e <b>parts</b> (texto, arquivos, dados).</p>
+<pre><code><span class="c">POST https://hotel.example.com/a2a
+Authorization: Bearer eyJhbGciOi...</span>
+
+{
+  <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>,
+  <span class="k">"id"</span>: 1,
+  <span class="k">"method"</span>: <span class="s h">"message/send"</span>,
+  <span class="k">"params"</span>: {
+    <span class="k">"message"</span>: {
+      <span class="k">"role"</span>: <span class="s">"user"</span>,
+      <span class="k">"messageId"</span>: <span class="s">"m-001"</span>,
+      <span class="k">"parts"</span>: [{ <span class="k">"kind"</span>: <span class="s">"text"</span>,
+        <span class="k">"text"</span>: <span class="s">"Book a room in Lisbon, May 3-5"</span> }]
+    }
+  }
+}</code></pre>
+</section>
+
+<section class="slide">
+<span class="step en">Step 3 · Task</span><span class="step pt">Passo 3 · Task</span>
+<h2><span class="en">The remote agent answers with a Task</span><span class="pt">O agente remoto responde com uma Task</span></h2>
+<p class="en">The work has an <b>id</b> and a <b>state</b>, so both sides can track it, even if it takes hours.</p>
+<p class="pt">O trabalho ganha um <b>id</b> e um <b>estado</b>, para os dois lados acompanharem, mesmo se levar horas.</p>
+<pre><code>{
+  <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 1,
+  <span class="k">"result"</span>: {
+    <span class="k">"kind"</span>: <span class="s">"task"</span>,
+    <span class="k">"id"</span>: <span class="s h">"task-42"</span>,
+    <span class="k">"contextId"</span>: <span class="s">"ctx-7"</span>,
+    <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"working"</span> }
+  }
+}</code></pre>
+<p class="mut en"><code>contextId</code> groups related tasks into one conversation.</p>
+<p class="mut pt"><code>contextId</code> agrupa tasks relacionadas em uma mesma conversa.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Task lifecycle</span><span class="pt">Ciclo de vida da Task</span></h2>
+<p><span class="pill">submitted</span> → <span class="pill on">working</span> → <span class="pill">input-required</span> ⇄ <span class="pill on">working</span> → <span class="pill">completed</span></p>
+<p class="mut">failed · canceled · rejected · auth-required</p>
+<ul class="en">
+<li><b>working</b>: the agent is busy.</li>
+<li><b>input-required</b>: it needs an answer from you (or a human).</li>
+<li><b>completed / failed / canceled</b>: final states, nothing changes afterwards.</li>
+</ul>
+<ul class="pt">
+<li><b>working</b>: o agente está trabalhando.</li>
+<li><b>input-required</b>: precisa de uma resposta sua (ou de um humano).</li>
+<li><b>completed / failed / canceled</b>: estados finais, nada muda depois.</li>
+</ul>
+</section>
+
+<section class="slide">
+<span class="step en">Step 4 · Clarify</span><span class="step pt">Passo 4 · Esclarecer</span>
+<h2><span class="en">The agent asks a question: input-required</span><span class="pt">O agente faz uma pergunta: input-required</span></h2>
+<p class="en">Agents are not APIs: they can ask back. Note the same <code>taskId</code> in the reply.</p>
+<p class="pt">Agentes não são APIs: podem perguntar de volta. Repare no mesmo <code>taskId</code> na resposta.</p>
+<pre><code><span class="c">← remote agent</span>
+{ <span class="k">"result"</span>: { <span class="k">"kind"</span>: <span class="s">"task"</span>, <span class="k">"id"</span>: <span class="s">"task-42"</span>,
+  <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"input-required"</span>,
+    <span class="k">"message"</span>: { <span class="k">"role"</span>: <span class="s">"agent"</span>, <span class="k">"parts"</span>: [{ <span class="k">"kind"</span>: <span class="s">"text"</span>,
+      <span class="k">"text"</span>: <span class="s">"Single or double room?"</span> }] } } } }
+
+<span class="c">→ client</span>
+{ <span class="k">"method"</span>: <span class="s">"message/send"</span>, <span class="k">"params"</span>: { <span class="k">"message"</span>: {
+  <span class="k">"role"</span>: <span class="s">"user"</span>, <span class="k">"taskId"</span>: <span class="s h">"task-42"</span>, <span class="k">"messageId"</span>: <span class="s">"m-002"</span>,
+  <span class="k">"parts"</span>: [{ <span class="k">"kind"</span>: <span class="s">"text"</span>, <span class="k">"text"</span>: <span class="s">"Double"</span> }] } } }</code></pre>
+</section>
+
+<section class="slide">
+<span class="step en">Step 5 · Progress</span><span class="step pt">Passo 5 · Progresso</span>
+<h2><span class="en">Streaming with SSE</span><span class="pt">Streaming com SSE</span></h2>
+<p class="en">Use <code>message/stream</code> instead of <code>message/send</code>: the connection stays open and events arrive live.</p>
+<p class="pt">Use <code>message/stream</code> no lugar de <code>message/send</code>: a conexão fica aberta e os eventos chegam ao vivo.</p>
+<pre><code><span class="c">HTTP/1.1 200 OK
+Content-Type: text/event-stream</span>
+
+data: {"result":{"kind":"status-update","taskId":"task-42","status":{"state":"working"},"final":false}}
+
+data: {"result":{"kind":"status-update","taskId":"task-42","status":{"state":"working",
+      "message":{"role":"agent","parts":[{"kind":"text","text":"Checking 12 hotels..."}]}},"final":false}}
+
+data: {"result":{"kind":"artifact-update","taskId":"task-42","artifact":{...}}}
+
+data: {"result":{"kind":"status-update","taskId":"task-42","status":{"state":"completed"},"final":true}}</code></pre>
+</section>
+
+<section class="slide">
+<span class="step en">Step 6 · Result</span><span class="step pt">Passo 6 · Resultado</span>
+<h2><span class="en">The final answer is an Artifact</span><span class="pt">A resposta final é um Artifact</span></h2>
+<p class="en">Messages are conversation. <b>Artifacts</b> are the deliverable: a booking, a report, a file.</p>
+<p class="pt">Messages são a conversa. <b>Artifacts</b> são a entrega: uma reserva, um relatório, um arquivo.</p>
+<pre><code>{
+  <span class="k">"result"</span>: {
+    <span class="k">"kind"</span>: <span class="s">"task"</span>, <span class="k">"id"</span>: <span class="s">"task-42"</span>,
+    <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"completed"</span> },
+    <span class="k">"artifacts"</span>: [{
+      <span class="k">"artifactId"</span>: <span class="s">"a-1"</span>,
+      <span class="k">"name"</span>: <span class="s">"booking-confirmation"</span>,
+      <span class="k">"parts"</span>: [{ <span class="k">"kind"</span>: <span class="s">"data"</span>,
+        <span class="k">"data"</span>: { <span class="k">"hotel"</span>: <span class="s">"Hotel Lisboa"</span>, <span class="k">"nights"</span>: 2, <span class="k">"code"</span>: <span class="s">"X7Q2"</span> } }]
+    }]
+  }
+}</code></pre>
+</section>
+
+<section class="slide">
+<span class="step en">Long tasks</span><span class="step pt">Tarefas longas</span>
+<h2><span class="en">Push notifications and polling</span><span class="pt">Push notifications e polling</span></h2>
+<p class="en">If the task takes minutes or hours, do not hold a connection open.</p>
+<p class="pt">Se a tarefa leva minutos ou horas, não mantenha uma conexão aberta.</p>
+<pre><code><span class="c">// client registers a webhook, remote agent calls it on each change</span>
+{ <span class="k">"method"</span>: <span class="s">"tasks/pushNotificationConfig/set"</span>,
+  <span class="k">"params"</span>: { <span class="k">"taskId"</span>: <span class="s">"task-42"</span>,
+    <span class="k">"pushNotificationConfig"</span>: { <span class="k">"url"</span>: <span class="s">"https://travel.example.com/hooks/a2a"</span> } } }
+
+<span class="c">// or the client simply asks later, and can cancel</span>
+{ <span class="k">"method"</span>: <span class="s">"tasks/get"</span>,    <span class="k">"params"</span>: { <span class="k">"id"</span>: <span class="s">"task-42"</span> } }
+{ <span class="k">"method"</span>: <span class="s">"tasks/cancel"</span>, <span class="k">"params"</span>: { <span class="k">"id"</span>: <span class="s">"task-42"</span> } }</code></pre>
+</section>
+
+<section class="slide">
+<h2><span class="en">The full flow</span><span class="pt">O fluxo completo</span></h2>
+<pre class="seq"><code>Client                                   Remote agent
+  |-- GET /.well-known/agent-card.json ---->|   <span class="c">1 discover</span>
+  |<------------- Agent Card --------------|
+  |-- message/send "Book a room..." ------->|   <span class="c">2 request</span>
+  |<-- Task task-42 (working) --------------|   <span class="c">3 task</span>
+  |<-- input-required "Single or double?" --|   <span class="c">4 clarify</span>
+  |-- message/send "Double" (task-42) ----->|
+  |<-- status-update: working... -----------|   <span class="c">5 progress (SSE)</span>
+  |<-- artifact-update: confirmation -------|   <span class="c">6 result</span>
+  |<-- status-update: completed (final) ----|</code></pre>
+<p class="mut en">The client never saw how the hotel agent works inside. That is the point.</p>
+<p class="mut pt">O cliente nunca viu como o agente de hotéis funciona por dentro. Esse é o ponto.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Security in one slide</span><span class="pt">Segurança em um slide</span></h2>
+<ul class="en">
+<li>Always TLS; authenticate with OAuth 2.0/OIDC or API keys declared in the card.</li>
+<li>Verify signed Agent Cards before trusting them.</li>
+<li>Treat remote agent output as <b>untrusted input</b> (prompt injection).</li>
+<li>Scope tokens per skill; cap delegation depth to avoid loops.</li>
+<li>Use <code>input-required</code> for human approval of risky actions.</li>
+</ul>
+<ul class="pt">
+<li>Sempre TLS; autentique com OAuth 2.0/OIDC ou chaves de API declaradas no card.</li>
+<li>Verifique Agent Cards assinados antes de confiar neles.</li>
+<li>Trate a saída do agente remoto como <b>entrada não confiável</b> (prompt injection).</li>
+<li>Limite tokens por skill; limite a profundidade de delegação para evitar loops.</li>
+<li>Use <code>input-required</code> para aprovação humana em ações arriscadas.</li>
+</ul>
+</section>
+
+<section class="slide">
+<h2><span class="en">Recap</span><span class="pt">Resumo</span></h2>
+<ol class="en"><li>Discover the agent via its <b>Agent Card</b>.</li><li>Send a <b>Message</b> to its endpoint.</li><li>Track the work as a <b>Task</b> with states.</li><li>Follow progress by streaming, webhook or polling.</li><li>Receive results as <b>Artifacts</b>.</li></ol>
+<ol class="pt"><li>Descubra o agente pelo <b>Agent Card</b>.</li><li>Envie uma <b>Message</b> ao endpoint dele.</li><li>Acompanhe o trabalho como uma <b>Task</b> com estados.</li><li>Siga o progresso por streaming, webhook ou polling.</li><li>Receba os resultados como <b>Artifacts</b>.</li></ol>
+<p><a style="color:var(--acc)" href="https://a2a-protocol.org" target="_blank" rel="noopener">a2a-protocol.org</a></p>
+<p><a style="color:var(--acc)" id="back" href="../">← AI Agent Engineering</a></p>
+</section>
+
+</div>
+<div class="nav">
+<button id="prev">←</button><button id="next">→</button>
+<div class="bar"><i id="bar"></i></div>
+<span id="count" class="mut"></span>
+<button id="lang">EN / PT</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const q=new URLSearchParams(location.search);
+let lang=q.get("lang")||localStorage.getItem("deckLang")||((navigator.language||"").toLowerCase().startsWith("pt")?"pt":"en");
+if(q.get('lang'))lang=q.get('lang');else if(localStorage.getItem('deckLang'))lang=localStorage.getItem('deckLang');
+function setLang(l){lang=l;document.body.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';localStorage.setItem('deckLang',l);
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'pt':'en');
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+ else if(e.key==='l'||e.key==='L')setLang(lang==='en'?'pt':'en');});
+let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null});
+setLang(lang);show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

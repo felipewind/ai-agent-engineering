@@ -1,5 +1,9 @@
 # A2A intermediário: cards, tasks e mensagens
 
+<div class="keypoint" markdown>
+**Novo: apresentação passo a passo.** <a href="../../../slides/a2a.html?lang=pt" target="_blank">Abrir a apresentação de A2A</a> e use as setas do teclado para ir dos primeiros princípios ao fluxo completo de mensagens.
+</div>
+
 !!! note
     O A2A evolui (a v1.0 já saiu). Os nomes de campos abaixo são ilustrativos; confirme sempre na [especificação oficial](https://a2a-protocol.org).
 
