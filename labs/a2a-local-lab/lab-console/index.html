@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8"><title>A2A local lab</title>
+<style>
+body{font:14px system-ui;margin:0;display:grid;grid-template-columns:420px 1fr;height:100vh;background:#f6f7f9;color:#222}
+section{padding:12px;overflow:auto}#left{background:#fff;border-right:1px solid #ddd}
+h3{margin:.4em 0}input,select,textarea,button{font:inherit;margin:2px 0}textarea{width:100%;box-sizing:border-box;font:12px monospace}
+button{padding:4px 10px;cursor:pointer}pre{background:#10151c;color:#d6e2f0;padding:8px;border-radius:6px;overflow:auto;max-height:260px;font-size:12px;margin:4px 0}
+.lanes,.row{display:grid;grid-template-columns:1fr 1fr 1fr;position:relative}.lanes div{text-align:center;font-weight:600;padding:4px;background:#e4e8ee}
+.row{height:30px;cursor:pointer;border-bottom:1px dotted #ddd}.row:hover{background:#eef4ff}.row.sel{background:#dbe8ff}
+.arrow{position:absolute;top:13px;height:2px;background:#2563eb}.arrow.res{background:#16a34a}.arrow.sse{background:#d97706}
+.arrow::after{content:"";position:absolute;top:-4px;border:5px solid transparent}
+.arrow.r::after{right:-2px;border-left-color:inherit;border-left-color:currentColor}.arrow.l::after{left:-2px;border-right-color:currentColor}
+.arrow{color:#2563eb}.arrow.res{color:#16a34a}.arrow.sse{color:#d97706}
+.lbl{position:absolute;top:-1px;font-size:11px;background:#f6f7f9cc;padding:0 3px;white-space:nowrap}
+.step{position:absolute;top:4px;font-size:11px;background:#fef3c7;border:1px solid #f59e0b;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;background:#ddd;font-weight:600}
+.hint{color:#666;font-size:12px}
+</style>
+<div id="left"><section>
+<h3>Request builder (A2A JSON-RPC)</h3>
+<div>Agent: <select id="agent"><option>orchestrator</option><option>calc</option></select>
+ <button onclick="discover()">1. Discover (Agent Card)</button></div>
+<div class="hint">Headers sent: <code>A2A-Version: 1.0</code>. Edit the body freely, even break it on purpose.</div>
+<div>Text: <input id="text" size="34" value="convert 100 USD to BRL and add 5"></div>
+<div>taskId: <input id="taskId" size="10"> contextId: <input id="ctxId" size="10"></div>
+<div><button onclick="send(false)">SendMessage</button> <button onclick="send(true)">SendStreamingMessage</button>
+ <button onclick="rpc('GetTask')">GetTask</button> <button onclick="rpc('CancelTask')">CancelTask</button></div>
+<textarea id="body" rows="14"></textarea>
+<div><button onclick="post()">Send body as is</button></div>
+<h3>Response <span id="state" class="badge"></span></h3><pre id="resp"></pre>
+<div class="hint">Try: <code>sleep 10</code> to calc, then CancelTask. <code>convert 5 XXX to BRL and add 1</code> for FAILED. <code>add 5</code> for INPUT_REQUIRED.</div>
+</section></div>
+<div><section>
+<h3>Live sequence <button onclick="clearAll()">clear</button></h3>
+<div class="lanes"><div>Browser</div><div>Orchestrator</div><div>Calc</div></div><div id="rows"></div>
+<h3>Selected event</h3><pre id="detail">Click a row.</pre></section></div>
+<script>
+const LANE={browser:0,orchestrator:1,calc:2},EV=[],$=id=>document.getElementById(id);
+const base=()=>'/tap/'+$('agent').value;
+function show(o){$('resp').textContent=typeof o==='string'?o:JSON.stringify(o,null,2);
+ const t=o&&(o.result&&(o.result.task||o.result.statusUpdate||o.result));const st=t&&(t.status&&t.status.state||t.task&&t.task.status.state);
+ $('state').textContent=st||'';const tk=o&&o.result&&o.result.task||o&&o.result&&o.result.statusUpdate;
+ if(tk){$('taskId').value=tk.id||tk.taskId||$('taskId').value;$('ctxId').value=tk.contextId||$('ctxId').value}}
+const H={'content-type':'application/json','A2A-Version':'1.0','X-Lab-From':'browser'};
+async function discover(){const r=await fetch(base()+'/.well-known/agent-card.json',{headers:{'X-Lab-From':'browser'}});show(await r.json())}
+function msgBody(method){const m={messageId:crypto.randomUUID(),role:'ROLE_USER',parts:[{text:$('text').value}]};
+ if($('taskId').value)m.taskId=$('taskId').value;if($('ctxId').value)m.contextId=$('ctxId').value;
+ return {jsonrpc:'2.0',id:1,method,params:{message:m}}}
+function send(stream){$('body').value=JSON.stringify(msgBody(stream?'SendStreamingMessage':'SendMessage'),null,2);post()}
+function rpc(method){$('body').value=JSON.stringify({jsonrpc:'2.0',id:1,method,params:{id:$('taskId').value}},null,2);post()}
+async function post(){const b=$('body').value;const r=await fetch(base()+'/',{method:'POST',headers:H,body:b});
+ if((r.headers.get('content-type')||'').includes('event-stream')){$('resp').textContent='';const rd=r.body.getReader(),d=new TextDecoder();
+  for(;;){const{done,value}=await rd.read();if(done)break;const t=d.decode(value);$('resp').textContent+=t;
+   for(const l of t.split('\n'))if(l.startsWith('data:'))try{show2(JSON.parse(l.slice(5)))}catch{}}}
+ else show(await r.json())}
+function show2(o){const s=o.result||{};const t=s.task||s.statusUpdate||{};const st=t.status&&t.status.state;if(st)$('state').textContent=st;
+ if(t.id||t.taskId)$('taskId').value=t.id||t.taskId;if(t.contextId)$('ctxId').value=t.contextId}
+async function clearAll(){await fetch('/clear',{method:'POST'});EV.length=0;$('rows').innerHTML=''}
+function add(ev){EV.push(ev);const row=document.createElement('div');row.className='row';
+ const c=i=>(i*2+1)/6*100;
+ if(ev.kind==='step'){const l=LANE[ev.agent];row.innerHTML=`<span class="step" style="left:${c(l)-8}%">${ev.agent}: ${ev.step} ${JSON.stringify(ev.data).slice(0,60)}</span>`}
+ else{const a=c(LANE[ev.from]),b=c(LANE[ev.to]),cls=ev.kind==='request'?'':ev.kind==='response'?'res':'sse';
+  row.innerHTML=`<div class="arrow ${cls} ${b>a?'r':'l'}" style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"><span class="lbl" style="left:4px">${ev.label}</span></div>`}
+ row.onclick=()=>{document.querySelectorAll('.row.sel').forEach(r=>r.classList.remove('sel'));row.classList.add('sel');
+  $('detail').textContent=JSON.stringify(ev,null,2)};
+ $('rows').appendChild(row)}
+new EventSource('/events').onmessage=e=>add(JSON.parse(e.data));
+</script>

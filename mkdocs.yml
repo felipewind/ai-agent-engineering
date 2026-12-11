@@ -81,7 +81,7 @@ plugins:
             "Evaluating agents": "Avaliando agentes"
             "Deployment and AgentOps": "Deploy e AgentOps"
             "Lab 1: Tool-using agent": "Lab 1: Agente com ferramentas"
-            "Lab 2: A2A local lab (proposal)": "Lab 2: Laboratório A2A local (proposta)"
+            "Lab 2: A2A local lab": "Lab 2: Laboratório A2A local"
             Tips: Dicas
             Protocols: Protocolos
             "A2A: Basics": "A2A: Básico"
@@ -122,6 +122,6 @@ nav:
       - "Cost control and routing": deployment/02-cost-and-routing.md
   - Labs:
       - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md
-      - "Lab 2: A2A local lab (proposal)": labs/02-a2a-local-lab-proposal.md
+      - "Lab 2: A2A local lab": labs/02-a2a-local-lab.md
   - Contributing: contributing.md
   - Style guide: style-guide.md
