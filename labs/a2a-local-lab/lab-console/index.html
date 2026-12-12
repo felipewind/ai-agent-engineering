@@ -1,68 +1,145 @@
 <!doctype html>
-<meta charset="utf-8"><title>A2A local lab</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2A local lab</title>
 <style>
-body{font:14px system-ui;margin:0;display:grid;grid-template-columns:420px 1fr;height:100vh;background:#f6f7f9;color:#222}
-section{padding:12px;overflow:auto}#left{background:#fff;border-right:1px solid #ddd}
-h3{margin:.4em 0}input,select,textarea,button{font:inherit;margin:2px 0}textarea{width:100%;box-sizing:border-box;font:12px monospace}
-button{padding:4px 10px;cursor:pointer}pre{background:#10151c;color:#d6e2f0;padding:8px;border-radius:6px;overflow:auto;max-height:260px;font-size:12px;margin:4px 0}
-.lanes,.row{display:grid;grid-template-columns:1fr 1fr 1fr;position:relative}.lanes div{text-align:center;font-weight:600;padding:4px;background:#e4e8ee}
-.row{height:30px;cursor:pointer;border-bottom:1px dotted #ddd}.row:hover{background:#eef4ff}.row.sel{background:#dbe8ff}
-.arrow{position:absolute;top:13px;height:2px;background:#2563eb}.arrow.res{background:#16a34a}.arrow.sse{background:#d97706}
+:root{--bg:#f4f6fa;--card:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--blue:#2563eb;--green:#16a34a;--amber:#d97706;--violet:#7c3aed;--lw:400px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0}header .sp{flex:1}header a{color:var(--mut);text-decoration:none;font-size:13px}
+main{flex:1;display:flex;min-height:0}
+#left{width:var(--lw);min-width:240px;max-width:75vw;background:var(--card);overflow:auto;padding:14px 16px;transition:none}
+body.collapsed #left,body.collapsed #grip{display:none}
+#grip{width:6px;cursor:col-resize;background:var(--line);flex:none}#grip:hover,#grip.drag{background:var(--blue)}
+#right{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 18px;overflow:auto}
+h3{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}h3:first-child{margin-top:0}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--fg)}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+textarea{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{font:inherit;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--fg)}
+button:hover{background:#eff6ff;border-color:var(--blue)}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button.pri:hover{background:#1d4ed8}
+button.dng:hover{background:#fef2f2;border-color:#dc2626}
+.status{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;color:var(--mut)}
+.badge{padding:2px 10px;border-radius:999px;background:#e2e8f0;font-weight:600;font-size:12px;color:var(--fg)}
+.badge.COMPLETED{background:#dcfce7;color:#166534}.badge.FAILED,.badge.REJECTED{background:#fee2e2;color:#991b1b}
+.badge.WORKING,.badge.SUBMITTED{background:#dbeafe;color:#1e40af}.badge.INPUT_REQUIRED{background:#fef3c7;color:#92400e}.badge.CANCELED{background:#e5e7eb}
+.hint{color:var(--mut);font-size:12px}code{background:#f1f5f9;padding:1px 5px;border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#f1f5f9;border:1px solid var(--line);cursor:pointer}.chip:hover{background:#e0e7ff}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}.bar h2{font-size:15px;margin:0;flex:1}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px;border-radius:2px}
+#seq{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;flex:1;min-height:200px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:0;background:#f8fafc;border-bottom:1px solid var(--line);z-index:2}
+.lanes div{padding:9px;text-align:center;font-weight:700}.lanes small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+#rows{position:relative}
+#rows::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(#cbd5e1,#cbd5e1) 16.66% 0/1px 100% no-repeat,linear-gradient(#cbd5e1,#cbd5e1) 50% 0/1px 100% no-repeat,linear-gradient(#cbd5e1,#cbd5e1) 83.33% 0/1px 100% no-repeat}
+.row{height:34px;position:relative;cursor:pointer}.row:hover{background:#eff6ff}
+.arrow{position:absolute;top:16px;height:2px;color:var(--blue);background:currentColor}
+.arrow.res{color:var(--green)}.arrow.sse{color:var(--amber)}
 .arrow::after{content:"";position:absolute;top:-4px;border:5px solid transparent}
-.arrow.r::after{right:-2px;border-left-color:inherit;border-left-color:currentColor}.arrow.l::after{left:-2px;border-right-color:currentColor}
-.arrow{color:#2563eb}.arrow.res{color:#16a34a}.arrow.sse{color:#d97706}
-.lbl{position:absolute;top:-1px;font-size:11px;background:#f6f7f9cc;padding:0 3px;white-space:nowrap}
-.step{position:absolute;top:4px;font-size:11px;background:#fef3c7;border:1px solid #f59e0b;border-radius:4px;padding:1px 5px;white-space:nowrap}
-.badge{display:inline-block;padding:2px 8px;border-radius:10px;background:#ddd;font-weight:600}
-.hint{color:#666;font-size:12px}
+.arrow.r::after{right:-1px;border-left:8px solid currentColor;border-right:0}.arrow.l::after{left:-1px;border-right:8px solid currentColor;border-left:0}
+.lbl{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;background:var(--card);padding:0 5px;color:var(--fg);border-radius:4px}
+.step{position:absolute;top:5px;transform:translateX(-50%);font-size:11px;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:2px 7px;white-space:nowrap;max-width:32%;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+/* modal */
+#modal{position:fixed;inset:0;background:#0f172a99;display:none;align-items:center;justify-content:center;z-index:10}#modal.on{display:flex}
+.dlg{background:var(--card);border-radius:14px;width:min(900px,94vw);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #0006}
+.dlg header{border-radius:14px 14px 0 0}.dlg .body{overflow:auto;padding:14px 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.meta span{background:#f1f5f9;border-radius:6px;padding:2px 8px;font-size:12px}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.jk{color:#7dd3fc}.js{color:#86efac}.jn{color:#fcd34d}
+details summary{cursor:pointer;color:var(--mut);font-size:13px}
 </style>
-<div id="left"><section>
-<h3>Request builder (A2A JSON-RPC)</h3>
-<div>Agent: <select id="agent"><option>orchestrator</option><option>calc</option></select>
- <button onclick="discover()">1. Discover (Agent Card)</button></div>
-<div class="hint">Headers sent: <code>A2A-Version: 1.0</code>. Edit the body freely, even break it on purpose.</div>
-<div>Text: <input id="text" size="34" value="convert 100 USD to BRL and add 5"></div>
-<div>taskId: <input id="taskId" size="10"> contextId: <input id="ctxId" size="10"></div>
-<div><button onclick="send(false)">SendMessage</button> <button onclick="send(true)">SendStreamingMessage</button>
- <button onclick="rpc('GetTask')">GetTask</button> <button onclick="rpc('CancelTask')">CancelTask</button></div>
-<textarea id="body" rows="14"></textarea>
-<div><button onclick="post()">Send body as is</button></div>
-<h3>Response <span id="state" class="badge"></span></h3><pre id="resp"></pre>
-<div class="hint">Try: <code>sleep 10</code> to calc, then CancelTask. <code>convert 5 XXX to BRL and add 1</code> for FAILED. <code>add 5</code> for INPUT_REQUIRED.</div>
-</section></div>
-<div><section>
-<h3>Live sequence <button onclick="clearAll()">clear</button></h3>
-<div class="lanes"><div>Browser</div><div>Orchestrator</div><div>Calc</div></div><div id="rows"></div>
-<h3>Selected event</h3><pre id="detail">Click a row.</pre></section></div>
+<body>
+<header>
+ <button id="tgl" title="Collapse / expand the request panel">☰</button><h1>A2A local lab</h1><span class="sp"></span>
+ <a href="https://felipewind.github.io/ai-agent-engineering/labs/02-a2a-local-lab/" target="_blank">Guide</a>
+ <a href="https://felipewind.github.io/ai-agent-engineering/slides/a2a-lab.html" target="_blank">Slide deck</a>
+</header>
+<main>
+<div id="left">
+ <h3>1 · Target agent</h3>
+ <div class="two"><select id="agent"><option>orchestrator</option><option>calc</option></select>
+ <button onclick="discover()">Discover (Agent Card)</button></div>
+ <h3>2 · Message</h3>
+ <input id="text" value="convert 100 USD to BRL and add 5">
+ <div class="chips" id="chips"></div>
+ <div class="two"><div><label>taskId</label><input id="taskId" placeholder="(new task)"></div><div><label>contextId</label><input id="ctxId" placeholder="(new context)"></div></div>
+ <div class="btns"><button class="pri" onclick="send(false)">SendMessage</button><button class="pri" onclick="send(true)">SendStreamingMessage</button>
+ <button onclick="rpc('GetTask')">GetTask</button><button class="dng" onclick="rpc('CancelTask')">CancelTask</button></div>
+ <div class="status">Task state <span id="state" class="badge">–</span></div>
+ <h3>3 · JSON-RPC body (editable)</h3>
+ <textarea id="body" rows="14" spellcheck="false" placeholder="Press a button above to generate it, then edit and use “Send body as is”."></textarea>
+ <div class="btns"><button onclick="post()">Send body as is</button></div>
+ <p class="hint">Every call carries <code>A2A-Version: 1.0</code>. Responses appear on the right: click an event to open it.</p>
+</div>
+<div id="grip" title="Drag to resize"></div>
+<div id="right">
+ <div class="bar"><h2>Live sequence</h2>
+  <div class="legend"><span><i style="background:var(--blue)"></i>request</span><span><i style="background:var(--green)"></i>response</span><span><i style="background:var(--amber)"></i>stream event</span></div>
+  <button onclick="clearAll()">Clear</button></div>
+ <div id="seq"><div class="lanes"><div>Browser<small>you</small></div><div>Orchestrator<small>:9000</small></div><div>Calc<small>:9001</small></div></div>
+  <div id="rows"></div><div class="empty" id="empty">No events yet. Press Discover or SendMessage.</div></div>
+</div>
+</main>
+<div id="modal"><div class="dlg">
+ <header><h1 id="mt"></h1><span class="sp"></span><button onclick="nav(-1)">←</button><button onclick="nav(1)">→</button><button onclick="copy()">Copy JSON</button><button onclick="closeM()">✕</button></header>
+ <div class="body" id="mb"></div></div></div>
 <script>
-const LANE={browser:0,orchestrator:1,calc:2},EV=[],$=id=>document.getElementById(id);
+const LANE={browser:0,orchestrator:1,calc:2},EV=[],$=id=>document.getElementById(id);let cur=-1;
+// --- layout: collapse + resize (remembered) ---
+const root=document.documentElement;
+root.style.setProperty('--lw',(localStorage.labW||400)+'px');if(localStorage.labC==='1')document.body.classList.add('collapsed');
+$('tgl').onclick=()=>{document.body.classList.toggle('collapsed');localStorage.labC=document.body.classList.contains('collapsed')?1:0};
+$('grip').onmousedown=e=>{e.preventDefault();$('grip').classList.add('drag');
+ const mv=e=>{const w=Math.max(240,Math.min(innerWidth*.75,e.clientX));root.style.setProperty('--lw',w+'px');localStorage.labW=w};
+ const up=()=>{$('grip').classList.remove('drag');removeEventListener('mousemove',mv);removeEventListener('mouseup',up)};
+ addEventListener('mousemove',mv);addEventListener('mouseup',up)};
+// --- request builder ---
 const base=()=>'/tap/'+$('agent').value;
-function show(o){$('resp').textContent=typeof o==='string'?o:JSON.stringify(o,null,2);
- const t=o&&(o.result&&(o.result.task||o.result.statusUpdate||o.result));const st=t&&(t.status&&t.status.state||t.task&&t.task.status.state);
- $('state').textContent=st||'';const tk=o&&o.result&&o.result.task||o&&o.result&&o.result.statusUpdate;
- if(tk){$('taskId').value=tk.id||tk.taskId||$('taskId').value;$('ctxId').value=tk.contextId||$('ctxId').value}}
 const H={'content-type':'application/json','A2A-Version':'1.0','X-Lab-From':'browser'};
-async function discover(){const r=await fetch(base()+'/.well-known/agent-card.json',{headers:{'X-Lab-From':'browser'}});show(await r.json())}
+[['convert 100 USD to BRL and add 5','happy path'],['convert 5 XXX to BRL and add 1','FAILED'],['add 5','INPUT_REQUIRED'],['2+3*4','calc agent'],['sleep 20','to cancel (calc)']]
+ .forEach(([t,l])=>{const c=document.createElement('span');c.className='chip';c.textContent=l;c.title=t;c.onclick=()=>{$('text').value=t;if(t.startsWith('sleep')||t==='2+3*4')$('agent').value='calc'};$('chips').appendChild(c)});
+function setState(st){st=(st||'').replace('TASK_STATE_','');$('state').textContent=st||'–';$('state').className='badge '+st}
+function track(o){const s=o&&o.result||{};const t=s.task||s.statusUpdate||s.artifactUpdate||{};
+ const st=t.status&&t.status.state;if(st)setState(st);const id=t.id||t.taskId;if(id)$('taskId').value=id;if(t.contextId)$('ctxId').value=t.contextId}
+async function discover(){await fetch(base()+'/.well-known/agent-card.json',{headers:{'X-Lab-From':'browser'}})}
 function msgBody(method){const m={messageId:crypto.randomUUID(),role:'ROLE_USER',parts:[{text:$('text').value}]};
- if($('taskId').value)m.taskId=$('taskId').value;if($('ctxId').value)m.contextId=$('ctxId').value;
- return {jsonrpc:'2.0',id:1,method,params:{message:m}}}
-function send(stream){$('body').value=JSON.stringify(msgBody(stream?'SendStreamingMessage':'SendMessage'),null,2);post()}
-function rpc(method){$('body').value=JSON.stringify({jsonrpc:'2.0',id:1,method,params:{id:$('taskId').value}},null,2);post()}
-async function post(){const b=$('body').value;const r=await fetch(base()+'/',{method:'POST',headers:H,body:b});
- if((r.headers.get('content-type')||'').includes('event-stream')){$('resp').textContent='';const rd=r.body.getReader(),d=new TextDecoder();
-  for(;;){const{done,value}=await rd.read();if(done)break;const t=d.decode(value);$('resp').textContent+=t;
-   for(const l of t.split('\n'))if(l.startsWith('data:'))try{show2(JSON.parse(l.slice(5)))}catch{}}}
- else show(await r.json())}
-function show2(o){const s=o.result||{};const t=s.task||s.statusUpdate||{};const st=t.status&&t.status.state;if(st)$('state').textContent=st;
- if(t.id||t.taskId)$('taskId').value=t.id||t.taskId;if(t.contextId)$('ctxId').value=t.contextId}
-async function clearAll(){await fetch('/clear',{method:'POST'});EV.length=0;$('rows').innerHTML=''}
-function add(ev){EV.push(ev);const row=document.createElement('div');row.className='row';
+ if($('taskId').value)m.taskId=$('taskId').value;if($('ctxId').value)m.contextId=$('ctxId').value;return{jsonrpc:'2.0',id:1,method,params:{message:m}}}
+function send(s){$('body').value=JSON.stringify(msgBody(s?'SendStreamingMessage':'SendMessage'),null,2);post()}
+function rpc(m){$('body').value=JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:{id:$('taskId').value}},null,2);post()}
+async function post(){const r=await fetch(base()+'/',{method:'POST',headers:H,body:$('body').value});
+ if((r.headers.get('content-type')||'').includes('event-stream')){const rd=r.body.getReader(),d=new TextDecoder();
+  for(;;){const{done,value}=await rd.read();if(done)break;for(const l of d.decode(value).split('\n'))if(l.startsWith('data:'))try{track(JSON.parse(l.slice(5)))}catch{}}}
+ else track(await r.json())}
+async function clearAll(){await fetch('/clear',{method:'POST'});EV.length=0;$('rows').innerHTML='';$('empty').style.display='';setState('')}
+// --- sequence ---
+function add(ev){EV.push(ev);$('empty').style.display='none';const idx=EV.length-1;const row=document.createElement('div');row.className='row';
  const c=i=>(i*2+1)/6*100;
- if(ev.kind==='step'){const l=LANE[ev.agent];row.innerHTML=`<span class="step" style="left:${c(l)-8}%">${ev.agent}: ${ev.step} ${JSON.stringify(ev.data).slice(0,60)}</span>`}
+ if(ev.kind==='step'){row.innerHTML=`<span class="step" style="left:${c(LANE[ev.agent])}%" title="${ev.agent}: ${ev.step}">${ev.agent} · ${ev.step}</span>`}
  else{const a=c(LANE[ev.from]),b=c(LANE[ev.to]),cls=ev.kind==='request'?'':ev.kind==='response'?'res':'sse';
-  row.innerHTML=`<div class="arrow ${cls} ${b>a?'r':'l'}" style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"><span class="lbl" style="left:4px">${ev.label}</span></div>`}
- row.onclick=()=>{document.querySelectorAll('.row.sel').forEach(r=>r.classList.remove('sel'));row.classList.add('sel');
-  $('detail').textContent=JSON.stringify(ev,null,2)};
- $('rows').appendChild(row)}
+  row.innerHTML=`<div class="arrow ${cls} ${b>a?'r':'l'}" style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"><span class="lbl">${ev.label}</span></div>`}
+ row.onclick=()=>openM(idx);$('rows').appendChild(row);$('seq').scrollTop=1e9}
 new EventSource('/events').onmessage=e=>add(JSON.parse(e.data));
+// --- modal ---
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hl=o=>esc(JSON.stringify(o,null,2)).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null|-?\d+\.?\d*)\b/g,(m,s,c,n)=>s?(c?`<span class="jk">${s}</span>${c}`:`<span class="js">${s}</span>`):`<span class="jn">${n}</span>`);
+const EXPL={request:'The caller sends an A2A request (HTTP + JSON-RPC).',response:'The agent answers. Look at result.task.status.state and artifacts.',sse:'One Server-Sent Event of a streaming call.',step:'An internal step reported by the agent (not on the wire).'};
+function openM(i){cur=i;const e=EV[i];$('mt').textContent=e.kind==='step'?`${e.agent} · ${e.step}`:e.label;
+ const meta=[`#${i+1}`,e.kind,e.kind==='step'?e.agent:`${e.from} → ${e.to}`,new Date(e.ts*1000).toLocaleTimeString(),e.ms!=null?e.ms+' ms':'',e.status||''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+ let h=`<div class="meta">${meta}</div><p class="hint">${EXPL[e.kind]}</p>`;
+ if(e.http)h+=`<p><code>${esc(e.http)}</code></p>`;
+ if(e.headers)h+=`<details><summary>HTTP headers</summary><pre>${hl(e.headers)}</pre></details>`;
+ const b=e.kind==='step'?e.data:e.body;h+=`<h3>${e.kind==='request'?'Request body':e.kind==='step'?'Data':'Body'}</h3><pre>${b==null?'(empty)':typeof b==='string'?esc(b):hl(b)}</pre>`;
+ $('mb').innerHTML=h;$('modal').classList.add('on')}
+function closeM(){$('modal').classList.remove('on')}
+function nav(d){const n=cur+d;if(n>=0&&n<EV.length)openM(n)}
+function copy(){const e=EV[cur];navigator.clipboard.writeText(JSON.stringify(e.kind==='step'?e.data:e.body,null,2))}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+addEventListener('keydown',e=>{if(!$('modal').classList.contains('on'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowLeft')nav(-1);if(e.key==='ArrowRight')nav(1)});
 </script>
+</html>

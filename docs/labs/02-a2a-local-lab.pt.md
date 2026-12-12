@@ -2,6 +2,9 @@
 
 Aprenda todo o fluxo do A2A (descoberta, ciclo de vida da task, streaming, falha, cancelamento) **sem LLM e sem nuvem**. Código: [`labs/a2a-local-lab`](https://github.com/felipewind/ai-agent-engineering/tree/main/labs/a2a-local-lab). Baseado no `a2a-sdk` 1.4 (protocolo v1.0, binding JSON-RPC).
 
+!!! tip "Execução guiada"
+    [Abra a apresentação guiada](../slides/a2a-lab.html?lang=pt){ target=_blank } em outra aba: ela conduz cada passo abaixo e explica o que acontece.
+
 ## O que você recebe
 
 ```mermaid
@@ -43,7 +46,7 @@ Abra <http://localhost:8000>. Sem `uv`: em cada pasta rode `python -m venv .venv
 6. **Cancelar**: escolha o agente `calc`, envie `sleep 20` com streaming e clique em *CancelTask* (usa o último `taskId`): o estado vira `CANCELED`.
 7. **Quebre de propósito**: edite o corpo JSON (método errado, sem `messageId`) e leia o erro JSON-RPC.
 
-Clique em qualquer linha para ver a requisição, resposta ou evento completo.
+Clique em qualquer seta para abrir uma janela com os dados completos (← → navegam entre eventos). Arraste a divisória para redimensionar o painel esquerdo ou use ☰ para recolhê-lo.
 
 ## O que vale observar
 

@@ -123,5 +123,6 @@ nav:
   - Labs:
       - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md
       - "Lab 2: A2A local lab": labs/02-a2a-local-lab.md
+      - "Lab 2: Guided slide deck": slides/a2a-lab.html
   - Contributing: contributing.md
   - Style guide: style-guide.md
