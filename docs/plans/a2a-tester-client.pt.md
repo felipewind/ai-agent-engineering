@@ -1,6 +1,6 @@
 # Plano: Cliente Testador A2A (front end)
 
-> Status: **plano**, ainda não implementado.
+> Status: **v1 implementada**, veja o [Lab 3](../labs/03-a2a-tester.md).
 
 Um app web independente que funciona como **cliente de teste genérico para qualquer agente exposto via A2A**: conecta por URL, descobre o Agent Card, envia todas as operações A2A e **mostra exatamente o que foi enviado e o que voltou**.
 

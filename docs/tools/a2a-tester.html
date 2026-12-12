@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2A Tester Client</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#0f1117;color:#e6e6e6}
+header{padding:10px 16px;background:#161a23;border-bottom:1px solid #2a2f3a;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:16px;margin:0 12px 0 0}input,select,textarea,button{font:inherit;background:#0b0d12;color:#e6e6e6;border:1px solid #2f3542;border-radius:6px;padding:6px 8px}
+button{background:#3b5bdb;border:0;cursor:pointer}button.sec{background:#2f3542}button:disabled{opacity:.5}
+main{display:grid;grid-template-columns:340px 1fr 1fr;gap:10px;padding:10px;height:calc(100vh - 60px)}
+section{background:#161a23;border:1px solid #2a2f3a;border-radius:8px;padding:10px;overflow:auto;min-height:0}
+h2{font-size:13px;text-transform:uppercase;color:#8b93a7;margin:4px 0 8px}label{display:block;margin:8px 0 2px;color:#8b93a7;font-size:12px}
+textarea,.full{width:100%}pre{white-space:pre-wrap;word-break:break-word;background:#0b0d12;padding:8px;border-radius:6px;margin:4px 0;font-size:12px}
+.log div.row{padding:6px;border-bottom:1px solid #2a2f3a;cursor:pointer}.log div.row:hover,.log div.sel{background:#1f2533}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;margin-right:4px}.out{background:#1c3d7a}.in{background:#1d5c3a}.ev{background:#5c4a1d}.err{background:#7a1c1c}
+svg text{fill:#e6e6e6;font-size:11px}.chip{cursor:pointer;text-decoration:underline}
+@media(max-width:1000px){main{grid-template-columns:1fr;height:auto}}
+</style></head><body>
+<header><h1>A2A Tester</h1>
+<input id="url" size="38" placeholder="Agent base URL, e.g. http://localhost:9001" value="http://localhost:9001">
+<input id="proxy" size="22" placeholder="Proxy (optional) http://localhost:8787">
+<select id="dialect" title="Protocol dialect"><option value="v1">A2A v1.0 (SendMessage)</option><option value="v03">A2A v0.3 (message/send)</option></select>
+<input id="auth" size="16" type="password" placeholder="Bearer token (memory only)">
+<button id="connect">Connect</button><button class="sec" id="export">Export</button><button class="sec" id="clear">Clear</button>
+</header>
+<main>
+<section><h2>Agent Card</h2><div id="card">Not connected.</div>
+<h2 style="margin-top:14px">Compose</h2>
+<label>JSON-RPC endpoint (from card, editable)</label><input id="ep" class="full">
+<label>Operation</label><select id="op" class="full"><option>SendMessage</option><option>SendStreamingMessage</option><option>GetTask</option><option>ListTasks</option><option>CancelTask</option><option>SubscribeToTask</option><option>Raw JSON-RPC</option></select>
+<div id="msgBox"><label>Message text</label><textarea id="text" rows="3">2+3*4</textarea></div>
+<label>contextId</label><input id="ctx" class="full"><label>taskId</label><input id="task" class="full">
+<div id="rawBox" hidden><label>Raw request body</label><textarea id="raw" rows="8"></textarea></div>
+<p><button id="send" disabled>Send</button></p>
+<h2>Tasks</h2><div id="tasks"></div></section>
+<section><h2>Flow</h2><svg id="seq" width="100%"></svg></section>
+<section class="log"><h2>Wire log</h2><div id="log"></div><h2>Detail</h2><div id="detail">Click a row or an arrow.</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);const S={card:null,endpoint:null,ex:[],tasks:{},sel:null};
+const M={v1:{SendMessage:'SendMessage',SendStreamingMessage:'SendStreamingMessage',GetTask:'GetTask',ListTasks:'ListTasks',CancelTask:'CancelTask',SubscribeToTask:'SubscribeToTask'},
+ v03:{SendMessage:'message/send',SendStreamingMessage:'message/stream',GetTask:'tasks/get',ListTasks:'tasks/list',CancelTask:'tasks/cancel',SubscribeToTask:'tasks/resubscribe'}};
+const uid=()=>crypto.randomUUID();
+function via(u){const p=$('proxy').value.trim();return p?p.replace(/\/$/,'')+'/proxy?url='+encodeURIComponent(u):u}
+function hdrs(extra={}){const h={...extra};const t=$('auth').value.trim();if(t)h.Authorization='Bearer '+t;if($('dialect').value==='v1')h['A2A-Version']='1.0';return h}
+const mask=h=>Object.fromEntries(Object.entries(h).map(([k,v])=>[k,/auth|key|token/i.test(k)?'***':v]));
+function add(e){S.ex.push(e);render();return e}
+async function call(op,req){const e=add({id:uid(),at:Date.now(),op,request:{method:req.method,url:req.url,headers:mask(req.headers||{}),body:req.body},events:[]});
+ try{const r=await fetch(via(req.url),{method:req.method,headers:req.headers,body:req.body?JSON.stringify(req.body):undefined});
+  e.response={status:r.status,headers:Object.fromEntries(r.headers)};
+  if((r.headers.get('content-type')||'').includes('text/event-stream')){const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+   for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+    while((i=buf.search(/\r?\n\r?\n/))>=0){const blk=buf.slice(0,i);buf=buf.slice(i).replace(/^\r?\n\r?\n/,'');
+     const data=blk.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('\n');if(!data)continue;
+     let j;try{j=JSON.parse(data)}catch{j=data}e.events.push({at:Date.now(),data:j});track(j);render()}}
+  }else{const t=await r.text();try{e.response.body=JSON.parse(t)}catch{e.response.body=t}track(e.response.body)}
+ }catch(err){e.error=String(err)+' (CORS? try the proxy)'}e.ms=Date.now()-e.at;render();return e}
+function track(j){const r=j&&j.result!==undefined?j.result:j;if(!r||typeof r!=='object')return;
+ const cands=[r,r.task,r.statusUpdate,r.status_update,r.artifactUpdate,r.message,...(Array.isArray(r.tasks)?r.tasks:[])].filter(Boolean);
+ for(const c of cands){const tid=c.taskId||(c.status&&c.id)||(c.kind==='task'&&c.id);const ctx=c.contextId;if(ctx)$('ctx').value=ctx;
+  if(tid){$('task').value=tid;const st=c.status&&c.status.state;S.tasks[tid]=S.tasks[tid]||{states:[]};if(st&&S.tasks[tid].states.at(-1)!==st)S.tasks[tid].states.push(st)}}}
+function msg(){const d=$('dialect').value,t=$('text').value,ctx=$('ctx').value||undefined,task=(()=>{const t=$("task").value,s=S.tasks[t];return t&&(!s||/input|auth/i.test(s.states.at(-1)||""))?t:undefined})();
+ return d==='v1'?{messageId:uid(),role:'ROLE_USER',parts:[{text:t}],contextId:ctx,taskId:task}:{kind:'message',messageId:uid(),role:'user',parts:[{kind:'text',text:t}],contextId:ctx,taskId:task}}
+function params(op){const d=$('dialect').value,tid=$('task').value;
+ if(op.includes('Message'))return{message:msg()};if(op==='ListTasks')return $('ctx').value?{contextId:$('ctx').value}:{};
+ return d==='v1'?{id:tid}:{id:tid}}
+function rpc(op){if(op==='Raw JSON-RPC'){const b=JSON.parse($('raw').value);return{b,name:b.method}}
+ const name=M[$('dialect').value][op];return{b:{jsonrpc:'2.0',id:uid(),method:name,params:params(op)},name}}
+$('connect').onclick=async()=>{const base=$('url').value.replace(/\/$/,'');let e=await call('GetAgentCard',{method:'GET',url:base+'/.well-known/agent-card.json',headers:hdrs()});
+ if(e.response&&e.response.status===404)e=await call('GetAgentCard',{method:'GET',url:base+'/.well-known/agent.json',headers:hdrs()});
+ const c=e.response&&e.response.body;if(!c||typeof c!=='object'){$('card').textContent='Could not read the Agent Card.';return}S.card=c;
+ const iface=(c.supportedInterfaces||[]).find(i=>/jsonrpc/i.test(i.protocolBinding||''));S.endpoint=(iface&&iface.url)||c.url||base;$("ep").value=S.endpoint;
+ if(c.protocolVersion&&c.protocolVersion.startsWith('0.'))$('dialect').value='v03';
+ const caps=c.capabilities||{};$('card').innerHTML=`<b>${esc(c.name||'?')}</b> <small>${esc(c.version||'')}</small><br>${esc(c.description||'')}<br><small>Endpoint: ${esc(S.endpoint)}<br>Streaming: ${!!caps.streaming} · Push: ${!!caps.pushNotifications}</small><br>Skills: ${(c.skills||[]).map(s=>'<span class=tag style="background:#2f3542">'+esc(s.name||s.id)+'</span>').join('')||'none'}`;$('send').disabled=false};
+$('send').onclick=()=>{let r;try{r=rpc($('op').value)}catch(x){alert('Invalid JSON: '+x);return}
+ const stream=/stream|SubscribeToTask|resubscribe/i.test(r.name);call($('op').value==='Raw JSON-RPC'?r.name:$('op').value,{method:'POST',url:$("ep").value||S.endpoint,headers:hdrs({'Content-Type':'application/json',Accept:stream?'text/event-stream':'application/json'}),body:r.b})};
+$('op').onchange=()=>{const o=$('op').value;$('msgBox').hidden=!o.includes('Message');$('rawBox').hidden=o!=='Raw JSON-RPC';if(o==='Raw JSON-RPC'&&!$('raw').value)$('raw').value=JSON.stringify(rpc('SendMessage').b,null,2)};
+$('clear').onclick=()=>{S.ex=[];S.tasks={};S.sel=null;render()};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({agent:$('url').value,card:S.card,exchanges:S.ex},null,2)],{type:'application/json'}));a.download='a2a-session.json';a.click()};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const js=o=>esc(JSON.stringify(o,null,2));
+function show(id){S.sel=id;const e=S.ex.find(x=>x.id===id);if(!e)return;const r=e.request;
+ const curl=`curl -X ${r.method} '${r.url}' `+Object.entries(r.headers).map(([k,v])=>`-H '${k}: ${v}' `).join('')+(r.body?`-d '${JSON.stringify(r.body)}'`:'');
+ $('detail').innerHTML=`<b>${esc(e.op)}</b> ${e.ms!=null?e.ms+' ms':'…'}<h2>Request</h2><pre>${esc(r.method+' '+r.url)}\n${js(r.headers)}\n\n${r.body?js(r.body):''}</pre><small class=chip id=cp>copy as cURL</small>`+
+ (e.response?`<h2>Response ${e.response.status}</h2><pre>${js(e.response.headers)}\n\n${e.response.body!==undefined?js(e.response.body):''}</pre>`:'')+
+ (e.events.length?`<h2>SSE events (${e.events.length})</h2>`+e.events.map((v,i)=>`<pre>#${i+1} +${v.at-e.at}ms\n${js(v.data)}</pre>`).join(''):'')+(e.error?`<pre class=err>${esc(e.error)}</pre>`:'');
+ $('cp').onclick=()=>navigator.clipboard.writeText(curl);render(true)}
+function label(d){const r=d&&d.result!==undefined?d.result:d;if(d&&d.error)return'error '+(d.error.code||'');if(!r||typeof r!=='object')return'data';
+ const s=(r.statusUpdate||r.status_update||r.task||r).status;if(s&&s.state)return String(s.state).replace('TASK_STATE_','').toLowerCase();
+ if(r.artifactUpdate||r.kind==='artifact-update')return'artifact';if(r.message||r.kind==='message'||r.role)return'message';return r.kind||'result'}
+function render(skipDetail){$('log').innerHTML=S.ex.map(e=>`<div class="row ${S.sel===e.id?'sel':''}" data-id=${e.id}><span class="tag out">→</span>${esc(e.op)} ${e.response?`<span class="tag ${e.response.status<400?'in':'err'}">${e.response.status}</span>`:''}${e.events.length?`<span class="tag ev">${e.events.length} ev</span>`:''}${e.error?'<span class="tag err">fail</span>':''}<small style="float:right">${e.ms!=null?e.ms+'ms':'…'}</small></div>`).join('');
+ document.querySelectorAll('.log .row').forEach(d=>d.onclick=()=>show(d.dataset.id));
+ $('tasks').innerHTML=Object.entries(S.tasks).map(([id,t])=>`<div><small class=chip data-t="${esc(id)}">${esc(id.slice(0,8))}…</small> ${t.states.map(esc).join(' → ')}</div>`).join('')||'<small>none yet</small>';
+ document.querySelectorAll('[data-t]').forEach(d=>d.onclick=()=>{$('task').value=d.dataset.t});
+ const W=$('seq').clientWidth||400,xC=60,xA=W-60,rows=[];for(const e of S.ex){rows.push({id:e.id,dir:1,t:e.op+(e.request.body&&e.request.body.method?' ('+e.request.body.method+')':'')});
+  for(const v of e.events)rows.push({id:e.id,dir:-1,t:'SSE: '+label(v.data),ev:1});if(e.response&&!e.events.length)rows.push({id:e.id,dir:-1,t:e.response.status+' '+label(e.response.body)});if(e.error)rows.push({id:e.id,dir:-1,t:'error',err:1})}
+ const H=50+rows.length*30;$('seq').setAttribute('height',H);
+ let s=`<defs><marker id=a markerWidth=8 markerHeight=8 refX=7 refY=4 orient=auto><path d="M0,0L8,4L0,8z" fill="#8b93a7"/></marker></defs><text x=${xC} y=16 text-anchor=middle>Client</text><text x=${xA} y=16 text-anchor=middle>${esc((S.card&&S.card.name)||'Agent')}</text><line x1=${xC} y1=24 x2=${xC} y2=${H} stroke=#2f3542 /><line x1=${xA} y1=24 x2=${xA} y2=${H} stroke=#2f3542 />`;
+ rows.forEach((r,i)=>{const y=44+i*30,c=r.err?'#e03131':r.dir>0?'#4c6ef5':r.ev?'#f08c00':'#37b24d',[x1,x2]=r.dir>0?[xC,xA]:[xA,xC];
+  s+=`<g data-id=${r.id} style="cursor:pointer;opacity:${S.sel&&S.sel!==r.id?.45:1}"><line x1=${x1} y1=${y} x2=${x2} y2=${y} stroke=${c} stroke-width=2 marker-end=url(#a) ${r.ev?'stroke-dasharray="4 3"':''}/><text x=${(xC+xA)/2} y=${y-5} text-anchor=middle>${esc(r.t.slice(0,60))}</text></g>`});
+ $('seq').innerHTML=s;$('seq').querySelectorAll('g[data-id]').forEach(g=>g.onclick=()=>show(g.dataset.id));
+ if(!skipDetail&&S.sel)show(S.sel)}
+window.onresize=()=>render(true);render();
+</script></body></html>

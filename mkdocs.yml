@@ -65,6 +65,8 @@ plugins:
             Labs: Laboratórios
             Plans: Planos
             "A2A tester client": "Cliente testador A2A"
+            "Lab 3: A2A tester client": "Lab 3: Cliente testador A2A"
+            "A2A Tester (app)": "Testador A2A (app)"
             Contributing: Contribuindo
             "LLM fundamentals": "Fundamentos de LLMs"
             "The agent loop": "O loop do agente"
@@ -126,6 +128,8 @@ nav:
       - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md
       - "Lab 2: A2A local lab": labs/02-a2a-local-lab.md
       - "Lab 2: Guided slide deck": slides/a2a-lab.html
+      - "Lab 3: A2A tester client": labs/03-a2a-tester.md
+      - "A2A Tester (app)": tools/a2a-tester.html
   - Plans:
       - "A2A tester client": plans/a2a-tester-client.md
   - Contributing: contributing.md
