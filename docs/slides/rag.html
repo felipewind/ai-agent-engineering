@@ -54,6 +54,14 @@ button:hover{background:var(--acc);color:#fff}
 </section>
 
 <section class="slide">
+<h2><span class="en">First, indexing (done once, offline)</span><span class="pt">Primeiro, a indexação (uma vez, offline)</span></h2>
+<p class="en">Before any question, we prepare the knowledge. <b>Sources</b> can be text files, PDFs, Word docs, web pages, wikis, databases.</p><p class="pt">Antes de qualquer pergunta, preparamos o conhecimento. As <b>fontes</b> podem ser arquivos de texto, PDFs, documentos Word, páginas web, wikis, bancos de dados.</p>
+<div class="fl"><div class="card">📄 <span class="en">Documents (txt, PDF…)</span><span class="pt">Documentos (txt, PDF…)</span></div><span class="ar">→</span><div class="card">✂️ <span class="en">Split into chunks</span><span class="pt">Dividir em chunks</span></div><span class="ar">→</span><div class="card">🔢 <span class="en">Embedding model → vectors</span><span class="pt">Modelo de embedding → vetores</span></div><span class="ar">→</span><div class="card b">🗄️ <span class="en">Vector database</span><span class="pt">Banco de dados vetorial</span></div></div>
+<p class="en">Chunks of roughly 200-1000 tokens, often with some overlap, keep each idea in one piece. Each vector is stored next to its original text.</p><p class="pt">Chunks de ~200-1000 tokens, geralmente com sobreposição, mantêm cada ideia inteira. Cada vetor é guardado junto do texto original.</p>
+<p class="en mut">Next: what embeddings are, then how we retrieve from this database.</p><p class="pt mut">A seguir: o que são embeddings e como recuperamos dados desse banco.</p>
+</section>
+
+<section class="slide">
 <span class="step">1</span><h2><span class="en">Embeddings: text becomes numbers</span><span class="pt">Embeddings: texto vira números</span></h2>
 <p class="en ">An <b>embedding model</b> reads a text and returns a fixed-length list of numbers (a vector). Type a sentence:</p><p class="pt ">Um <b>modelo de embedding</b> lê um texto e devolve uma lista de números de tamanho fixo (um vetor). Digite uma frase:</p>
 <p><input id="sent" value="The cat sleeps on the sofa" style="width:min(520px,95%);font-size:1.1rem;padding:.4em"></p><div class="vec" id="vecout"></div><p class="en mut">Toy 8-number demo (made from the text, not a real model). Real models return 384 to 3072 numbers.</p><p class="pt mut">Demo de brinquedo com 8 números (gerados do texto, não de um modelo real). Modelos reais devolvem de 384 a 3072 números.</p>
@@ -99,12 +107,6 @@ button:hover{background:var(--acc);color:#fff}
 <h2><span class="en">Similarity = distance between vectors</span><span class="pt">Similaridade = distância entre vetores</span></h2>
 <p class="en ">To compare two vectors we measure the angle between them: <b>cosine similarity</b> (1 = same direction, 0 = unrelated). Dot product and Euclidean distance are common alternatives.</p><p class="pt ">Para comparar dois vetores medimos o ângulo entre eles: <b>similaridade de cosseno</b> (1 = mesma direção, 0 = sem relação). Produto escalar e distância euclidiana são alternativas comuns.</p>
 <div class="card"><div class="vec">cos("cat","kitten") ≈ 0.91<br>cos("cat","invoice") ≈ 0.08</div></div><p class="en ">A <b>vector database</b> stores millions of vectors and finds the nearest ones fast (approximate search: HNSW, IVF).</p><p class="pt ">Um <b>banco vetorial</b> guarda milhões de vetores e encontra os mais próximos rapidamente (busca aproximada: HNSW, IVF).</p>
-
-</section>
-
-<section class="slide">
-<h2><span class="en">Step 0: indexing (done once, offline)</span><span class="pt">Passo 0: indexação (uma vez, offline)</span></h2>
-<div class="fl"><div class="card">📄 <span class="en">Documents</span><span class="pt">Documentos</span></div><span class="ar">→</span><div class="card">✂️ <span class="en">Split into chunks</span><span class="pt">Dividir em chunks</span></div><span class="ar">→</span><div class="card">🔢 <span class="en">Embed each chunk</span><span class="pt">Gerar embedding de cada chunk</span></div><span class="ar">→</span><div class="card b">🗄️ <span class="en">Store in vector DB</span><span class="pt">Guardar no banco vetorial</span></div></div><p class="en ">Chunks of roughly 200-1000 tokens, often with some overlap, keep each idea in one piece. Store the original text next to each vector.</p><p class="pt ">Chunks de ~200-1000 tokens, geralmente com sobreposição, mantêm cada ideia inteira. Guarde o texto original junto de cada vetor.</p>
 
 </section>
 
