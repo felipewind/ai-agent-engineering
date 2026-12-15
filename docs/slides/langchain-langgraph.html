@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangChain and LangGraph · AI Agent Engineering</title>
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--acc:#0369a1;--acc2:#7c3aed;--card:#ffffff;--ok:#15803d;--warn:#b45309}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+[data-lang=en] .pt,[data-lang=pt] .en{display:none!important}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0 0 56px 0;padding:4vh 7vw;display:none;flex-direction:column;justify-content:center;overflow:auto}
+.slide.on{display:flex;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 .4em;line-height:1.1}
+h2{font-size:clamp(1.5rem,3.2vw,2.4rem);margin:0 0 .6em;color:var(--acc)}
+p,li{font-size:clamp(1rem,1.9vw,1.4rem);line-height:1.5;margin:.3em 0}
+ul{padding-left:1.2em}
+.step{display:inline-block;background:var(--acc2);color:#fff;font-weight:700;border-radius:999px;padding:.1em .8em;font-size:.9rem;margin-bottom:.6em;align-self:flex-start}
+pre{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:1em 1.2em;font-size:clamp(.75rem,1.45vw,1.05rem);line-height:1.45;overflow:auto;margin:.6em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.k{color:var(--acc)}.s{color:var(--ok)}.c{color:var(--mut)}.h{background:#fde68a;border-radius:3px;padding:0 2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);box-shadow:0 1px 4px #0002;border-radius:12px;padding:1em 1.2em;border-left:4px solid var(--acc)}
+.card.b{border-color:var(--acc2)}
+.mut{color:var(--mut)}
+.pill{display:inline-block;padding:.1em .7em;border-radius:999px;background:#e2e8f0;margin:.15em;font-size:clamp(.85rem,1.6vw,1.2rem)}
+.pill.on{background:var(--acc);color:#fff;font-weight:700}
+.seq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.7rem,1.4vw,1rem);line-height:1.7}
+.nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-top:1px solid #cbd5e1}
+button{background:#e2e8f0;color:var(--fg);border:0;border-radius:8px;padding:.5em 1em;font-size:1rem;cursor:pointer}
+button:hover{background:var(--acc);color:#fff}
+.bar{flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.nav a{color:var(--mut);font-size:.9rem}
+.tok{display:inline-block;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:6px;padding:.05em .4em;margin:.12em;font-family:ui-monospace,monospace}.tok i{font-style:normal;color:var(--acc2);font-size:.7em;margin-left:.3em}.row{display:flex;align-items:center;gap:.6em;margin:.25em 0;font-size:clamp(.9rem,1.7vw,1.25rem)}.row b{width:5.5em}.row .tr{flex:1;height:1.2em;background:#e2e8f0;border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;transition:width .25s}.row span{width:3.5em;text-align:right;font-variant-numeric:tabular-nums}input[type=range]{width:min(420px,70%);accent-color:var(--acc2)}.mm{background:#fff;border-radius:12px;box-shadow:0 1px 4px #0002;padding:.6em;text-align:center}.mm svg{max-height:52vh;max-width:100%}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw}@media(max-width:800px){.cols3{grid-template-columns:1fr}}</style>
+</head>
+<body data-lang="en">
+<div class="deck" id="deck">
+
+<section class="slide">
+<h1><span class="en">LangChain and LangGraph</span><span class="pt">LangChain e LangGraph</span></h1>
+<p class="en">A beginner tour: what each library is for, how LangGraph models an agent as a graph, and how short-term memory works.</p>
+<p class="pt">Um tour para iniciantes: para que serve cada biblioteca, como o LangGraph modela um agente como grafo, e como funciona a memória de curto prazo.</p>
+<p class="mut en">Use → / ← or Space. Press L to switch language.</p>
+<p class="mut pt">Use → / ← ou Espaço. Tecle L para trocar o idioma.</p>
+</section>
+
+<section class="slide">
+<span class="step">LangChain</span>
+<h2><span class="en">Goal: connect models, tools and data</span><span class="pt">Objetivo: conectar modelos, ferramentas e dados</span></h2>
+<div class="en"><p>LangChain is a toolbox of <b>building blocks</b> for LLM apps, with one common interface for many providers.</p></div>
+<div class="pt"><p>LangChain é uma caixa de ferramentas com <b>blocos de construção</b> para apps com LLM, com uma interface comum para vários provedores.</p></div>
+<div class="cols3">
+<div class="card"><b>Models</b><p class="en">Swap OpenAI, Anthropic, Ollama… with one line.</p><p class="pt">Troque OpenAI, Anthropic, Ollama… com uma linha.</p></div>
+<div class="card b"><b>Tools</b><p class="en">Python functions the model can ask to call.</p><p class="pt">Funções Python que o modelo pode pedir para chamar.</p></div>
+<div class="card"><b>Prompts · Parsers · Retrievers</b><p class="en">Templates, structured output, document search.</p><p class="pt">Templates, saída estruturada, busca em documentos.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<span class="step">LangChain</span>
+<h2><span class="en">Components chained together</span><span class="pt">Componentes encadeados</span></h2>
+<p class="en">A <b>chain</b> pipes the output of one component into the next: a fixed, straight line.</p>
+<p class="pt">Uma <b>chain</b> passa a saída de um componente para o próximo: uma linha reta e fixa.</p>
+<p><span class="pill">prompt</span> → <span class="pill on">model</span> → <span class="pill">parser</span></p>
+<pre><code>chain = prompt | model | parser
+chain.invoke({"topic": "agents"})</code></pre>
+<p class="mut en">Model + tools: the model <i>asks</i> to call a tool, your code runs it and returns the result.</p>
+<p class="mut pt">Modelo + ferramentas: o modelo <i>pede</i> para chamar uma ferramenta, seu código executa e devolve o resultado.</p>
+</section>
+
+<section class="slide">
+<span class="step">LangGraph</span>
+<h2><span class="en">Goal: agents that loop, branch and remember</span><span class="pt">Objetivo: agentes que repetem, ramificam e lembram</span></h2>
+<p class="en">A chain only goes forward. Agents need to <b>decide, repeat and keep state</b>. LangGraph models this as a <b>stateful graph</b>.</p>
+<p class="pt">Uma chain só segue em frente. Agentes precisam <b>decidir, repetir e manter estado</b>. O LangGraph modela isso como um <b>grafo com estado</b>.</p>
+<div class="cols3">
+<div class="card"><b>State</b><p class="en">Shared data (e.g. the message list) that every step reads and updates.</p><p class="pt">Dados compartilhados (ex.: lista de mensagens) que cada passo lê e atualiza.</p></div>
+<div class="card b"><b>Nodes</b><p class="en">Functions that do work: call the LLM, run a tool.</p><p class="pt">Funções que fazem o trabalho: chamar a LLM, executar uma ferramenta.</p></div>
+<div class="card"><b>Edges</b><p class="en">Which node runs next. <b>Conditional edges</b> (dotted) choose at runtime. Loops are allowed.</p><p class="pt">Qual nó roda em seguida. <b>Arestas condicionais</b> (pontilhadas) escolhem em tempo de execução. Loops são permitidos.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<span class="step">1</span>
+<h2><span class="en">Example 1: the tool-calling agent loop</span><span class="pt">Exemplo 1: o loop do agente com ferramentas</span></h2>
+<div class="mm"><pre class="mermaid" data-src="g1"></pre></div>
+<p class="en">The <b>agent</b> node calls the LLM. If it asks for a tool, the conditional edge goes to <b>tools</b>, which returns to <b>agent</b> (a loop). Otherwise it ends.</p>
+<p class="pt">O nó <b>agent</b> chama a LLM. Se ela pedir uma ferramenta, a aresta condicional vai para <b>tools</b>, que volta para <b>agent</b> (um loop). Senão, termina.</p>
+</section>
+
+<section class="slide">
+<span class="step">2</span>
+<h2><span class="en">Example 2: router and supervisor</span><span class="pt">Exemplo 2: roteador e supervisor</span></h2>
+<div class="mm"><pre class="mermaid" data-src="g2"></pre></div>
+<p class="en">A <b>router</b> picks one specialist (scientific or web search). The <b>supervisor</b> combines the result into the final answer.</p>
+<p class="pt">Um <b>router</b> escolhe um especialista (busca científica ou web). O <b>supervisor</b> combina o resultado na resposta final.</p>
+</section>
+
+<section class="slide">
+<span class="step">Memory</span>
+<h2><span class="en">Short-term memory = state per thread</span><span class="pt">Memória de curto prazo = estado por thread</span></h2>
+<div class="en"><p>By default each run starts empty: the agent forgets the previous question.</p><p>With a <b>checkpointer</b>, LangGraph saves the state after every step. Runs that share the same <b>thread_id</b> continue the same conversation.</p></div>
+<div class="pt"><p>Por padrão cada execução começa vazia: o agente esquece a pergunta anterior.</p><p>Com um <b>checkpointer</b>, o LangGraph salva o estado após cada passo. Execuções com o mesmo <b>thread_id</b> continuam a mesma conversa.</p></div>
+<div class="cols">
+<div class="card"><b>thread_id = "ana"</b><p class="seq">“My name is Ana”<br>“What is my name?” → <span class="h">Ana</span></p></div>
+<div class="card b"><b>thread_id = "bob"</b><p class="seq">“What is my name?” → <span class="h">I don't know</span></p></div>
+</div>
+<p class="mut en">Each thread has its own saved state. Different thread, different memory.</p>
+<p class="mut pt">Cada thread tem seu próprio estado salvo. Outra thread, outra memória.</p>
+</section>
+
+<section class="slide">
+<span class="step">Memory</span>
+<h2><span class="en">Where is it stored? In RAM</span><span class="pt">Onde fica guardada? Na RAM</span></h2>
+<div class="en"><p><b>InMemorySaver</b> (older name: <b>MemorySaver</b>) keeps checkpoints in your program's memory: simple, fast, perfect for learning.</p><p>Trade-off: when the process stops, the memory is gone. Production uses a database checkpointer (SQLite, Postgres).</p></div>
+<div class="pt"><p>O <b>InMemorySaver</b> (nome antigo: <b>MemorySaver</b>) guarda os checkpoints na memória do seu programa: simples, rápido, ótimo para aprender.</p><p>Contrapartida: ao encerrar o processo, a memória some. Em produção usa-se checkpointer com banco (SQLite, Postgres).</p></div>
+<pre><code><span class="k">from</span> langgraph.checkpoint.memory <span class="k">import</span> InMemorySaver
+
+graph = builder.compile(<span class="h">checkpointer=InMemorySaver()</span>)
+config = {"configurable": {"<span class="h">thread_id</span>": "ana"}}
+graph.invoke({"messages": [...]}, <span class="h">config</span>)</code></pre>
+</section>
+
+<section class="slide">
+<span class="step">🧪</span>
+<h2><span class="en">Your exercise</span><span class="pt">Seu exercício</span></h2>
+<div class="en"><p>You have a simple agent running locally that forgets everything between calls. Make it remember within a conversation.</p></div>
+<div class="pt"><p>Você tem um agente simples rodando localmente que esquece tudo entre as chamadas. Faça-o lembrar dentro de uma conversa.</p></div>
+<ul class="en"><li>Enable short-term memory using a checkpointer that lives in <b>RAM</b>.</li><li>Pass a <b>thread_id</b> on every call.</li><li>Test: tell it your name, then ask “what is my name?”.</li><li>Test: use a different thread_id and confirm it does <b>not</b> know.</li><li>Think: what happens when you restart the program?</li></ul>
+<ul class="pt"><li>Ative a memória de curto prazo usando um checkpointer que vive na <b>RAM</b>.</li><li>Passe um <b>thread_id</b> em toda chamada.</li><li>Teste: diga seu nome e depois pergunte “qual é meu nome?”.</li><li>Teste: use outro thread_id e confirme que ele <b>não</b> sabe.</li><li>Reflita: o que acontece ao reiniciar o programa?</li></ul>
+<p class="mut en">Hint: look at the two highlighted lines on the previous slide.</p>
+<p class="mut pt">Dica: veja as duas linhas destacadas no slide anterior.</p>
+<p><a style="color:var(--acc)" id="back" href="../">← AI Agent Engineering</a></p>
+</section>
+
+</div>
+<div class="nav">
+<button id="prev">←</button><button id="next">→</button>
+<div class="bar"><i id="bar"></i></div>
+<span id="count" class="mut"></span>
+<button id="lang">EN / PT</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const q=new URLSearchParams(location.search);
+let lang=q.get("lang")||localStorage.getItem("deckLang")||((navigator.language||"").toLowerCase().startsWith("pt")?"pt":"en");
+function setLang(l){lang=l;document.body.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';localStorage.setItem('deckLang',l);}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'pt':'en');
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+ else if(e.key==='l'||e.key==='L')setLang(lang==='en'?'pt':'en');});
+let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null});
+setLang(lang);show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+const hdr="classDef default fill:#f2f0ff,line-height:1.2;\nclassDef first fill-opacity:0;\nclassDef last fill:#bfb6fc;\n";
+const G={
+g1:"graph TD;\n__start__([<p>__start__</p>]):::first\nagent(agent)\ntools(busca_web)\n__end__([<p>__end__</p>]):::last\n__start__ --> agent;\nagent -.-> __end__;\nagent -.-> tools;\ntools --> agent;\n"+hdr,
+g2:"graph TD;\n__start__([<p>__start__</p>]):::first\nrouter(router)\nscientific_search(scientific_search)\nweb_search(web_search)\nsupervisor(supervisor)\n__end__([<p>__end__</p>]):::last\n__start__ --> router;\nrouter -.-> scientific_search;\nrouter -.-> web_search;\nscientific_search --> supervisor;\nweb_search --> supervisor;\nsupervisor --> __end__;\n"+hdr};
+mermaid.initialize({startOnLoad:false,theme:"default"});
+for(const el of document.querySelectorAll(".mermaid")){const k=el.dataset.src;
+ try{const {svg}=await mermaid.render("m"+k,G[k]);el.outerHTML=svg}catch(e){el.textContent=G[k]}}
+</script>
+</body>
+</html>
