@@ -29,6 +29,8 @@ theme:
     - search.highlight
     - content.code.copy
     - content.tabs.link
+extra:
+  version: !ENV [SITE_VERSION, dev]
 extra_css: [assets/css/theme.css]
 markdown_extensions:
   - admonition

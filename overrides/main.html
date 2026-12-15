@@ -6,3 +6,7 @@
 <meta property="og:image" content="{{ config.site_url }}assets/img/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {% endblock %}
+{% block header %}
+{{ super() }}
+<div class="ae-ver" title="Build version">v{{ config.extra.version }} · {{ build_date_utc.strftime('%Y-%m-%d %H:%M') }} UTC</div>
+{% endblock %}
