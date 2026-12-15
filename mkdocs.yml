@@ -91,6 +91,7 @@ plugins:
             "A2A: Basics": "A2A: Básico"
             "A2A: Intermediate": "A2A: Intermediário"
             "A2A: Advanced": "A2A: Avançado"
+            "How an LLM works (slides)": "Como uma LLM funciona (slides)"
             "A2A: Slide deck": "A2A: Apresentação"
             "Learning path": "Trilha de aprendizado"
             "Workflow vs. AI Agent": "Workflow com IA vs. Agente de IA"
@@ -99,6 +100,7 @@ nav:
   - Learning path: learning-path.md
   - Fundamentals:
       - "LLM fundamentals": fundamentals/01-llm-basics.md
+      - "How an LLM works (slides)": slides/llm-basics.html
       - "Prompting and agent instructions": fundamentals/02-prompting-and-personas.md
   - Architecture:
       - "The agent loop": architecture/01-agent-loop.md

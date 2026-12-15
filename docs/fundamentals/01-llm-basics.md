@@ -1,5 +1,7 @@
 # LLM fundamentals for agent engineers
 
+**New: beginner slide deck.** [How an LLM works](../slides/llm-basics.html){ target=_blank }: prompt → tokens → next-token prediction → feedback loop, with a temperature slider.
+
 **Level:** Beginner · **Stage:** 1. Foundations
 
 Every agent is built on a language model. You do not need the math, but you do need a working mental model of what the model sees, what it costs, and where it fails.

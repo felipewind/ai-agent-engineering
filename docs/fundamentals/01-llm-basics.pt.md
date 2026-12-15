@@ -1,5 +1,7 @@
 # Fundamentos de LLMs para engenheiros de agentes
 
+**Novo: apresentação para iniciantes.** <a href="../../../slides/llm-basics.html?lang=pt" target="_blank">Como uma LLM funciona</a>: prompt → tokens → previsão do próximo token → loop de retroalimentação, com controle de temperatura.
+
 **Nível:** Iniciante · **Etapa:** 1. Fundamentos
 
 Todo agente é construído sobre um modelo de linguagem. Você não precisa da matemática, mas precisa de um modelo mental do que o modelo enxerga, quanto custa e onde falha.

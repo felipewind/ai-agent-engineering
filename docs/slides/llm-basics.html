@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an LLM works · AI Agent Engineering</title>
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--acc:#0369a1;--acc2:#7c3aed;--card:#ffffff;--ok:#15803d;--warn:#b45309}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+[data-lang=en] .pt,[data-lang=pt] .en{display:none!important}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0 0 56px 0;padding:4vh 7vw;display:none;flex-direction:column;justify-content:center;overflow:auto}
+.slide.on{display:flex;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 .4em;line-height:1.1}
+h2{font-size:clamp(1.5rem,3.2vw,2.4rem);margin:0 0 .6em;color:var(--acc)}
+p,li{font-size:clamp(1rem,1.9vw,1.4rem);line-height:1.5;margin:.3em 0}
+ul{padding-left:1.2em}
+.step{display:inline-block;background:var(--acc2);color:#fff;font-weight:700;border-radius:999px;padding:.1em .8em;font-size:.9rem;margin-bottom:.6em;align-self:flex-start}
+pre{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:1em 1.2em;font-size:clamp(.75rem,1.45vw,1.05rem);line-height:1.45;overflow:auto;margin:.6em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.k{color:var(--acc)}.s{color:var(--ok)}.c{color:var(--mut)}.h{background:#fde68a;border-radius:3px;padding:0 2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);box-shadow:0 1px 4px #0002;border-radius:12px;padding:1em 1.2em;border-left:4px solid var(--acc)}
+.card.b{border-color:var(--acc2)}
+.mut{color:var(--mut)}
+.pill{display:inline-block;padding:.1em .7em;border-radius:999px;background:#e2e8f0;margin:.15em;font-size:clamp(.85rem,1.6vw,1.2rem)}
+.pill.on{background:var(--acc);color:#fff;font-weight:700}
+.seq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.7rem,1.4vw,1rem);line-height:1.7}
+.nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-top:1px solid #cbd5e1}
+button{background:#e2e8f0;color:var(--fg);border:0;border-radius:8px;padding:.5em 1em;font-size:1rem;cursor:pointer}
+button:hover{background:var(--acc);color:#fff}
+.bar{flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.nav a{color:var(--mut);font-size:.9rem}
+.tok{display:inline-block;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:6px;padding:.05em .4em;margin:.12em;font-family:ui-monospace,monospace}.tok i{font-style:normal;color:var(--acc2);font-size:.7em;margin-left:.3em}.row{display:flex;align-items:center;gap:.6em;margin:.25em 0;font-size:clamp(.9rem,1.7vw,1.25rem)}.row b{width:5.5em}.row .tr{flex:1;height:1.2em;background:#e2e8f0;border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;transition:width .25s}.row span{width:3.5em;text-align:right;font-variant-numeric:tabular-nums}input[type=range]{width:min(420px,70%);accent-color:var(--acc2)}</style>
+</head>
+<body data-lang="en">
+<div class="deck" id="deck">
+
+<section class="slide">
+<h1><span class="en">How an LLM works</span><span class="pt">Como uma LLM funciona</span></h1>
+<p class="en">A beginner tour: from your prompt to tokens, to the next-token guess, to the loop that writes whole answers.</p>
+<p class="pt">Um tour para iniciantes: do seu prompt aos tokens, ao palpite do próximo token, até o loop que escreve respostas inteiras.</p>
+<p class="mut en">Use → / ← or Space. Press L to switch language.</p>
+<p class="mut pt">Use → / ← ou Espaço. Tecle L para trocar o idioma.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">The big idea</span><span class="pt">A grande ideia</span></h2>
+<div class="en"><p>An LLM (Large Language Model) does one thing: <b>given some text, predict what comes next</b>.</p><p>Everything else, chat, code, agents, is built by repeating that one step.</p></div>
+<div class="pt"><p>Uma LLM (Large Language Model) faz uma única coisa: <b>dado um texto, prever o que vem a seguir</b>.</p><p>Todo o resto, chat, código, agentes, é construído repetindo esse único passo.</p></div>
+<p><span class="pill">text in</span> → <span class="pill on">predict next piece</span> → <span class="pill">text out</span></p>
+</section>
+
+<section class="slide">
+<span class="step">1</span>
+<h2><span class="en">Prompt → tokens</span><span class="pt">Prompt → tokens</span></h2>
+<p class="en">The model cannot read letters. Your prompt is first cut into <b>tokens</b>: small pieces of text (words, parts of words, punctuation).</p>
+<p class="pt">O modelo não lê letras. Seu prompt primeiro é cortado em <b>tokens</b>: pedaços pequenos de texto (palavras, partes de palavras, pontuação).</p>
+<p style="margin-top:1em"><span class="tok">My</span><span class="tok"> favorite</span><span class="tok"> color</span><span class="tok"> is</span></p>
+<p class="mut en">Each token maps to a number (an ID). The model only sees the numbers:</p>
+<p class="mut pt">Cada token vira um número (ID). O modelo só enxerga os números:</p>
+<p><span class="tok">My<i>5159</i></span><span class="tok"> favorite<i>6602</i></span><span class="tok"> color<i>3124</i></span><span class="tok"> is<i>374</i></span></p>
+<p class="mut en">(IDs are illustrative; every model has its own tokenizer.) Roughly, 1 token ≈ ¾ of an English word.</p>
+<p class="mut pt">(IDs ilustrativos; cada modelo tem seu próprio tokenizador.) Em média, 1 token ≈ ¾ de uma palavra em inglês.</p>
+</section>
+
+<section class="slide">
+<span class="step">2</span>
+<h2><span class="en">The model scores every possible next token</span><span class="pt">O modelo pontua cada próximo token possível</span></h2>
+<p class="en">It has a vocabulary of tens of thousands of tokens. For the text so far it gives each one a <b>probability</b>. They add up to 100%.</p>
+<p class="pt">Ele tem um vocabulário de dezenas de milhares de tokens. Para o texto até agora, dá a cada um uma <b>probabilidade</b>. Somam 100%.</p>
+<p><span class="tok">My favorite color is</span> → <span class="pill on">?</span></p>
+<div class="card"><p class="en">The model has no hidden “answer”. It has a ranked list of candidates, learned from huge amounts of text.</p><p class="pt">O modelo não tem uma “resposta” escondida. Tem uma lista de candidatos ordenada, aprendida de enormes quantidades de texto.</p></div>
+</section>
+
+<section class="slide">
+<span class="step">3</span>
+<h2><span class="en">“My favorite color is…”</span><span class="pt">“Minha cor favorita é…”</span></h2>
+<p class="en">Blue is the most likely, but it is not the only option. Drag the temperature:</p>
+<p class="pt">Azul é a mais provável, mas não a única opção. Arraste a temperatura:</p>
+<div id="bars"></div>
+<p><b>Temperature</b> <input id="temp" type="range" min="0.1" max="3" step="0.05" value="1"> <b id="tv">1.0</b></p>
+<p class="en" id="tipen"></p><p class="pt" id="tippt"></p>
+<p class="mut en">Illustrative numbers, not from a real model.</p><p class="mut pt">Números ilustrativos, não de um modelo real.</p>
+<p><button id="draw">🎲 <span class="en">Sample a color</span><span class="pt">Sortear uma cor</span></button> <b id="pick" style="font-size:1.4em"></b></p>
+</section>
+
+<section class="slide">
+<span class="step">4</span>
+<h2><span class="en">What temperature does</span><span class="pt">O que a temperatura faz</span></h2>
+<div class="cols">
+<div class="card"><b>Low · ~0</b><p class="en">Distribution gets sharper. Blue wins almost every time. Predictable, consistent. Good for facts, code, data extraction.</p><p class="pt">A distribuição fica mais pontuda. Azul vence quase sempre. Previsível e consistente. Bom para fatos, código, extração de dados.</p></div>
+<div class="card b"><b>High · 1.5+</b><p class="en">Distribution flattens. Green, red, even “purple” get a real chance. More creative, more variety, more risk of nonsense.</p><p class="pt">A distribuição achata. Verde, vermelho, até “roxo” ganham chance real. Mais criativo, mais variedade, mais risco de besteira.</p></div>
+</div>
+<p class="en mut">Temperature does not change what the model knows. It only changes how boldly it picks from the list.</p>
+<p class="pt mut">A temperatura não muda o que o modelo sabe. Só muda o quão ousado ele é ao escolher da lista.</p>
+</section>
+
+<section class="slide">
+<span class="step">5</span>
+<h2><span class="en">The feedback loop (autoregression)</span><span class="pt">O loop de retroalimentação (autorregressão)</span></h2>
+<p class="en">One pick gives one token. To write a sentence, the chosen token is <b>appended to the input</b> and the model runs again. Click to step:</p>
+<p class="pt">Uma escolha gera um token. Para escrever uma frase, o token escolhido é <b>adicionado à entrada</b> e o modelo roda de novo. Clique para avançar:</p>
+<div class="card"><div id="loop" class="seq" style="font-size:clamp(.9rem,1.8vw,1.3rem)"></div></div>
+<p><button id="step">▶ <span class="en">Next token</span><span class="pt">Próximo token</span></button> <button id="reset">↺ Reset</button></p>
+</section>
+
+<section class="slide">
+<h2><span class="en">When does it stop?</span><span class="pt">Quando ele para?</span></h2>
+<ul class="en"><li>The model can predict a special <b>end-of-text</b> token.</li><li>Or it hits the maximum output length you set.</li><li>Every generated token costs time and money, and must fit in the <b>context window</b>.</li></ul>
+<ul class="pt"><li>O modelo pode prever um token especial de <b>fim de texto</b>.</li><li>Ou atinge o tamanho máximo de saída configurado.</li><li>Cada token gerado custa tempo e dinheiro, e precisa caber na <b>janela de contexto</b>.</li></ul>
+</section>
+
+<section class="slide">
+<h2><span class="en">Why this matters for agents</span><span class="pt">Por que isso importa para agentes</span></h2>
+<ul class="en"><li>Output is <b>probabilistic</b>: the same prompt can give different answers. Test accordingly.</li><li>Lower temperature for tool calls and structured output.</li><li>The model only “knows” what is in its training and in the prompt: give it context.</li><li>An agent is this loop plus tools, repeated.</li></ul>
+<ul class="pt"><li>A saída é <b>probabilística</b>: o mesmo prompt pode gerar respostas diferentes. Teste de acordo.</li><li>Use temperatura baixa para chamadas de ferramentas e saídas estruturadas.</li><li>O modelo só “sabe” o que está no treino e no prompt: dê contexto.</li><li>Um agente é esse loop mais ferramentas, repetido.</li></ul>
+<p><a style="color:var(--acc)" href="../fundamentals/01-llm-basics/">LLM fundamentals →</a></p>
+<p><a style="color:var(--acc)" id="back" href="../">← AI Agent Engineering</a></p>
+</section>
+
+</div>
+<div class="nav">
+<button id="prev">←</button><button id="next">→</button>
+<div class="bar"><i id="bar"></i></div>
+<span id="count" class="mut"></span>
+<button id="lang">EN / PT</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const q=new URLSearchParams(location.search);
+let lang=q.get("lang")||localStorage.getItem("deckLang")||((navigator.language||"").toLowerCase().startsWith("pt")?"pt":"en");
+function setLang(l){lang=l;document.body.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';localStorage.setItem('deckLang',l);}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'pt':'en');
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+ else if(e.key==='l'||e.key==='L')setLang(lang==='en'?'pt':'en');});
+let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null});
+const C=[["blue",.5,"#2563eb"],["green",.18,"#16a34a"],["red",.12,"#dc2626"],["black",.08,"#334155"],["purple",.06,"#7c3aed"],["yellow",.04,"#ca8a04"],["pink",.02,"#db2777"]];
+const T=document.getElementById("temp");let P=[];
+function probs(t){const e=C.map(c=>Math.pow(c[1],1/t));const s=e.reduce((a,b)=>a+b,0);return e.map(x=>x/s)}
+function upd(){const t=+T.value;P=probs(t);document.getElementById("tv").textContent=t.toFixed(2);
+document.getElementById("bars").innerHTML=C.map((c,k)=>`<div class="row"><b>${c[0]}</b><div class="tr"><i style="width:${P[k]*100}%;background:${c[2]}"></i></div><span>${(P[k]*100).toFixed(1)}%</span></div>`).join("");
+document.getElementById("tipen").textContent=t<.5?"Very low: almost always blue.":t<1.4?"Medium: blue leads, others possible.":"High: the bars flatten, other colors get a real chance.";
+document.getElementById("tippt").textContent=t<.5?"Muito baixa: quase sempre azul.":t<1.4?"Média: azul lidera, outras são possíveis.":"Alta: as barras achatam, outras cores têm chance real.";}
+T.oninput=upd;upd();
+document.getElementById("draw").onclick=()=>{let r=Math.random(),k=0;while(k<P.length-1&&r>P[k]){r-=P[k];k++}document.getElementById("pick").textContent="→ "+C[k][0]};
+let li=0;
+function loop(){
+const w=["blue",".","It","reminds","me","of","the sky"];let out=`<span class="tok">My favorite color is</span>`,h;
+for(let k=0;k<li;k++){out+=`<span class="tok" style="background:#ede9fe;border-color:#a78bfa">${w[k]}</span>`}
+const nx=li<w.length?w[li]:"<end>";
+h=`<p><b>Input:</b> ${out}</p><p><b>Model predicts →</b> <span class="pill on">${nx}</span></p><p class="mut">${li<w.length?"appended to the input, then run again ↺":"end-of-text: stop"}</p>`;document.getElementById("loop").innerHTML=h;}
+document.getElementById("step").onclick=()=>{if(li<7)li++;loop()};document.getElementById("reset").onclick=()=>{li=0;loop()};loop();
+setLang(lang);show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
