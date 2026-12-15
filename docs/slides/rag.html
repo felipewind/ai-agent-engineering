@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How RAG works · AI Agent Engineering</title>
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--acc:#0369a1;--acc2:#7c3aed;--card:#ffffff;--ok:#15803d;--warn:#b45309}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+[data-lang=en] .pt,[data-lang=pt] .en{display:none!important}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0 0 56px 0;padding:4vh 7vw;display:none;flex-direction:column;justify-content:center;overflow:auto}
+.slide.on{display:flex;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 .4em;line-height:1.1}
+h2{font-size:clamp(1.5rem,3.2vw,2.4rem);margin:0 0 .6em;color:var(--acc)}
+p,li{font-size:clamp(1rem,1.9vw,1.4rem);line-height:1.5;margin:.3em 0}
+ul{padding-left:1.2em}
+.step{display:inline-block;background:var(--acc2);color:#fff;font-weight:700;border-radius:999px;padding:.1em .8em;font-size:.9rem;margin-bottom:.6em;align-self:flex-start}
+pre{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:1em 1.2em;font-size:clamp(.75rem,1.45vw,1.05rem);line-height:1.45;overflow:auto;margin:.6em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.k{color:var(--acc)}.s{color:var(--ok)}.c{color:var(--mut)}.h{background:#fde68a;border-radius:3px;padding:0 2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);box-shadow:0 1px 4px #0002;border-radius:12px;padding:1em 1.2em;border-left:4px solid var(--acc)}
+.card.b{border-color:var(--acc2)}
+.mut{color:var(--mut)}
+.pill{display:inline-block;padding:.1em .7em;border-radius:999px;background:#e2e8f0;margin:.15em;font-size:clamp(.85rem,1.6vw,1.2rem)}
+.pill.on{background:var(--acc);color:#fff;font-weight:700}
+.seq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.7rem,1.4vw,1rem);line-height:1.7}
+.nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-top:1px solid #cbd5e1}
+button{background:#e2e8f0;color:var(--fg);border:0;border-radius:8px;padding:.5em 1em;font-size:1rem;cursor:pointer}
+button:hover{background:var(--acc);color:#fff}
+.bar{flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.nav a{color:var(--mut);font-size:.9rem}
+.tok{display:inline-block;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:6px;padding:.05em .4em;margin:.12em;font-family:ui-monospace,monospace}.tok i{font-style:normal;color:var(--acc2);font-size:.7em;margin-left:.3em}.row{display:flex;align-items:center;gap:.6em;margin:.25em 0;font-size:clamp(.9rem,1.7vw,1.25rem)}.row b{width:5.5em}.row .tr{flex:1;height:1.2em;background:#e2e8f0;border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;transition:width .25s}.row span{width:3.5em;text-align:right;font-variant-numeric:tabular-nums}input[type=range]{width:min(420px,70%);accent-color:var(--acc2)}canvas{max-width:100%;border:1px solid #cbd5e1;border-radius:10px;background:#fff}table{border-collapse:collapse;font-size:clamp(.8rem,1.5vw,1.1rem)}td,th{padding:.25em .7em;border-bottom:1px solid #e2e8f0;text-align:left}.vec{font-family:ui-monospace,monospace;background:#f1f5f9;border-radius:8px;padding:.5em .8em;font-size:clamp(.8rem,1.6vw,1.15rem)}.fl{display:flex;flex-wrap:wrap;align-items:center;gap:.4em}.fl .card{flex:1;min-width:9em;font-size:clamp(.8rem,1.5vw,1.1rem)}.ar{font-size:1.6em;color:var(--acc2)}</style>
+</head>
+<body data-lang="en">
+<div class="deck" id="deck">
+<section class="slide">
+<h1><span class="en">How RAG works</span><span class="pt">Como o RAG funciona</span></h1>
+<p class="en ">A tour: embeddings as numbers, vector space, and the full retrieve-then-generate flow.</p><p class="pt ">Um tour: embeddings como números, espaço vetorial e o fluxo completo de recuperar e depois gerar.</p>
+<p class="en mut">Use → / ← or Space. Press L to switch language.</p><p class="pt mut">Use → / ← ou Espaço. Tecle L para trocar o idioma.</p>
+
+</section>
+
+<section class="slide">
+<h2><span class="en">Why RAG?</span><span class="pt">Por que RAG?</span></h2>
+<p class="en ">An LLM only knows its training data and what is in the prompt. It does not know your documents, and may invent answers.</p><p class="pt ">Uma LLM só conhece seus dados de treino e o que está no prompt. Ela não conhece seus documentos e pode inventar respostas.</p>
+<p class="en "><b>RAG = Retrieval-Augmented Generation</b>: find the relevant text first, paste it into the prompt, then let the LLM answer from it.</p><p class="pt "><b>RAG = Retrieval-Augmented Generation</b> (geração aumentada por recuperação): encontre o texto relevante primeiro, cole no prompt e deixe a LLM responder a partir dele.</p>
+<p><span class="pill">search</span> → <span class="pill on">augment</span> → <span class="pill">generate</span></p>
+</section>
+
+<section class="slide">
+<span class="step">1</span><h2><span class="en">Embeddings: text becomes numbers</span><span class="pt">Embeddings: texto vira números</span></h2>
+<p class="en ">An <b>embedding model</b> reads a text and returns a fixed-length list of numbers (a vector). Type a sentence:</p><p class="pt ">Um <b>modelo de embedding</b> lê um texto e devolve uma lista de números de tamanho fixo (um vetor). Digite uma frase:</p>
+<p><input id="sent" value="The cat sleeps on the sofa" style="width:min(520px,95%);font-size:1.1rem;padding:.4em"></p><div class="vec" id="vecout"></div><p class="en mut">Toy 8-number demo (made from the text, not a real model). Real models return 384 to 3072 numbers.</p><p class="pt mut">Demo de brinquedo com 8 números (gerados do texto, não de um modelo real). Modelos reais devolvem de 384 a 3072 números.</p>
+
+</section>
+
+<section class="slide">
+<span class="step">2</span><h2><span class="en">Each number is a coordinate</span><span class="pt">Cada número é uma coordenada</span></h2>
+<p class="en ">Two numbers = a point on a map. Three = a point in a room. 1536 numbers = a point in a 1536-dimensional space. Same idea, we just cannot draw it.</p><p class="pt ">Dois números = um ponto em um mapa. Três = um ponto numa sala. 1536 números = um ponto num espaço de 1536 dimensões. Mesma ideia, só não dá para desenhar.</p>
+<p class="en ">The key property: <b>texts with similar meaning land close together</b>. Nobody programs the axes; they emerge from training.</p><p class="pt ">A propriedade-chave: <b>textos com significado parecido ficam próximos</b>. Ninguém programa os eixos; eles surgem do treinamento.</p>
+<div class="card"><div class="vec">"cat" → [0.21, -0.40]<br>"kitten" → [0.25, -0.35]<br>"invoice" → [-0.80, 0.62]</div></div>
+</section>
+
+<section class="slide">
+<span class="step">3</span><h2><span class="en">A vector space you can explore (2D)</span><span class="pt">Um espaço vetorial para explorar (2D)</span></h2>
+<p class="en ">Real vectors squashed to 2D (like PCA / t-SNE do). Click any point: its 3 nearest neighbors light up.</p><p class="pt ">Vetores reais achatados para 2D (como PCA / t-SNE fazem). Clique em um ponto: os 3 vizinhos mais próximos acendem.</p>
+<canvas id="map" width="900" height="420"></canvas><p><button id="k3">▶ next point</button> <b id="nn" class="mut"></b></p><p class="en mut">Illustrative layout, hand-made clusters.</p><p class="pt mut">Disposição ilustrativa, clusters feitos à mão.</p>
+
+</section>
+
+<section class="slide">
+<span class="step">4</span><h2><span class="en">The real thing: 1536 dimensions</span><span class="pt">O mundo real: 1536 dimensões</span></h2>
+<p class="en ">Each row is one text; each of the 1536 columns is one number, colored from negative (blue) to positive (red). Similar texts have similar "barcodes".</p><p class="pt ">Cada linha é um texto; cada uma das 1536 colunas é um número, colorido de negativo (azul) a positivo (vermelho). Textos parecidos têm "códigos de barras" parecidos.</p>
+<canvas id="heat" width="1536" height="150" style="width:100%"></canvas><p class="en mut">Illustrative synthetic data. Real vectors are not human-readable; only distances matter. To plot them we project down with PCA, t-SNE or UMAP.</p><p class="pt mut">Dados sintéticos ilustrativos. Vetores reais não são legíveis por humanos; só as distâncias importam. Para desenhá-los, projetamos com PCA, t-SNE ou UMAP.</p>
+
+</section>
+
+<section class="slide">
+<h2><span class="en">Popular embedding models</span><span class="pt">Modelos de embedding populares</span></h2>
+<table><tr><th>Model</th><th>Dims</th><th class="en">Notes</th><th class="pt">Notas</th></tr>
+<tr><td>OpenAI text-embedding-3-small</td><td>1536</td><td class="en">API, can be shortened</td><td class="pt">API, pode ser reduzido</td></tr>
+<tr><td>OpenAI text-embedding-3-large</td><td>3072</td><td class="en">API, can be shortened</td><td class="pt">API, pode ser reduzido</td></tr>
+<tr><td>Cohere embed-v4</td><td>1536</td><td class="en">API, 256-1536 selectable</td><td class="pt">API, 256-1536 selecionável</td></tr>
+<tr><td>Voyage voyage-3-large</td><td>1024</td><td class="en">API, 256-2048 selectable</td><td class="pt">API, 256-2048 selecionável</td></tr>
+<tr><td>Google gemini-embedding-001</td><td>3072</td><td class="en">API, 768/1536 selectable</td><td class="pt">API, 768/1536 selecionável</td></tr>
+<tr><td>BGE-large-en-v1.5 / BGE-M3</td><td>1024</td><td class="en">open source</td><td class="pt">código aberto</td></tr>
+<tr><td>nomic-embed-text-v1.5</td><td>768</td><td class="en">open source, 64-768</td><td class="pt">código aberto, 64-768</td></tr>
+<tr><td>all-MiniLM-L6-v2</td><td>384</td><td class="en">open source, tiny and fast</td><td class="pt">código aberto, pequeno e rápido</td></tr></table><p class="en mut">Default sizes; check each provider docs, they change. More dimensions = more storage and slower search, not always better quality. Always use the <b>same model</b> for documents and queries.</p><p class="pt mut">Tamanhos padrão; confira a documentação de cada provedor, pois mudam. Mais dimensões = mais armazenamento e busca mais lenta, nem sempre melhor qualidade. Use sempre o <b>mesmo modelo</b> para documentos e consultas.</p>
+
+</section>
+
+<section class="slide">
+<h2><span class="en">Similarity = distance between vectors</span><span class="pt">Similaridade = distância entre vetores</span></h2>
+<p class="en ">To compare two vectors we measure the angle between them: <b>cosine similarity</b> (1 = same direction, 0 = unrelated). Dot product and Euclidean distance are common alternatives.</p><p class="pt ">Para comparar dois vetores medimos o ângulo entre eles: <b>similaridade de cosseno</b> (1 = mesma direção, 0 = sem relação). Produto escalar e distância euclidiana são alternativas comuns.</p>
+<div class="card"><div class="vec">cos("cat","kitten") ≈ 0.91<br>cos("cat","invoice") ≈ 0.08</div></div><p class="en ">A <b>vector database</b> stores millions of vectors and finds the nearest ones fast (approximate search: HNSW, IVF).</p><p class="pt ">Um <b>banco vetorial</b> guarda milhões de vetores e encontra os mais próximos rapidamente (busca aproximada: HNSW, IVF).</p>
+
+</section>
+
+<section class="slide">
+<h2><span class="en">Step 0: indexing (done once, offline)</span><span class="pt">Passo 0: indexação (uma vez, offline)</span></h2>
+<div class="fl"><div class="card">📄 <span class="en">Documents</span><span class="pt">Documentos</span></div><span class="ar">→</span><div class="card">✂️ <span class="en">Split into chunks</span><span class="pt">Dividir em chunks</span></div><span class="ar">→</span><div class="card">🔢 <span class="en">Embed each chunk</span><span class="pt">Gerar embedding de cada chunk</span></div><span class="ar">→</span><div class="card b">🗄️ <span class="en">Store in vector DB</span><span class="pt">Guardar no banco vetorial</span></div></div><p class="en ">Chunks of roughly 200-1000 tokens, often with some overlap, keep each idea in one piece. Store the original text next to each vector.</p><p class="pt ">Chunks de ~200-1000 tokens, geralmente com sobreposição, mantêm cada ideia inteira. Guarde o texto original junto de cada vetor.</p>
+
+</section>
+
+<section class="slide">
+<h2><span class="en">The RAG flow, step by step</span><span class="pt">O fluxo do RAG, passo a passo</span></h2>
+<div id="flow" class="card" style="min-height:11em"></div><p><button id="fp">←</button> <button id="fn">▶ <span class="en">Next step</span><span class="pt">Próximo passo</span></button> <span id="fc" class="mut"></span></p>
+</section>
+
+<section class="slide">
+<h2><span class="en">RAG pitfalls and tips</span><span class="pt">Armadilhas e dicas de RAG</span></h2>
+<ul class="en"><li>Bad chunking = bad answers. Tune size and overlap.</li><li>Retrieve top-k (3-8), then optionally <b>rerank</b>.</li><li>Tell the LLM: "answer only from the context, say if unsure".</li><li>Cite sources; evaluate retrieval separately from generation.</li><li>Hybrid search (keywords + vectors) often beats vectors alone.</li></ul><ul class="pt"><li>Chunking ruim = respostas ruins. Ajuste tamanho e sobreposição.</li><li>Recupere top-k (3-8) e, se quiser, faça <b>rerank</b>.</li><li>Diga à LLM: "responda só com o contexto, avise se não souber".</li><li>Cite as fontes; avalie a recuperação separadamente da geração.</li><li>Busca híbrida (palavras-chave + vetores) costuma superar só vetores.</li></ul><p><a style="color:var(--acc)" href="../architecture/03-memory-and-rag/">Memory and retrieval (RAG) →</a></p><p><a style="color:var(--acc)" href="../">← AI Agent Engineering</a></p>
+</section>
+
+</div>
+<div class="nav">
+<button id="prev">←</button><button id="next">→</button>
+<div class="bar"><i id="bar"></i></div>
+<span id="count" class="mut"></span>
+<button id="lang">EN / PT</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const q=new URLSearchParams(location.search);
+let lang=q.get("lang")||localStorage.getItem("deckLang")||((navigator.language||"").toLowerCase().startsWith("pt")?"pt":"en");
+function setLang(l){lang=l;document.body.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';localStorage.setItem('deckLang',l);}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'pt':'en');
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+ else if(e.key==='l'||e.key==='L')setLang(lang==='en'?'pt':'en');});
+let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null});
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function hash(t){let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h}
+const sent=document.getElementById('sent');
+function vecs(){const r=rng(hash(sent.value.toLowerCase().trim()));const a=[];for(let k=0;k<8;k++)a.push((r()*2-1).toFixed(3));
+document.getElementById('vecout').innerHTML='"'+sent.value.replace(/</g,'&lt;')+'" →<br>['+a.join(', ')+']';}
+sent.oninput=vecs;vecs();
+const cl=[["pets",[-.55,.45],"#2563eb",["cat","kitten","dog","puppy","pet food"]],["money",[.5,.5],"#16a34a",["invoice","payment","refund","tax","bank"]],["code",[.1,-.55],"#7c3aed",["python","bug","function","compiler","API"]]];
+const P2=[];const rr=rng(42);cl.forEach(c=>c[3].forEach(w=>P2.push({w,x:c[1][0]+(rr()-.5)*.55,y:c[1][1]+(rr()-.5)*.4,c:c[2]})));
+const cv=document.getElementById('map'),cx=cv.getContext('2d');let sel=-1;
+const X=p=>(p.x+1)*450,Y=p=>(1-p.y)*210;
+function draw(){cx.clearRect(0,0,900,420);cx.font='15px system-ui';
+if(sel>=0){const d=P2.map((p,k)=>[Math.hypot(p.x-P2[sel].x,p.y-P2[sel].y),k]).sort((a,b)=>a[0]-b[0]).slice(1,4);
+cx.strokeStyle='#f59e0b';cx.lineWidth=2;d.forEach(([_,k])=>{cx.beginPath();cx.moveTo(X(P2[sel]),Y(P2[sel]));cx.lineTo(X(P2[k]),Y(P2[k]));cx.stroke()});
+document.getElementById('nn').textContent=P2[sel].w+' → '+d.map(a=>P2[a[1]].w).join(', ')}
+P2.forEach((p,k)=>{cx.fillStyle=p.c;cx.beginPath();cx.arc(X(p),Y(p),k===sel?10:7,0,7);cx.fill();cx.fillStyle='#0f172a';cx.fillText(p.w,X(p)+11,Y(p)+5)});}
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*900/r.width,my=(e.clientY-r.top)*420/r.height;
+let b=-1,bd=1e9;P2.forEach((p,k)=>{const d=Math.hypot(X(p)-mx,Y(p)-my);if(d<bd){bd=d;b=k}});sel=bd<40?b:-1;draw()};
+document.getElementById('k3').onclick=()=>{sel=(sel+1)%P2.length;draw()};draw();
+(function(){const c=document.getElementById('heat'),g=c.getContext('2d'),r=rng(7),base=[],oth=[];for(let k=0;k<1536;k++){base.push(r()*2-1);oth.push(r()*2-1)}
+const rows=[0,.35,1].map((m,j)=>{const q=rng(100+j);return base.map((v,k)=>m>=1?oth[k]:v*(1-m)+oth[k]*m*.6+(q()-.5)*.3)});
+rows.forEach((row,j)=>row.forEach((v,k)=>{const t=Math.max(-1,Math.min(1,v));g.fillStyle=t<0?`rgb(${255+t*200|0},${255+t*130|0},255)`:`rgb(255,${255-t*200|0},${255-t*200|0})`;g.fillRect(k,j*50,1,48)}));
+g.font='bold 22px system-ui';['cat','kitten','invoice'].forEach((n,j)=>{g.fillStyle='#fff';g.fillRect(0,j*50,90,26);g.fillStyle='#0f172a';g.fillText(n,4,j*50+20)})})();
+const F=[["👤 User query","“What is our refund policy?”","“Qual é a nossa política de reembolso?”"],
+["🔢 Embed the query","The same embedding model turns the question into a vector, e.g. 1536 numbers.","O mesmo modelo de embedding transforma a pergunta em um vetor, ex.: 1536 números."],
+["🔍 Similarity search","The vector DB returns the chunks whose vectors are closest (cosine similarity).","O banco vetorial devolve os chunks cujos vetores são os mais próximos (similaridade de cosseno)."],
+["📑 Retrieved chunks","Top-k chunks, e.g. “Refunds are accepted within 30 days…” (score 0.89).","Top-k chunks, ex.: “Reembolsos são aceitos em até 30 dias…” (score 0,89)."],
+["🧩 Prompt augmentation","Prompt = instructions + retrieved chunks + the user question.","Prompt = instruções + chunks recuperados + pergunta do usuário."],
+["🤖 LLM answer","The LLM answers grounded in the context, ideally citing the source: “Within 30 days [policy.pdf]”.","A LLM responde baseada no contexto, idealmente citando a fonte: “Em até 30 dias [policy.pdf]”."]];
+let fi=0;function fl(){document.getElementById('flow').innerHTML=F.map((f,k)=>`<p style="opacity:${k<=fi?1:.18}"><b>${k+1}. ${f[0]}</b> <span class="en">${f[1]}</span><span class="pt">${f[2]}</span></p>`).join('');document.getElementById('fc').textContent=(fi+1)+' / '+F.length}
+document.getElementById('fn').onclick=()=>{fi=Math.min(F.length-1,fi+1);fl()};document.getElementById('fp').onclick=()=>{fi=Math.max(0,fi-1);fl()};fl();
+setLang(lang);show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
