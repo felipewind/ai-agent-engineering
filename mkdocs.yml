@@ -97,6 +97,7 @@ plugins:
             "How RAG works (slides)": "Como o RAG funciona (slides)"
             "Start here": "Comece aqui"
             Guide: Guia
+            Slides: Apresentações
             Project: Projeto
             "1. Foundations": "1. Fundamentos"
             "2. RAG and frameworks": "2. RAG e frameworks"
@@ -137,6 +138,7 @@ nav:
           - "LLM-as-judge and tracing": quality/03-judges-and-tracing.md
           - "Deployment and AgentOps": deployment/01-agentops.md
           - "Cost control and routing": deployment/02-cost-and-routing.md
+  - Slides: slides/index.md
   - Labs:
       - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md
       - "Lab 2: A2A local lab": labs/02-a2a-local-lab.md
