@@ -73,6 +73,56 @@ chain.invoke({"topic": "agents"})</code></pre>
 </section>
 
 <section class="slide">
+<span class="step">LangChain</span>
+<h2><span class="en">Small example: model + prompt + RAG</span><span class="pt">Exemplo pequeno: modelo + prompt + RAG</span></h2>
+<p class="en">The pieces from before, as real code: a <b>model</b>, a <b>prompt</b>, and a <b>retriever</b> over a vector store.</p>
+<p class="pt">As peças de antes, como código real: um <b>modelo</b>, um <b>prompt</b> e um <b>retriever</b> sobre um banco vetorial.</p>
+<pre><code><span class="k">from</span> langchain.chat_models <span class="k">import</span> init_chat_model
+<span class="k">from</span> langchain_core.prompts <span class="k">import</span> ChatPromptTemplate
+<span class="k">from</span> langchain_core.output_parsers <span class="k">import</span> StrOutputParser
+<span class="k">from</span> langchain_core.vectorstores <span class="k">import</span> InMemoryVectorStore
+<span class="k">from</span> langchain_openai <span class="k">import</span> OpenAIEmbeddings
+
+model = init_chat_model(<span class="s">"gpt-4o-mini"</span>)                 <span class="c"># the model</span>
+store = InMemoryVectorStore(OpenAIEmbeddings())       <span class="c"># embeddings + vector DB</span>
+store.add_texts([<span class="s">"Refunds take 5 business days."</span>])      <span class="c"># indexing</span>
+retriever = store.as_retriever(search_kwargs={<span class="s">"k"</span>: 2}) <span class="c"># retrieval</span>
+
+prompt = ChatPromptTemplate.from_template(
+    <span class="s">"Answer using only this context:\n{context}\n\nQuestion: {question}"</span>)
+
+<span class="k">def</span> ask(q):
+    docs = retriever.invoke(q)
+    ctx = <span class="s">"\n"</span>.join(d.page_content <span class="k">for</span> d <span class="k">in</span> docs)
+    <span class="k">return</span> (prompt | model | StrOutputParser()).invoke(
+        {<span class="s">"context"</span>: ctx, <span class="s">"question"</span>: q})</code></pre>
+<p class="mut en">Retrieve → fill the prompt → call the model → parse the text. That is RAG in a few lines.</p>
+<p class="mut pt">Recuperar → preencher o prompt → chamar o modelo → extrair o texto. Isso é RAG em poucas linhas.</p>
+</section>
+
+<section class="slide">
+<span class="step">LangChain</span>
+<h2><span class="en">Small example: adding tools</span><span class="pt">Exemplo pequeno: adicionando ferramentas</span></h2>
+<p class="en">Wrap a function as a <b>tool</b>, give it to the model, and run what the model asks for.</p>
+<p class="pt">Transforme uma função em <b>tool</b>, entregue ao modelo e execute o que ele pedir.</p>
+<pre><code><span class="k">from</span> langchain_core.tools <span class="k">import</span> tool
+
+<span class="k">@tool</span>
+<span class="k">def</span> search_docs(query: str) -> str:
+    <span class="s">"""Search the company knowledge base."""</span>
+    <span class="k">return</span> <span class="s">"\n"</span>.join(d.page_content <span class="k">for</span> d <span class="k">in</span> retriever.invoke(query))
+
+model_with_tools = model.bind_tools([search_docs])
+msg = model_with_tools.invoke(<span class="s">"How long do refunds take?"</span>)
+
+<span class="k">for</span> call <span class="k">in</span> msg.tool_calls:          <span class="c"># the model ASKS for a tool</span>
+    result = search_docs.invoke(call[<span class="s">"args"</span>])  <span class="c"># your code RUNS it</span>
+    <span class="c"># send result back as a ToolMessage and call the model again</span></code></pre>
+<p class="mut en">RAG becomes just another tool. Repeating "ask → run → return" is the loop that LangGraph models next.</p>
+<p class="mut pt">O RAG vira só mais uma ferramenta. Repetir "pedir → executar → devolver" é o loop que o LangGraph modela a seguir.</p>
+</section>
+
+<section class="slide">
 <span class="step">LangGraph</span>
 <h2><span class="en">Goal: agents that loop, branch and remember</span><span class="pt">Objetivo: agentes que repetem, ramificam e lembram</span></h2>
 <p class="en">A chain only goes forward. Agents need to <b>decide, repeat and keep state</b>. LangGraph models this as a <b>stateful graph</b>.</p>
