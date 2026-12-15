@@ -95,48 +95,55 @@ plugins:
             "LangChain and LangGraph (slides)": "LangChain e LangGraph (slides)"
             "A2A: Slide deck": "A2A: Apresentação"
             "How RAG works (slides)": "Como o RAG funciona (slides)"
-            "Learning path": "Trilha de aprendizado"
+            "Start here": "Comece aqui"
+            Guide: Guia
+            Project: Projeto
+            "1. Foundations": "1. Fundamentos"
+            "2. RAG and frameworks": "2. RAG e frameworks"
+            "3. Agent architecture": "3. Arquitetura de agentes"
+            "4. Protocols": "4. Protocolos"
+            "5. Quality and production": "5. Qualidade e produção"
+            "A2A tester plan": "Plano do testador A2A"
             "Workflow vs. AI Agent": "Workflow com IA vs. Agente de IA"
 nav:
   - Home: index.md
-  - Learning path: learning-path.md
-  - Fundamentals:
-      - "LLM fundamentals": fundamentals/01-llm-basics.md
-      - "How an LLM works (slides)": slides/llm-basics.html
-      - "LangChain and LangGraph (slides)": slides/langchain-langgraph.html
-      - "How RAG works (slides)": slides/rag.html
-      - "Prompting and agent instructions": fundamentals/02-prompting-and-personas.md
-  - Architecture:
-      - "The agent loop": architecture/01-agent-loop.md
-      - "Reasoning and planning": architecture/02-reasoning-and-planning.md
-      - "Memory and retrieval (RAG)": architecture/03-memory-and-rag.md
-      - "Multi-agent patterns": architecture/04-multi-agent-patterns.md
-      - "Human-in-the-loop": architecture/05-human-in-the-loop.md
-  - Frameworks:
-      - "Frameworks overview": frameworks/01-overview.md
-  - Tips:
-      - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
-  - Protocols:
-      - "MCP: Basics": protocols/mcp-01-basics.md
-      - "MCP: Building servers": protocols/mcp-02-building-servers.md
-      - "A2A: Basics": protocols/a2a-01-basics.md
-      - "A2A: Intermediate": protocols/a2a-02-intermediate.md
-      - "A2A: Advanced": protocols/a2a-03-advanced.md
-      - "A2A: Slide deck": slides/a2a.html
-  - Quality:
-      - "Evaluating agents": quality/01-evaluating-agents.md
-      - "Security and governance": quality/02-security-and-governance.md
-      - "LLM-as-judge and tracing": quality/03-judges-and-tracing.md
-  - Deployment:
-      - "Deployment and AgentOps": deployment/01-agentops.md
-      - "Cost control and routing": deployment/02-cost-and-routing.md
+  - Start here: learning-path.md
+  - Guide:
+      - "1. Foundations":
+          - "LLM fundamentals": fundamentals/01-llm-basics.md
+          - "How an LLM works (slides)": slides/llm-basics.html
+          - "Prompting and agent instructions": fundamentals/02-prompting-and-personas.md
+          - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
+      - "2. RAG and frameworks":
+          - "Memory and retrieval (RAG)": architecture/03-memory-and-rag.md
+          - "How RAG works (slides)": slides/rag.html
+          - "Frameworks overview": frameworks/01-overview.md
+          - "LangChain and LangGraph (slides)": slides/langchain-langgraph.html
+      - "3. Agent architecture":
+          - "The agent loop": architecture/01-agent-loop.md
+          - "Reasoning and planning": architecture/02-reasoning-and-planning.md
+          - "Multi-agent patterns": architecture/04-multi-agent-patterns.md
+          - "Human-in-the-loop": architecture/05-human-in-the-loop.md
+      - "4. Protocols":
+          - "MCP: Basics": protocols/mcp-01-basics.md
+          - "MCP: Building servers": protocols/mcp-02-building-servers.md
+          - "A2A: Basics": protocols/a2a-01-basics.md
+          - "A2A: Intermediate": protocols/a2a-02-intermediate.md
+          - "A2A: Advanced": protocols/a2a-03-advanced.md
+          - "A2A: Slide deck": slides/a2a.html
+      - "5. Quality and production":
+          - "Evaluating agents": quality/01-evaluating-agents.md
+          - "Security and governance": quality/02-security-and-governance.md
+          - "LLM-as-judge and tracing": quality/03-judges-and-tracing.md
+          - "Deployment and AgentOps": deployment/01-agentops.md
+          - "Cost control and routing": deployment/02-cost-and-routing.md
   - Labs:
       - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md
       - "Lab 2: A2A local lab": labs/02-a2a-local-lab.md
       - "Lab 2: Guided slide deck": slides/a2a-lab.html
       - "Lab 3: A2A tester client": labs/03-a2a-tester.md
       - "A2A Tester (app)": tools/a2a-tester.html
-  - Plans:
-      - "A2A tester client": plans/a2a-tester-client.md
-  - Contributing: contributing.md
-  - Style guide: style-guide.md
+  - Project:
+      - Contributing: contributing.md
+      - Style guide: style-guide.md
+      - "A2A tester plan": plans/a2a-tester-client.md

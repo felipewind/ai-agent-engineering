@@ -1,16 +1,21 @@
-# Trilha de aprendizado do Engenheiro de Agentes de IA
+# Comece aqui: a trilha de aprendizado
 
-Uma sequência sugerida, não uma certificação. Ela mapeia os guias existentes em cinco etapas e lista as lacunas planejadas. Tópicos sem link ainda não existem.
+Siga os passos na ordem. Cada um se apoia no anterior. Os slides são introduções visuais rápidas; as páginas aprofundam.
 
-![Cinco etapas: Fundamentos, Desenvolvimento, Agentes Avançados, Qualidade, Produção](assets/img/learning-path.pt.svg)
+![Etapas de aprendizado](assets/img/learning-path.pt.svg)
 
-| Etapa | Disponível agora | Planejado (lacunas) |
+| Passo | Leia | Assista (slides) |
 |---|---|---|
-| 1. Fundamentos | [Fundamentos de LLMs](fundamentals/01-llm-basics.md), [Prompts e instruções do agente](fundamentals/02-prompting-and-personas.md), [Dica 1: Workflow vs. Agente](tips/01-workflow-vs-agent.md) | Embeddings em profundidade, engenharia de contexto |
-| 2. Desenvolvimento | [O loop do agente](architecture/01-agent-loop.md), [Raciocínio e planejamento](architecture/02-reasoning-and-planning.md), [Memória e recuperação (RAG)](architecture/03-memory-and-rag.md), [Visão geral de frameworks](frameworks/01-overview.md), [Lab 1: Agente com ferramentas](labs/01-tool-using-agent.md) | Orquestração de workflows, padrões independentes de framework, comparação de frameworks |
-| 3. Agentes Avançados | [MCP: Básico](protocols/mcp-01-basics.md), [MCP: Construindo servidores](protocols/mcp-02-building-servers.md), [A2A: Básico](protocols/a2a-01-basics.md), [Intermediário](protocols/a2a-02-intermediate.md), [Avançado](protocols/a2a-03-advanced.md), [Padrões multiagente](architecture/04-multi-agent-patterns.md), [Humano no loop](architecture/05-human-in-the-loop.md) | MCP avançado (autenticação, hospedagem remota) |
-| 4. Qualidade e Avaliação | [Avaliando agentes](quality/01-evaluating-agents.md), [Segurança e governança](quality/02-security-and-governance.md), [LLM-as-judge e tracing](quality/03-judges-and-tracing.md) | Guias práticos de ferramentas de tracing |
-| 5. Produção | [Deploy e AgentOps](deployment/01-agentops.md), [Controle de custo e roteamento](deployment/02-cost-and-routing.md) | Guias de Kubernetes e escala, um lab completo de produção |
+| 1. Fundamentos | [Fundamentos de LLMs](fundamentals/01-llm-basics.md), [Prompts e instruções do agente](fundamentals/02-prompting-and-personas.md), [Dica 1: Workflow vs. Agente](tips/01-workflow-vs-agent.md) | [Como uma LLM funciona](slides/llm-basics.html) |
+| 2. RAG e frameworks | [Memória e recuperação (RAG)](architecture/03-memory-and-rag.md), [Visão geral de frameworks](frameworks/01-overview.md) | [Como o RAG funciona](slides/rag.html), [LangChain e LangGraph](slides/langchain-langgraph.html) |
+| 3. Arquitetura de agentes | [O loop do agente](architecture/01-agent-loop.md), [Raciocínio e planejamento](architecture/02-reasoning-and-planning.md), [Padrões multiagente](architecture/04-multi-agent-patterns.md), [Humano no loop](architecture/05-human-in-the-loop.md) | |
+| 4. Protocolos | [MCP: Básico](protocols/mcp-01-basics.md), [MCP: Construindo servidores](protocols/mcp-02-building-servers.md), [A2A: Básico](protocols/a2a-01-basics.md), [Intermediário](protocols/a2a-02-intermediate.md), [Avançado](protocols/a2a-03-advanced.md) | [Apresentação A2A](slides/a2a.html) |
+| 5. Qualidade e produção | [Avaliando agentes](quality/01-evaluating-agents.md), [Segurança e governança](quality/02-security-and-governance.md), [LLM-as-judge e tracing](quality/03-judges-and-tracing.md), [Deploy e AgentOps](deployment/01-agentops.md), [Controle de custo e roteamento](deployment/02-cost-and-routing.md) | |
+| 6. Laboratórios | [Lab 1: Agente com ferramentas](labs/01-tool-using-agent.md), [Lab 2: Laboratório A2A local](labs/02-a2a-local-lab.md), [Lab 3: Cliente testador A2A](labs/03-a2a-tester.md) | [Apresentação guiada do Lab 2](slides/a2a-lab.html) |
+
+## Tópicos planejados
+
+Embeddings em profundidade, engenharia de contexto, orquestração de workflows, comparação de frameworks, MCP avançado (autenticação, hospedagem remota), guias de ferramentas de tracing, Kubernetes e escala, um lab completo de produção.
 
 !!! info "Contribua"
     Quer preencher uma lacuna? Abra uma issue ou pull request no [GitHub](https://github.com/felipewind/ai-agent-engineering).
