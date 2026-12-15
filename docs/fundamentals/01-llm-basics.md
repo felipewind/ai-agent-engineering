@@ -1,6 +1,6 @@
 # LLM fundamentals for agent engineers
 
-**New: beginner slide deck.** [How an LLM works](../slides/llm-basics.html){ target=_blank }: prompt → tokens → next-token prediction → feedback loop, with a temperature slider.
+**New: slide deck.** [How an LLM works](../slides/llm-basics.html){ target=_blank }: prompt → tokens → next-token prediction → feedback loop, with a temperature slider.
 
 **Level:** Beginner · **Stage:** 1. Foundations
 

@@ -1,6 +1,6 @@
 # Fundamentos de LLMs para engenheiros de agentes
 
-**Novo: apresentação para iniciantes.** <a href="../../../slides/llm-basics.html?lang=pt" target="_blank">Como uma LLM funciona</a>: prompt → tokens → previsão do próximo token → loop de retroalimentação, com controle de temperatura.
+**Novo: apresentação.** <a href="../../../slides/llm-basics.html?lang=pt" target="_blank">Como uma LLM funciona</a>: prompt → tokens → previsão do próximo token → loop de retroalimentação, com controle de temperatura.
 
 **Nível:** Iniciante · **Etapa:** 1. Fundamentos
 
