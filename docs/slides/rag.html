@@ -54,11 +54,16 @@ button:hover{background:var(--acc);color:#fff}
 </section>
 
 <section class="slide">
-<h2><span class="en">First, indexing (done once, offline)</span><span class="pt">Primeiro, a indexação (uma vez, offline)</span></h2>
-<p class="en">Before any question, we prepare the knowledge. <b>Sources</b> can be text files, PDFs, Word docs, web pages, wikis, databases.</p><p class="pt">Antes de qualquer pergunta, preparamos o conhecimento. As <b>fontes</b> podem ser arquivos de texto, PDFs, documentos Word, páginas web, wikis, bancos de dados.</p>
-<div class="fl"><div class="card">📄 <span class="en">Documents (txt, PDF…)</span><span class="pt">Documentos (txt, PDF…)</span></div><span class="ar">→</span><div class="card">✂️ <span class="en">Split into chunks</span><span class="pt">Dividir em chunks</span></div><span class="ar">→</span><div class="card">🔢 <span class="en">Embedding model → vectors</span><span class="pt">Modelo de embedding → vetores</span></div><span class="ar">→</span><div class="card b">🗄️ <span class="en">Vector database</span><span class="pt">Banco de dados vetorial</span></div></div>
-<p class="en">Chunks of roughly 200-1000 tokens, often with some overlap, keep each idea in one piece. Each vector is stored next to its original text.</p><p class="pt">Chunks de ~200-1000 tokens, geralmente com sobreposição, mantêm cada ideia inteira. Cada vetor é guardado junto do texto original.</p>
-<p class="en mut">Next: what embeddings are, then how we retrieve from this database.</p><p class="pt mut">A seguir: o que são embeddings e como recuperamos dados desse banco.</p>
+<h2><span class="en">Indexing, step by step</span><span class="pt">Indexação, passo a passo</span></h2>
+<p class="mut" id="ixcap" style="min-height:2.6em"></p>
+<div class="cols">
+<div>
+<div class="card" id="ixfile"><b>📄 refund-policy.txt</b><div id="ixtext" style="margin-top:.4em;line-height:1.9"></div></div>
+<div id="ixtab" style="margin-top:.7em;font-size:clamp(.7rem,1.3vw,.95rem)"></div>
+</div>
+<div><canvas id="ixcv" width="440" height="330" style="width:100%;max-width:440px;background:#fff;border:1px solid #cbd5e1;border-radius:10px"></canvas></div>
+</div>
+<p><button id="ixprev">◀</button> <button id="ixnext">Next step ▶</button> <span class="mut" id="ixn"></span></p>
 </section>
 
 <section class="slide">
@@ -79,13 +84,6 @@ button:hover{background:var(--acc);color:#fff}
 <span class="step">3</span><h2><span class="en">A vector space you can explore (2D)</span><span class="pt">Um espaço vetorial para explorar (2D)</span></h2>
 <p class="en ">Real vectors squashed to 2D (like PCA / t-SNE do). Click any point: its 3 nearest neighbors light up.</p><p class="pt ">Vetores reais achatados para 2D (como PCA / t-SNE fazem). Clique em um ponto: os 3 vizinhos mais próximos acendem.</p>
 <canvas id="map" width="900" height="420"></canvas><p><button id="k3">▶ next point</button> <b id="nn" class="mut"></b></p><p class="en mut">Illustrative layout, hand-made clusters.</p><p class="pt mut">Disposição ilustrativa, clusters feitos à mão.</p>
-
-</section>
-
-<section class="slide">
-<span class="step">4</span><h2><span class="en">The real thing: 1536 dimensions</span><span class="pt">O mundo real: 1536 dimensões</span></h2>
-<p class="en ">Each row is one text; each of the 1536 columns is one number, colored from negative (blue) to positive (red). Similar texts have similar "barcodes".</p><p class="pt ">Cada linha é um texto; cada uma das 1536 colunas é um número, colorido de negativo (azul) a positivo (vermelho). Textos parecidos têm "códigos de barras" parecidos.</p>
-<canvas id="heat" width="1536" height="150" style="width:100%"></canvas><p class="en mut">Illustrative synthetic data. Real vectors are not human-readable; only distances matter. To plot them we project down with PCA, t-SNE or UMAP.</p><p class="pt mut">Dados sintéticos ilustrativos. Vetores reais não são legíveis por humanos; só as distâncias importam. Para desenhá-los, projetamos com PCA, t-SNE ou UMAP.</p>
 
 </section>
 
@@ -164,10 +162,6 @@ P2.forEach((p,k)=>{cx.fillStyle=p.c;cx.beginPath();cx.arc(X(p),Y(p),k===sel?10:7
 cv.onclick=e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*900/r.width,my=(e.clientY-r.top)*420/r.height;
 let b=-1,bd=1e9;P2.forEach((p,k)=>{const d=Math.hypot(X(p)-mx,Y(p)-my);if(d<bd){bd=d;b=k}});sel=bd<40?b:-1;draw()};
 document.getElementById('k3').onclick=()=>{sel=(sel+1)%P2.length;draw()};draw();
-(function(){const c=document.getElementById('heat'),g=c.getContext('2d'),r=rng(7),base=[],oth=[];for(let k=0;k<1536;k++){base.push(r()*2-1);oth.push(r()*2-1)}
-const rows=[0,.35,1].map((m,j)=>{const q=rng(100+j);return base.map((v,k)=>m>=1?oth[k]:v*(1-m)+oth[k]*m*.6+(q()-.5)*.3)});
-rows.forEach((row,j)=>row.forEach((v,k)=>{const t=Math.max(-1,Math.min(1,v));g.fillStyle=t<0?`rgb(${255+t*200|0},${255+t*130|0},255)`:`rgb(255,${255-t*200|0},${255-t*200|0})`;g.fillRect(k,j*50,1,48)}));
-g.font='bold 22px system-ui';['cat','kitten','invoice'].forEach((n,j)=>{g.fillStyle='#fff';g.fillRect(0,j*50,90,26);g.fillStyle='#0f172a';g.fillText(n,4,j*50+20)})})();
 const F=[["👤 User query","“What is our refund policy?”","“Qual é a nossa política de reembolso?”"],
 ["🔢 Embed the query","The same embedding model turns the question into a vector, e.g. 1536 numbers.","O mesmo modelo de embedding transforma a pergunta em um vetor, ex.: 1536 números."],
 ["🔍 Similarity search","The vector DB returns the chunks whose vectors are closest (cosine similarity).","O banco vetorial devolve os chunks cujos vetores são os mais próximos (similaridade de cosseno)."],
@@ -176,7 +170,28 @@ const F=[["👤 User query","“What is our refund policy?”","“Qual é a nos
 ["🤖 LLM answer","The LLM answers grounded in the context, ideally citing the source: “Within 30 days [policy.pdf]”.","A LLM responde baseada no contexto, idealmente citando a fonte: “Em até 30 dias [policy.pdf]”."]];
 let fi=0;function fl(){document.getElementById('flow').innerHTML=F.map((f,k)=>`<p style="opacity:${k<=fi?1:.18}"><b>${k+1}. ${f[0]}</b> <span class="en">${f[1]}</span><span class="pt">${f[2]}</span></p>`).join('');document.getElementById('fc').textContent=(fi+1)+' / '+F.length}
 document.getElementById('fn').onclick=()=>{fi=Math.min(F.length-1,fi+1);fl()};document.getElementById('fp').onclick=()=>{fi=Math.max(0,fi-1);fl()};fl();
-setLang(lang);show((parseInt(location.hash.slice(1))||1)-1);
+const CH=[["Refunds take 5 business days.",.62,.55,"#2563eb"],["Invoices are sent every month.",.45,.3,"#16a34a"],["Our office cat is named Pixel.",-.6,-.5,"#d97706"]];
+const CAP=[["A source file (it could also be a PDF, a web page, a wiki…). Indexing starts here.","Um arquivo de origem (poderia ser PDF, página web, wiki…). A indexação começa aqui."],
+["1. Split the file into chunks: small pieces, each with one idea.","1. Quebrar o arquivo em chunks: pedaços pequenos, cada um com uma ideia."],
+["2. The embedding model turns each chunk into a vector. With 2 numbers it is a point: (x, y). Similar meaning = nearby points.","2. O modelo de embedding transforma cada chunk em um vetor. Com 2 números vira um ponto: (x, y). Significado parecido = pontos próximos."],
+["3. Each chunk is saved in the vector database: its text + its vector (its address in the space).","3. Cada chunk é gravado no banco vetorial: seu texto + seu vetor (o endereço dele no espaço)."]];
+let ix=0;
+function ixr(){const L=document.body.dataset.lang==='pt'?1:0;
+ document.getElementById('ixcap').textContent=CAP[ix][L];
+ document.getElementById('ixn').textContent=(ix+1)+' / 4';
+ document.getElementById('ixnext').textContent=(L?'Próximo passo':'Next step')+' ▶';
+ document.getElementById('ixtext').innerHTML=CH.map(c=>ix>=1?`<span style="background:${c[3]}22;border:2px solid ${c[3]};border-radius:6px;padding:.1em .4em;margin:.15em;display:inline-block">${c[0]}</span>`:c[0]+' ').join('');
+ document.getElementById('ixtab').innerHTML=ix>=3?'<table style="border-collapse:collapse;width:100%"><tr><th align=left>id</th><th align=left>text</th><th align=left>vector</th></tr>'+CH.map((c,k)=>`<tr style="border-top:1px solid #cbd5e1"><td>${k+1}</td><td>${c[0]}</td><td><code>[${c[1].toFixed(2)}, ${c[2].toFixed(2)}]</code></td></tr>`).join('')+'</table>':'';
+ const g=document.getElementById('ixcv').getContext('2d');g.clearRect(0,0,440,330);
+ if(ix<2){g.fillStyle='#94a3b8';g.font='15px system-ui';g.fillText(L?'(o espaço vetorial aparece no passo 2)':'(the vector space appears in step 2)',70,170);return}
+ g.strokeStyle='#64748b';g.lineWidth=1.5;g.beginPath();g.moveTo(30,300);g.lineTo(420,300);g.moveTo(225,20);g.lineTo(225,310);g.stroke();
+ g.fillStyle='#64748b';g.font='13px system-ui';g.fillText('x',412,292);g.fillText('y',232,30);
+ CH.forEach((c,k)=>{const X=225+c[1]*190,Y=160-c[2]*130;g.fillStyle=c[3];g.beginPath();g.arc(X,Y,9,0,7);g.fill();g.fillStyle='#0f172a';g.font='13px system-ui';g.fillText('chunk '+(k+1)+' ('+c[1].toFixed(2)+', '+c[2].toFixed(2)+')',Math.min(X-40,300),Y-14)});}
+document.getElementById('ixnext').onclick=()=>{ix=Math.min(3,ix+1);ixr()};
+document.getElementById('ixprev').onclick=()=>{ix=Math.max(0,ix-1);ixr()};
+document.getElementById('lang').addEventListener('click',ixr);document.addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L')setTimeout(ixr,0)});ixr();
+
+setLang(lang);ixr();show((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>
 </html>
