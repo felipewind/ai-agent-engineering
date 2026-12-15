@@ -56,6 +56,20 @@ button:hover{background:var(--acc);color:#fff}
 </section>
 
 <section class="slide">
+<h2><span class="en">Where does it come from? Training</span><span class="pt">De onde vem? O treinamento</span></h2>
+<div class="en"><p>An LLM is built by reading an enormous amount of text: books, web pages, articles, code, forums. Billions of documents, trillions of tokens, mostly gathered from the internet.</p>
+<p>Training adjusts the model so it gets better at guessing the next token in that text.</p></div>
+<div class="pt"><p>Uma LLM é construída lendo uma quantidade enorme de texto: livros, páginas da web, artigos, código, fóruns. Bilhões de documentos, trilhões de tokens, em boa parte coletados da internet.</p>
+<p>O treinamento ajusta o modelo para ficar melhor em adivinhar o próximo token nesse texto.</p></div>
+<div class="card"><b class="en">Frozen in time</b><b class="pt">Congelada no tempo</b>
+<p class="en">Training stops at a <b>cutoff date</b>. After that, the model learns nothing new: it only knows what was in its data.</p>
+<p class="pt">O treinamento termina em uma <b>data de corte</b>. Depois disso, o modelo não aprende mais nada: só conhece o que estava nos dados.</p></div>
+<div class="card b" style="margin-top:.8em"><b class="en">A lossy compression</b><b class="pt">Uma compressão com perdas</b>
+<p class="en">Those huge datasets get squeezed into the model's parameters. It does not store documents; it keeps patterns, like a blurry summary of the internet.</p>
+<p class="pt">Esses datasets enormes são comprimidos nos parâmetros do modelo. Ele não guarda documentos; guarda padrões, como um resumo borrado da internet.</p></div>
+</section>
+
+<section class="slide">
 <span class="step">1</span>
 <h2><span class="en">Prompt → tokens</span><span class="pt">Prompt → tokens</span></h2>
 <p class="en">The model cannot read letters. Your prompt is first cut into <b>tokens</b>: small pieces of text (words, parts of words, punctuation).</p>
@@ -113,6 +127,16 @@ button:hover{background:var(--acc);color:#fff}
 <h2><span class="en">When does it stop?</span><span class="pt">Quando ele para?</span></h2>
 <ul class="en"><li>The model can predict a special <b>end-of-text</b> token.</li><li>Or it hits the maximum output length you set.</li><li>Every generated token costs time and money, and must fit in the <b>context window</b>.</li></ul>
 <ul class="pt"><li>O modelo pode prever um token especial de <b>fim de texto</b>.</li><li>Ou atinge o tamanho máximo de saída configurado.</li><li>Cada token gerado custa tempo e dinheiro, e precisa caber na <b>janela de contexto</b>.</li></ul>
+</section>
+
+<section class="slide">
+<h2><span class="en">It always answers: hallucinations</span><span class="pt">Ele sempre responde: alucinações</span></h2>
+<div class="en"><p>The model must pick a next token every time. There is no built-in “I don't know”.</p>
+<p>When the answer is missing or blurred in its compressed memory, it still produces something that <b>sounds</b> right. That is a <b>hallucination</b>: a fluent, confident, wrong answer.</p></div>
+<div class="pt"><p>O modelo precisa escolher um próximo token todas as vezes. Não existe um “não sei” embutido.</p>
+<p>Quando a resposta está ausente ou borrada na memória comprimida, ele ainda produz algo que <b>soa</b> certo. Isso é uma <b>alucinação</b>: uma resposta fluente, confiante e errada.</p></div>
+<p class="en mut">Mitigate: give context in the prompt, use tools or retrieval, and verify important facts.</p>
+<p class="pt mut">Como mitigar: dê contexto no prompt, use ferramentas ou recuperação (RAG) e verifique fatos importantes.</p>
 </section>
 
 <section class="slide">
