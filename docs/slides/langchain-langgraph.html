@@ -165,25 +165,17 @@ msg = model_with_tools.invoke(<span class="s">"How long do refunds take?"</span>
 
 <section class="slide">
 <span class="step">Memory</span>
-<h2><span class="en">Where is it stored? In RAM</span><span class="pt">Onde fica guardada? Na RAM</span></h2>
-<div class="en"><p><b>InMemorySaver</b> (older name: <b>MemorySaver</b>) keeps checkpoints in your program's memory: simple, fast, perfect for learning.</p><p>Trade-off: when the process stops, the memory is gone. Production uses a database checkpointer (SQLite, Postgres).</p></div>
-<div class="pt"><p>O <b>InMemorySaver</b> (nome antigo: <b>MemorySaver</b>) guarda os checkpoints na memória do seu programa: simples, rápido, ótimo para aprender.</p><p>Contrapartida: ao encerrar o processo, a memória some. Em produção usa-se checkpointer com banco (SQLite, Postgres).</p></div>
-<pre><code><span class="k">from</span> langgraph.checkpoint.memory <span class="k">import</span> InMemorySaver
-
-graph = builder.compile(<span class="h">checkpointer=InMemorySaver()</span>)
-config = {"configurable": {"<span class="h">thread_id</span>": "ana"}}
-graph.invoke({"messages": [...]}, <span class="h">config</span>)</code></pre>
-</section>
-
-<section class="slide">
-<span class="step">🧪</span>
-<h2><span class="en">Your exercise</span><span class="pt">Seu exercício</span></h2>
-<div class="en"><p>You have a simple agent running locally that forgets everything between calls. Make it remember within a conversation.</p></div>
-<div class="pt"><p>Você tem um agente simples rodando localmente que esquece tudo entre as chamadas. Faça-o lembrar dentro de uma conversa.</p></div>
-<ul class="en"><li>Enable short-term memory using a checkpointer that lives in <b>RAM</b>.</li><li>Pass a <b>thread_id</b> on every call.</li><li>Test: tell it your name, then ask “what is my name?”.</li><li>Test: use a different thread_id and confirm it does <b>not</b> know.</li><li>Think: what happens when you restart the program?</li></ul>
-<ul class="pt"><li>Ative a memória de curto prazo usando um checkpointer que vive na <b>RAM</b>.</li><li>Passe um <b>thread_id</b> em toda chamada.</li><li>Teste: diga seu nome e depois pergunte “qual é meu nome?”.</li><li>Teste: use outro thread_id e confirme que ele <b>não</b> sabe.</li><li>Reflita: o que acontece ao reiniciar o programa?</li></ul>
-<p class="mut en">Hint: look at the two highlighted lines on the previous slide.</p>
-<p class="mut pt">Dica: veja as duas linhas destacadas no slide anterior.</p>
+<h2><span class="en">Where can the memory be stored?</span><span class="pt">Onde a memória pode ser guardada?</span></h2>
+<div class="en"><p>LangGraph keeps short-term memory through a <b>checkpointer</b>. You choose where the saved state lives, and the graph code stays the same.</p></div>
+<div class="pt"><p>O LangGraph guarda a memória de curto prazo por meio de um <b>checkpointer</b>. Você escolhe onde o estado salvo fica, e o código do grafo continua o mesmo.</p></div>
+<div class="cols">
+<div class="card"><b class="en">Simple</b><b class="pt">Simples</b><p class="en">In-process memory, or a local file (SQLite). Good for learning and prototypes.</p><p class="pt">Memória do próprio processo, ou um arquivo local (SQLite). Bom para aprender e prototipar.</p></div>
+<div class="card b"><b class="en">External database</b><b class="pt">Banco de dados externo</b><p class="en">PostgreSQL, Redis, MongoDB and others. Survives restarts and is shared by many servers.</p><p class="pt">PostgreSQL, Redis, MongoDB e outros. Sobrevive a reinícios e é compartilhado por vários servidores.</p></div>
+</div>
+<p class="mut en">Other databases, such as Oracle or SQL Server, can be used by writing a custom checkpointer.</p>
+<p class="mut pt">Outros bancos, como Oracle ou SQL Server, podem ser usados escrevendo um checkpointer próprio.</p>
+<pre><code>graph = builder.compile(<span class="h">checkpointer=saver</span>)   <span class="c"># saver: memory, SQLite, Postgres, Redis...</span>
+graph.invoke({"messages": [...]}, {"configurable": {"thread_id": "ana"}})</code></pre>
 <p><a style="color:var(--acc)" id="back" href="../">← AI Agent Engineering</a></p>
 </section>
 
