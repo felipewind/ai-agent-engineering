@@ -67,27 +67,6 @@ button:hover{background:var(--acc);color:#fff}
 </section>
 
 <section class="slide">
-<span class="step">1</span><h2><span class="en">Embeddings: text becomes numbers</span><span class="pt">Embeddings: texto vira números</span></h2>
-<p class="en ">An <b>embedding model</b> reads a text and returns a fixed-length list of numbers (a vector). Type a sentence:</p><p class="pt ">Um <b>modelo de embedding</b> lê um texto e devolve uma lista de números de tamanho fixo (um vetor). Digite uma frase:</p>
-<p><input id="sent" value="The cat sleeps on the sofa" style="width:min(520px,95%);font-size:1.1rem;padding:.4em"></p><div class="vec" id="vecout"></div><p class="en mut">Toy 8-number demo (made from the text, not a real model). Real models return 384 to 3072 numbers.</p><p class="pt mut">Demo de brinquedo com 8 números (gerados do texto, não de um modelo real). Modelos reais devolvem de 384 a 3072 números.</p>
-
-</section>
-
-<section class="slide">
-<span class="step">2</span><h2><span class="en">Each number is a coordinate</span><span class="pt">Cada número é uma coordenada</span></h2>
-<p class="en ">Two numbers = a point on a map. Three = a point in a room. 1536 numbers = a point in a 1536-dimensional space. Same idea, we just cannot draw it.</p><p class="pt ">Dois números = um ponto em um mapa. Três = um ponto numa sala. 1536 números = um ponto num espaço de 1536 dimensões. Mesma ideia, só não dá para desenhar.</p>
-<p class="en ">The key property: <b>texts with similar meaning land close together</b>. Nobody programs the axes; they emerge from training.</p><p class="pt ">A propriedade-chave: <b>textos com significado parecido ficam próximos</b>. Ninguém programa os eixos; eles surgem do treinamento.</p>
-<div class="card"><div class="vec">"cat" → [0.21, -0.40]<br>"kitten" → [0.25, -0.35]<br>"invoice" → [-0.80, 0.62]</div></div>
-</section>
-
-<section class="slide">
-<span class="step">3</span><h2><span class="en">A vector space you can explore (2D)</span><span class="pt">Um espaço vetorial para explorar (2D)</span></h2>
-<p class="en ">Real vectors squashed to 2D (like PCA / t-SNE do). Click any point: its 3 nearest neighbors light up.</p><p class="pt ">Vetores reais achatados para 2D (como PCA / t-SNE fazem). Clique em um ponto: os 3 vizinhos mais próximos acendem.</p>
-<canvas id="map" width="900" height="420"></canvas><p><button id="k3">▶ next point</button> <b id="nn" class="mut"></b></p><p class="en mut">Illustrative layout, hand-made clusters.</p><p class="pt mut">Disposição ilustrativa, clusters feitos à mão.</p>
-
-</section>
-
-<section class="slide">
 <h2><span class="en">Popular embedding models</span><span class="pt">Modelos de embedding populares</span></h2>
 <table><tr><th>Model</th><th>Dims</th><th class="en">Notes</th><th class="pt">Notas</th></tr>
 <tr><td>OpenAI text-embedding-3-small</td><td>1536</td><td class="en">API, can be shortened</td><td class="pt">API, pode ser reduzido</td></tr>
@@ -99,6 +78,16 @@ button:hover{background:var(--acc);color:#fff}
 <tr><td>nomic-embed-text-v1.5</td><td>768</td><td class="en">open source, 64-768</td><td class="pt">código aberto, 64-768</td></tr>
 <tr><td>all-MiniLM-L6-v2</td><td>384</td><td class="en">open source, tiny and fast</td><td class="pt">código aberto, pequeno e rápido</td></tr></table><p class="en mut">Default sizes; check each provider docs, they change. More dimensions = more storage and slower search, not always better quality. Always use the <b>same model</b> for documents and queries.</p><p class="pt mut">Tamanhos padrão; confira a documentação de cada provedor, pois mudam. Mais dimensões = mais armazenamento e busca mais lenta, nem sempre melhor qualidade. Use sempre o <b>mesmo modelo</b> para documentos e consultas.</p>
 
+</section>
+
+<section class="slide">
+<h2><span class="en">Retrieval, step by step</span><span class="pt">Recuperação, passo a passo</span></h2>
+<p class="mut" id="rtcap" style="min-height:2.6em"></p>
+<div class="cols">
+<div id="rtleft"></div>
+<div><canvas id="rtcv" width="440" height="330" style="width:100%;max-width:440px;background:#fff;border:1px solid #cbd5e1;border-radius:10px"></canvas></div>
+</div>
+<p><button id="rtprev">◀</button> <button id="rtnext">Next step ▶</button> <span class="mut" id="rtn"></span></p>
 </section>
 
 <section class="slide">
@@ -144,24 +133,6 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='l'||e.key==='L')setLang(lang==='en'?'pt':'en');});
 let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
 document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null});
-function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
-function hash(t){let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h}
-const sent=document.getElementById('sent');
-function vecs(){const r=rng(hash(sent.value.toLowerCase().trim()));const a=[];for(let k=0;k<8;k++)a.push((r()*2-1).toFixed(3));
-document.getElementById('vecout').innerHTML='"'+sent.value.replace(/</g,'&lt;')+'" →<br>['+a.join(', ')+']';}
-sent.oninput=vecs;vecs();
-const cl=[["pets",[-.55,.45],"#2563eb",["cat","kitten","dog","puppy","pet food"]],["money",[.5,.5],"#16a34a",["invoice","payment","refund","tax","bank"]],["code",[.1,-.55],"#7c3aed",["python","bug","function","compiler","API"]]];
-const P2=[];const rr=rng(42);cl.forEach(c=>c[3].forEach(w=>P2.push({w,x:c[1][0]+(rr()-.5)*.55,y:c[1][1]+(rr()-.5)*.4,c:c[2]})));
-const cv=document.getElementById('map'),cx=cv.getContext('2d');let sel=-1;
-const X=p=>(p.x+1)*450,Y=p=>(1-p.y)*210;
-function draw(){cx.clearRect(0,0,900,420);cx.font='15px system-ui';
-if(sel>=0){const d=P2.map((p,k)=>[Math.hypot(p.x-P2[sel].x,p.y-P2[sel].y),k]).sort((a,b)=>a[0]-b[0]).slice(1,4);
-cx.strokeStyle='#f59e0b';cx.lineWidth=2;d.forEach(([_,k])=>{cx.beginPath();cx.moveTo(X(P2[sel]),Y(P2[sel]));cx.lineTo(X(P2[k]),Y(P2[k]));cx.stroke()});
-document.getElementById('nn').textContent=P2[sel].w+' → '+d.map(a=>P2[a[1]].w).join(', ')}
-P2.forEach((p,k)=>{cx.fillStyle=p.c;cx.beginPath();cx.arc(X(p),Y(p),k===sel?10:7,0,7);cx.fill();cx.fillStyle='#0f172a';cx.fillText(p.w,X(p)+11,Y(p)+5)});}
-cv.onclick=e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*900/r.width,my=(e.clientY-r.top)*420/r.height;
-let b=-1,bd=1e9;P2.forEach((p,k)=>{const d=Math.hypot(X(p)-mx,Y(p)-my);if(d<bd){bd=d;b=k}});sel=bd<40?b:-1;draw()};
-document.getElementById('k3').onclick=()=>{sel=(sel+1)%P2.length;draw()};draw();
 const F=[["👤 User query","“What is our refund policy?”","“Qual é a nossa política de reembolso?”"],
 ["🔢 Embed the query","The same embedding model turns the question into a vector, e.g. 1536 numbers.","O mesmo modelo de embedding transforma a pergunta em um vetor, ex.: 1536 números."],
 ["🔍 Similarity search","The vector DB returns the chunks whose vectors are closest (cosine similarity).","O banco vetorial devolve os chunks cujos vetores são os mais próximos (similaridade de cosseno)."],
@@ -191,7 +162,35 @@ document.getElementById('ixnext').onclick=()=>{ix=Math.min(3,ix+1);ixr()};
 document.getElementById('ixprev').onclick=()=>{ix=Math.max(0,ix-1);ixr()};
 document.getElementById('lang').addEventListener('click',ixr);document.addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L')setTimeout(ixr,0)});ixr();
 
-setLang(lang);ixr();show((parseInt(location.hash.slice(1))||1)-1);
+
+const Q=[.38,.48],QT="How long do refunds take?";
+const RC=[["The user asks a question. Retrieval starts here.","O usuário faz uma pergunta. A recuperação começa aqui."],
+["1. The same embedding model turns the question into a vector: a point (x, y) in the same space.","1. O mesmo modelo de embedding transforma a pergunta em um vetor: um ponto (x, y) no mesmo espaço."],
+["2. The vector database finds the nearest points (top-k = 2). Close = similar meaning.","2. O banco vetorial encontra os pontos mais próximos (top-k = 2). Perto = significado parecido."],
+["3. The text of those chunks is pasted into the prompt as context.","3. O texto desses chunks é colado no prompt como contexto."],
+["4. The LLM answers using that context, so the answer is grounded in your documents.","4. A LLM responde usando esse contexto, então a resposta se baseia nos seus documentos."]];
+let rt=0;
+function rtr(){const L=document.body.dataset.lang==='pt'?1:0;
+ document.getElementById('rtcap').textContent=RC[rt][L];document.getElementById('rtn').textContent=(rt+1)+' / 5';
+ document.getElementById('rtnext').textContent=(L?'Próximo passo':'Next step')+' ▶';
+ const d=CH.map(c=>Math.hypot(c[1]-Q[0],c[2]-Q[1])),idx=d.map((v,k)=>k).sort((a,b)=>d[a]-d[b]).slice(0,2);
+ const box=(t,c)=>`<div class="card" style="margin-bottom:.5em;border-color:${c||'var(--acc)'}">${t}</div>`;
+ let h=box('❓ <b>'+QT+'</b>');
+ if(rt>=2)h+=box('🗄️ top-2: '+idx.map(k=>'chunk '+(k+1)+' (d='+d[k].toFixed(2)+')').join(', '),'var(--acc2)');
+ if(rt>=3)h+=box('<code style="font-size:.85em">Context:<br>'+idx.map(k=>'- '+CH[k][0]).join('<br>')+'<br>Question: '+QT+'</code>');
+ if(rt>=4)h+=box('🤖 <b>Refunds take 5 business days.</b>','var(--ok)');
+ document.getElementById('rtleft').innerHTML=h;
+ const g=document.getElementById('rtcv').getContext('2d');g.clearRect(0,0,440,330);
+ if(rt<1){g.fillStyle='#94a3b8';g.font='15px system-ui';g.fillText(L?'(o espaço vetorial aparece no passo 1)':'(the vector space appears in step 1)',70,170);return}
+ g.strokeStyle='#64748b';g.lineWidth=1.5;g.beginPath();g.moveTo(30,300);g.lineTo(420,300);g.moveTo(225,20);g.lineTo(225,310);g.stroke();
+ const X=v=>225+v*190,Y=v=>160-v*130;
+ if(rt>=2){g.strokeStyle='#f59e0b';g.lineWidth=2.5;idx.forEach(k=>{g.beginPath();g.moveTo(X(Q[0]),Y(Q[1]));g.lineTo(X(CH[k][1]),Y(CH[k][2]));g.stroke()})}
+ CH.forEach((c,k)=>{const hit=rt>=2&&idx.includes(k);g.fillStyle=c[3];g.globalAlpha=rt>=2&&!hit?.35:1;g.beginPath();g.arc(X(c[1]),Y(c[2]),hit?11:8,0,7);g.fill();g.globalAlpha=1;g.fillStyle='#0f172a';g.font='13px system-ui';g.fillText('chunk '+(k+1),Math.min(X(c[1])-20,350),Y(c[2])+(k==0?-16:24))});
+ g.fillStyle='#dc2626';g.font='20px system-ui';g.fillText('★',X(Q[0])-8,Y(Q[1])+7);g.font='13px system-ui';g.fillText(L?'pergunta':'query',X(Q[0])+10,Y(Q[1])+22);}
+document.getElementById('rtnext').onclick=()=>{rt=Math.min(4,rt+1);rtr()};
+document.getElementById('rtprev').onclick=()=>{rt=Math.max(0,rt-1);rtr()};
+document.getElementById('lang').addEventListener('click',rtr);document.addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L')setTimeout(rtr,0)});rtr();
+setLang(lang);ixr();rtr();show((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>
 </html>
