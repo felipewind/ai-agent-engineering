@@ -97,6 +97,7 @@ plugins:
             "AI workflow vs. agent (slides)": "Workflow com IA vs. agente (slides)"
             "LangChain and LangGraph (slides)": "LangChain e LangGraph (slides)"
             "A2A: Slide deck": "A2A: Apresentação"
+            "AI microservice anatomy (slides)": "Anatomia de um microserviço de IA (slides)"
             "How RAG works (slides)": "Como o RAG funciona (slides)"
             "Start here": "Comece aqui"
             Guide: Guia
@@ -123,6 +124,7 @@ nav:
           - "Memory and retrieval (RAG)": architecture/03-memory-and-rag.md
           - "How RAG works (slides)": slides/rag.html
           - "Frameworks overview": frameworks/01-overview.md
+          - "AI microservice anatomy (slides)": slides/microservice.html
           - "LangChain and LangGraph (slides)": slides/langchain-langgraph.html
       - "3. Agent architecture":
           - "The agent loop": architecture/01-agent-loop.md

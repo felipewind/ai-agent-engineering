@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of an AI microservice · AI Agent Engineering</title>
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--acc:#0369a1;--acc2:#7c3aed;--card:#ffffff;--ok:#15803d;--warn:#b45309}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+[data-lang=en] .pt,[data-lang=pt] .en{display:none!important}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0 0 56px 0;padding:4vh 7vw;display:none;flex-direction:column;justify-content:center;overflow:auto}
+.slide.on{display:flex;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 .4em;line-height:1.1}
+h2{font-size:clamp(1.5rem,3.2vw,2.4rem);margin:0 0 .6em;color:var(--acc)}
+p,li{font-size:clamp(1rem,1.9vw,1.4rem);line-height:1.5;margin:.3em 0}
+ul{padding-left:1.2em}
+.step{display:inline-block;background:var(--acc2);color:#fff;font-weight:700;border-radius:999px;padding:.1em .8em;font-size:.9rem;margin-bottom:.6em;align-self:flex-start}
+pre{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:1em 1.2em;font-size:clamp(.75rem,1.45vw,1.05rem);line-height:1.45;overflow:auto;margin:.6em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.k{color:var(--acc)}.s{color:var(--ok)}.c{color:var(--mut)}.h{background:#fde68a;border-radius:3px;padding:0 2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);box-shadow:0 1px 4px #0002;border-radius:12px;padding:1em 1.2em;border-left:4px solid var(--acc)}
+.card.b{border-color:var(--acc2)}
+.mut{color:var(--mut)}
+.pill{display:inline-block;padding:.1em .7em;border-radius:999px;background:#e2e8f0;margin:.15em;font-size:clamp(.85rem,1.6vw,1.2rem)}
+.pill.on{background:var(--acc);color:#fff;font-weight:700}
+.seq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.7rem,1.4vw,1rem);line-height:1.7}
+.nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-top:1px solid #cbd5e1}
+button{background:#e2e8f0;color:var(--fg);border:0;border-radius:8px;padding:.5em 1em;font-size:1rem;cursor:pointer}
+button:hover{background:var(--acc);color:#fff}
+.bar{flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.nav a{color:var(--mut);font-size:.9rem}
+.tok{display:inline-block;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:6px;padding:.05em .4em;margin:.12em;font-family:ui-monospace,monospace}.tok i{font-style:normal;color:var(--acc2);font-size:.7em;margin-left:.3em}.row{display:flex;align-items:center;gap:.6em;margin:.25em 0;font-size:clamp(.9rem,1.7vw,1.25rem)}.row b{width:5.5em}.row .tr{flex:1;height:1.2em;background:#e2e8f0;border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;transition:width .25s}.row span{width:3.5em;text-align:right;font-variant-numeric:tabular-nums}input[type=range]{width:min(420px,70%);accent-color:var(--acc2)}</style>
+<style>.lay{display:flex;flex-direction:column;gap:.5em;margin:.6em 0}.lay>div{border-radius:12px;padding:.5em .9em;border:2px solid;font-size:clamp(.85rem,1.6vw,1.2rem);transition:opacity .25s}.l0{background:#f1f5f9;border-color:#94a3b8}.l1{background:#dcfce7;border-color:#4ade80}.l2{background:#ede9fe;border-color:#a78bfa}.l3{background:#dbeafe;border-color:#60a5fa}.lay small{display:block;color:var(--mut)}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.6em 0}.flow .ar{color:var(--mut)}.bx{border-radius:10px;padding:.35em .8em;background:#dbeafe;border:2px solid #60a5fa;font-size:clamp(.85rem,1.6vw,1.2rem)}.bx.ag{background:#ede9fe;border-color:#a78bfa}.loop{border:2px dashed #a78bfa;border-radius:14px;padding:.6em;margin:.6em 0}img.fig{max-width:100%;max-height:calc(100vh - 140px);border-radius:12px;box-shadow:0 1px 6px #0003;align-self:center}
+</style>
+</head>
+<body data-lang="en">
+<div class="deck" id="deck">
+
+<section class="slide">
+<h1><span class="en">Anatomy of an AI microservice</span><span class="pt">Anatomia de um microserviço de IA</span></h1>
+<p class="en">The big picture: how a request travels from the outside world to the model and back.</p>
+<p class="pt">A visão geral: como uma requisição viaja do mundo externo até o modelo e volta.</p>
+<p class="mut en">Use → / ← or Space. Press L to switch language.</p>
+<p class="mut pt">Use → / ← ou Espaço. Tecle L para trocar o idioma.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">The microservice in layers</span><span class="pt">O microserviço em camadas</span></h2>
+<div class="lay">
+<div class="l0">🌐 <b>Client</b> <small class="en">Web app, mobile app, another service. Sends HTTP requests.</small><small class="pt">App web, app mobile, outro serviço. Envia requisições HTTP.</small></div>
+<div class="l1">⚡ <b>FastAPI</b> <small class="en">Network integration layer: receives HTTP, validates input, returns the response.</small><small class="pt">Camada de integração de rede: recebe HTTP, valida a entrada e devolve a resposta.</small></div>
+<div class="l2">🕸️ <b>LangGraph</b> <small class="en">The graph: organizes the execution flow (steps, decisions, loops, memory).</small><small class="pt">O grafo: organiza o fluxo de execução (passos, decisões, loops, memória).</small></div>
+<div class="l3">🔗 <b>LangChain</b> <small class="en">The components the graph uses: model, prompt, RAG retriever, tools.</small><small class="pt">Os componentes que o grafo usa: modelo, prompt, retriever de RAG, ferramentas.</small></div>
+</div>
+<p class="mut en">Details of LangGraph and LangChain come in the next deck.</p>
+<p class="mut pt">Os detalhes de LangGraph e LangChain vêm no próximo deck.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Following one request</span><span class="pt">Acompanhando uma requisição</span></h2>
+<p class="mut" id="scap" style="min-height:2.6em"></p>
+<div class="lay" id="lay">
+<div class="l0">🌐 Client</div><div class="l1">⚡ FastAPI</div><div class="l2">🕸️ LangGraph</div><div class="l3">🔗 LangChain: LLM · prompt · RAG · tools</div>
+</div>
+<p><button id="sprev">◀</button> <button id="snext">Next step ▶</button> <span class="mut" id="sn"></span></p>
+</section>
+
+<section class="slide">
+<h2><span class="en">What the code looks like</span><span class="pt">Como fica o código</span></h2>
+<pre><code><span class="k">from</span> fastapi <span class="k">import</span> FastAPI
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel
+
+app = FastAPI()                       <span class="c"># network layer</span>
+graph = build_graph()                 <span class="c"># LangGraph, built once at startup</span>
+
+<span class="k">class</span> ChatIn(BaseModel):
+    thread_id: str
+    message: str
+
+<span class="k">@app.post</span>(<span class="s">"/chat"</span>)
+<span class="k">def</span> chat(body: ChatIn):
+    result = graph.invoke(
+        {<span class="s">"messages"</span>: [(<span class="s">"user"</span>, body.message)]},
+        {<span class="s">"configurable"</span>: {<span class="s">"thread_id"</span>: body.thread_id}})
+    <span class="k">return</span> {<span class="s">"answer"</span>: result[<span class="s">"messages"</span>][-1].content}</code></pre>
+<p class="mut en">FastAPI only handles HTTP. All the AI logic lives behind graph.invoke().</p>
+<p class="mut pt">O FastAPI só cuida do HTTP. Toda a lógica de IA fica atrás do graph.invoke().</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Why separate the layers?</span><span class="pt">Por que separar as camadas?</span></h2>
+<ul class="en"><li>Swap the web framework without touching the AI logic.</li><li>Test the graph without starting a server.</li><li>Scale, secure and monitor the HTTP layer like any other microservice.</li><li>Keep the agent flow in one place: the graph.</li></ul>
+<ul class="pt"><li>Troque o framework web sem mexer na lógica de IA.</li><li>Teste o grafo sem subir um servidor.</li><li>Escale, proteja e monitore a camada HTTP como qualquer microserviço.</li><li>Mantenha o fluxo do agente em um só lugar: o grafo.</li></ul>
+<p><a style="color:var(--acc)" id="back" href="../">← AI Agent Engineering</a></p>
+</section>
+
+</div>
+<div class="nav">
+<button id="prev">←</button><button id="next">→</button>
+<div class="bar"><i id="bar"></i></div>
+<span id="count" class="mut"></span>
+<button id="lang">EN / PT</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const q=new URLSearchParams(location.search);
+let lang=q.get("lang")||localStorage.getItem("deckLang")||((navigator.language||"").toLowerCase().startsWith("pt")?"pt":"en");
+function setLang(l){lang=l;document.body.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';localStorage.setItem('deckLang',l);}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'pt':'en');
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+ else if(e.key==='l'||e.key==='L')setLang(lang==='en'?'pt':'en');});
+let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null});
+const S=[["A client sends an HTTP request from outside, for example POST /chat.","Um cliente envia uma requisição HTTP de fora, por exemplo POST /chat."],
+["FastAPI is the network layer: it receives and validates the request.","O FastAPI é a camada de rede: recebe e valida a requisição."],
+["It hands the input to the graph. LangGraph organizes the execution flow.","Ele entrega a entrada ao grafo. O LangGraph organiza o fluxo de execução."],
+["Inside the graph, LangChain components do the work: model, prompt, RAG retriever, tools.","Dentro do grafo, os componentes do LangChain fazem o trabalho: modelo, prompt, retriever de RAG, ferramentas."],
+["The result goes back up: graph → FastAPI → JSON response to the client.","O resultado volta: grafo → FastAPI → resposta JSON para o cliente."]];
+let si=0;function sr(){const L=document.body.dataset.lang==='pt'?1:0;
+document.getElementById('scap').textContent=S[si][L];document.getElementById('sn').textContent=(si+1)+' / '+S.length;
+const act=[[0],[1],[1,2],[2,3],[0,1,2]][si];
+document.querySelectorAll('#lay>div').forEach((d,k)=>d.style.opacity=act.includes(k)?1:.25);}
+document.getElementById('snext').onclick=()=>{si=Math.min(S.length-1,si+1);sr()};
+document.getElementById('sprev').onclick=()=>{si=Math.max(0,si-1);sr()};
+document.getElementById('lang').addEventListener('click',sr);document.addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L')setTimeout(sr,0)});
+setLang(lang);sr();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
