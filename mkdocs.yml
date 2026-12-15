@@ -94,6 +94,7 @@ plugins:
             "A2A: Intermediate": "A2A: Intermediário"
             "A2A: Advanced": "A2A: Avançado"
             "How an LLM works (slides)": "Como uma LLM funciona (slides)"
+            "AI workflow vs. agent (slides)": "Workflow com IA vs. agente (slides)"
             "LangChain and LangGraph (slides)": "LangChain e LangGraph (slides)"
             "A2A: Slide deck": "A2A: Apresentação"
             "How RAG works (slides)": "Como o RAG funciona (slides)"
@@ -115,6 +116,7 @@ nav:
       - "1. Foundations":
           - "LLM fundamentals": fundamentals/01-llm-basics.md
           - "How an LLM works (slides)": slides/llm-basics.html
+          - "AI workflow vs. agent (slides)": slides/workflow-vs-agent.html
           - "Prompting and agent instructions": fundamentals/02-prompting-and-personas.md
           - "Workflow vs. AI Agent": tips/01-workflow-vs-agent.md
       - "2. RAG and frameworks":

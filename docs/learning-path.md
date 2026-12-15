@@ -6,7 +6,7 @@ Follow the steps in order. Each one builds on the previous. Slide decks are quic
 
 | Step | Read | Watch (slides) |
 |---|---|---|
-| 1. Foundations | [LLM fundamentals](fundamentals/01-llm-basics.md), [Prompting and agent instructions](fundamentals/02-prompting-and-personas.md), [Tip 1: Workflow vs. Agent](tips/01-workflow-vs-agent.md) | [How an LLM works](slides/llm-basics.html) |
+| 1. Foundations | [LLM fundamentals](fundamentals/01-llm-basics.md), [Prompting and agent instructions](fundamentals/02-prompting-and-personas.md), [Tip 1: Workflow vs. Agent](tips/01-workflow-vs-agent.md) | [How an LLM works](slides/llm-basics.html), [AI workflow vs. agent](slides/workflow-vs-agent.html) |
 | 2. RAG and frameworks | [Memory and retrieval (RAG)](architecture/03-memory-and-rag.md), [Frameworks overview](frameworks/01-overview.md) | [How RAG works](slides/rag.html), [LangChain and LangGraph](slides/langchain-langgraph.html) |
 | 3. Agent architecture | [The agent loop](architecture/01-agent-loop.md), [Reasoning and planning](architecture/02-reasoning-and-planning.md), [Multi-agent patterns](architecture/04-multi-agent-patterns.md), [Human-in-the-loop](architecture/05-human-in-the-loop.md) | |
 | 4. Protocols | [MCP: Basics](protocols/mcp-01-basics.md), [MCP: Building servers](protocols/mcp-02-building-servers.md), [A2A: Basics](protocols/a2a-01-basics.md), [Intermediate](protocols/a2a-02-intermediate.md), [Advanced](protocols/a2a-03-advanced.md) | [A2A deck](slides/a2a.html) |

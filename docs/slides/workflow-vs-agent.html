@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workflow vs. AI agent · AI Agent Engineering</title>
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--acc:#0369a1;--acc2:#7c3aed;--card:#ffffff;--ok:#15803d;--warn:#b45309}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+[data-lang=en] .pt,[data-lang=pt] .en{display:none!important}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0 0 56px 0;padding:4vh 7vw;display:none;flex-direction:column;justify-content:center;overflow:auto}
+.slide.on{display:flex;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 .4em;line-height:1.1}
+h2{font-size:clamp(1.5rem,3.2vw,2.4rem);margin:0 0 .6em;color:var(--acc)}
+p,li{font-size:clamp(1rem,1.9vw,1.4rem);line-height:1.5;margin:.3em 0}
+ul{padding-left:1.2em}
+.step{display:inline-block;background:var(--acc2);color:#fff;font-weight:700;border-radius:999px;padding:.1em .8em;font-size:.9rem;margin-bottom:.6em;align-self:flex-start}
+pre{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:1em 1.2em;font-size:clamp(.75rem,1.45vw,1.05rem);line-height:1.45;overflow:auto;margin:.6em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.k{color:var(--acc)}.s{color:var(--ok)}.c{color:var(--mut)}.h{background:#fde68a;border-radius:3px;padding:0 2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);box-shadow:0 1px 4px #0002;border-radius:12px;padding:1em 1.2em;border-left:4px solid var(--acc)}
+.card.b{border-color:var(--acc2)}
+.mut{color:var(--mut)}
+.pill{display:inline-block;padding:.1em .7em;border-radius:999px;background:#e2e8f0;margin:.15em;font-size:clamp(.85rem,1.6vw,1.2rem)}
+.pill.on{background:var(--acc);color:#fff;font-weight:700}
+.seq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.7rem,1.4vw,1rem);line-height:1.7}
+.nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-top:1px solid #cbd5e1}
+button{background:#e2e8f0;color:var(--fg);border:0;border-radius:8px;padding:.5em 1em;font-size:1rem;cursor:pointer}
+button:hover{background:var(--acc);color:#fff}
+.bar{flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.nav a{color:var(--mut);font-size:.9rem}
+.tok{display:inline-block;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:6px;padding:.05em .4em;margin:.12em;font-family:ui-monospace,monospace}.tok i{font-style:normal;color:var(--acc2);font-size:.7em;margin-left:.3em}.row{display:flex;align-items:center;gap:.6em;margin:.25em 0;font-size:clamp(.9rem,1.7vw,1.25rem)}.row b{width:5.5em}.row .tr{flex:1;height:1.2em;background:#e2e8f0;border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;transition:width .25s}.row span{width:3.5em;text-align:right;font-variant-numeric:tabular-nums}input[type=range]{width:min(420px,70%);accent-color:var(--acc2)}</style>
+<style>.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.6em 0}.flow .ar{color:var(--mut)}.bx{border-radius:10px;padding:.35em .8em;background:#dbeafe;border:2px solid #60a5fa;font-size:clamp(.85rem,1.6vw,1.2rem)}.bx.ag{background:#ede9fe;border-color:#a78bfa}.loop{border:2px dashed #a78bfa;border-radius:14px;padding:.6em;margin:.6em 0}img.fig{max-width:100%;max-height:calc(100vh - 140px);border-radius:12px;box-shadow:0 1px 6px #0003;align-self:center}
+</style>
+</head>
+<body data-lang="en">
+<div class="deck" id="deck">
+
+<section class="slide">
+<h1><span class="en">AI workflow vs. AI agent</span><span class="pt">Workflow com IA vs. agente de IA</span></h1>
+<p class="en">Not every system that uses an LLM is an agent. This deck shows the difference.</p>
+<p class="pt">Nem todo sistema que usa uma LLM é um agente. Este deck mostra a diferença.</p>
+<p class="mut en">Use → / ← or Space. Press L to switch language.</p>
+<p class="mut pt">Use → / ← ou Espaço. Tecle L para trocar o idioma.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Using an LLM does not make it an agent</span><span class="pt">Usar uma LLM não torna algo um agente</span></h2>
+<div class="en"><p>Both can use an LLM, tools and RAG. The difference is the <b>behavior</b>:</p></div>
+<div class="pt"><p>Ambos podem usar LLM, ferramentas e RAG. A diferença está no <b>comportamento</b>:</p></div>
+<div class="cols">
+<div class="card"><b class="en">AI workflow</b><b class="pt">Workflow com IA</b><p class="en">Fixed, predetermined execution. The code decides the steps.</p><p class="pt">Execução fixa e predeterminada. O código decide os passos.</p></div>
+<div class="card b"><b class="en">AI agent</b><b class="pt">Agente de IA</b><p class="en">Agentic behavior. The model decides the steps.</p><p class="pt">Comportamento agêntico. O modelo decide os passos.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<span class="step">1</span>
+<h2><span class="en">AI workflow: a fixed path</span><span class="pt">Workflow com IA: um caminho fixo</span></h2>
+<p class="en">The LLM is one step in a flow you wrote. Same steps, same order, every time.</p>
+<p class="pt">A LLM é um passo em um fluxo que você escreveu. Mesmos passos, mesma ordem, sempre.</p>
+<div class="flow"><span class="bx">Receive message</span><span class="ar">→</span><span class="bx">Search (RAG)</span><span class="ar">→</span><span class="bx">LLM</span><span class="ar">→</span><span class="bx">Tool / API (optional)</span><span class="ar">→</span><span class="bx">End</span></div>
+<p class="en mut">Predictable, easy to test, cheap. Great when the steps are known in advance.</p>
+<p class="pt mut">Previsível, fácil de testar e barato. Ótimo quando os passos são conhecidos de antemão.</p>
+</section>
+
+<section class="slide">
+<span class="step">2</span>
+<h2><span class="en">AI agent: agentic behavior</span><span class="pt">Agente de IA: comportamento agêntico</span></h2>
+<p class="en">The LLM receives a <b>goal</b> and decides what to do next, with controlled autonomy.</p>
+<p class="pt">A LLM recebe um <b>objetivo</b> e decide o que fazer a seguir, com autonomia controlada.</p>
+<div class="loop"><div class="flow"><span class="bx ag">🧠 Thought: what next?</span><span class="ar">→</span><span class="bx ag">🔧 Action: pick a tool (RAG, API…)</span><span class="ar">→</span><span class="bx ag">👁 Observation: evaluate result</span><span class="ar">↺</span></div></div>
+<p class="en">Goal achieved? <b>No</b> → loop again. <b>Yes</b> → end. The number of steps is not known up front.</p>
+<p class="pt">Objetivo atingido? <b>Não</b> → repete o loop. <b>Sim</b> → fim. O número de passos não é conhecido de antemão.</p>
+<p class="en mut">Decide, select tools, evaluate results, adjust: that is agentic behavior (ReAct).</p>
+<p class="pt mut">Decidir, escolher ferramentas, avaliar resultados e ajustar: isso é comportamento agêntico (ReAct).</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Side by side</span><span class="pt">Lado a lado</span></h2>
+<img class="fig en" src="../assets/img/tip-01-workflow-vs-agent.en.jpg" alt="AI Workflow vs. AI Agent">
+<img class="fig pt" src="../assets/img/tip-01-workflow-vs-agent.pt.jpg" alt="Workflow com IA vs. Agente de IA">
+</section>
+
+<section class="slide">
+<h2><span class="en">Quick quiz: workflow or agent?</span><span class="pt">Quiz rápido: workflow ou agente?</span></h2>
+<div class="card"><p id="qtxt"></p></div>
+<p><button id="qw">Workflow</button> <button id="qag">Agent / Agente</button> <button id="qnext">▶</button> <span class="mut" id="qn"></span></p>
+<p id="qres" style="font-size:1.2em"></p>
+</section>
+
+<section class="slide">
+<h2><span class="en">When to use which</span><span class="pt">Quando usar cada um</span></h2>
+<ul class="en"><li><b>Workflow:</b> steps known in advance and rarely change.</li><li><b>Agent:</b> the path depends on intermediate results and cannot be fixed up front.</li><li>Start with the simplest thing that works. Many problems only need a workflow.</li></ul>
+<ul class="pt"><li><b>Workflow:</b> passos conhecidos de antemão e que raramente mudam.</li><li><b>Agente:</b> o caminho depende de resultados intermediários e não dá para fixar antes.</li><li>Comece pelo mais simples que funcione. Muitos problemas só precisam de um workflow.</li></ul>
+<div class="card b"><p class="en"><b>Key takeaway:</b> what defines an agent is agentic behavior: deciding, selecting tools, evaluating results and adjusting toward a goal.</p><p class="pt"><b>Ideia central:</b> o que define um agente é o comportamento agêntico: decidir, escolher ferramentas, avaliar resultados e ajustar rumo ao objetivo.</p></div>
+<p><a style="color:var(--acc)" href="../tips/01-workflow-vs-agent/">Tip 1: Workflow vs. Agent →</a></p>
+<p><a style="color:var(--acc)" id="back" href="../">← AI Agent Engineering</a></p>
+</section>
+
+</div>
+<div class="nav">
+<button id="prev">←</button><button id="next">→</button>
+<div class="bar"><i id="bar"></i></div>
+<span id="count" class="mut"></span>
+<button id="lang">EN / PT</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const q=new URLSearchParams(location.search);
+let lang=q.get("lang")||localStorage.getItem("deckLang")||((navigator.language||"").toLowerCase().startsWith("pt")?"pt":"en");
+function setLang(l){lang=l;document.body.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';localStorage.setItem('deckLang',l);}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'pt':'en');
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+ else if(e.key==='l'||e.key==='L')setLang(lang==='en'?'pt':'en');});
+let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(i+(d<0?1:-1));tx=null});
+const QZ=[["A bot that, for every email, always runs: summarize → classify → save to the CRM.","Um bot que, para cada e-mail, sempre executa: resumir → classificar → salvar no CRM.","w"],["An assistant that gets “fix this failing test”, reads code, runs tests, tries a fix, re-runs and decides when it is done.","Um assistente que recebe “conserte este teste que falha”, lê o código, roda os testes, tenta uma correção, roda de novo e decide quando terminou.","a"],["A chatbot that always searches the knowledge base (RAG) and then answers from the result.","Um chatbot que sempre busca na base de conhecimento (RAG) e depois responde com o resultado.","w"]];
+let qi=0;function qr(){const L=document.body.dataset.lang==='pt'?1:0;document.getElementById('qtxt').textContent=QZ[qi][L];document.getElementById('qres').textContent='';document.getElementById('qn').textContent=(qi+1)+' / '+QZ.length}
+function qa(x){const L=document.body.dataset.lang==='pt'?1:0;const ok=QZ[qi][2]===x;document.getElementById('qres').textContent=ok?(L?'✅ Correto!':'✅ Correct!'):(L?'❌ Não: o caminho é '+(QZ[qi][2]==='w'?'fixo, então é um workflow.':'decidido pelo modelo, então é um agente.'):'❌ No: the path is '+(QZ[qi][2]==='w'?'fixed, so it is a workflow.':'decided by the model, so it is an agent.'))}
+document.getElementById('qw').onclick=()=>qa('w');document.getElementById('qag').onclick=()=>qa('a');
+document.getElementById('qnext').onclick=()=>{qi=(qi+1)%QZ.length;qr()};
+document.getElementById('lang').addEventListener('click',qr);document.addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L')setTimeout(qr,0)});
+setLang(lang);qr();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
