@@ -11,7 +11,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install mkdocs-material mkdocs-static-i18n
-      - run: echo "SITE_VERSION=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
       - run: mkdocs build
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
