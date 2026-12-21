@@ -1,8 +1,8 @@
-# Reasoning patterns
+# Reasoning and planning patterns
 
 A **reasoning pattern** is a structure you build around an LLM so it works through a problem in steps instead of jumping to a shallow answer. The pattern shapes and biases how the model reasons; it does not control it. The same agent can still produce different traces on different runs.
 
-Each pattern adds tokens and latency, so pick the simplest one that solves your task.
+This section covers four reasoning patterns (CoT, ReAct, Tree-of-Thoughts, Reflexion) plus one complementary mechanism, the Sequential Thinking MCP, which works as external planning memory. They can be combined. Each one adds tokens and latency, so pick the simplest one that solves your task.
 
 | Pattern | Core idea | Best for | Cost | Avoid when |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ flowchart LR
 - **CoT** reasons in a single pass, with no feedback from the outside world.
 - **ReAct** closes the loop: each observation feeds the next thought. It is the foundation of most production agents.
 - **Tree-of-Thoughts** explores **breadth** (many paths in parallel); **Reflexion** explores **depth** (one path, revised).
-- **Sequential thinking** gives any of the above an external memory for the plan, so the agent can revise or branch its own thoughts.
+- **Sequential thinking (MCP)** is not a reasoning pattern itself but a **complementary mechanism (planning memory)**: it gives any of the above an external memory for the plan, so the agent can revise or branch its own thoughts.
 - Advanced patterns build on the simpler ones: ToT branches are often CoT chains, and Reflexion's attempts often use CoT or ReAct.
 
 !!! note "Reasoning models"

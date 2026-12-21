@@ -1,8 +1,8 @@
-# Padrões de raciocínio
+# Padrões de raciocínio e planejamento
 
 Um **padrão de raciocínio** (reasoning pattern) é uma estrutura que você constrói em volta de um LLM para que ele resolva o problema em etapas, em vez de pular para uma resposta rasa. O padrão orienta como o modelo raciocina, mas não o controla: o mesmo agente ainda pode produzir raciocínios diferentes em execuções diferentes.
 
-Cada padrão adiciona tokens e latência, então escolha o mais simples que resolve sua tarefa.
+Esta seção cobre quatro padrões de raciocínio (CoT, ReAct, Tree-of-Thoughts, Reflexion) e um mecanismo complementar, o Sequential Thinking MCP, que funciona como memória externa de planejamento. Eles podem ser combinados. Cada um adiciona tokens e latência, então escolha o mais simples que resolve sua tarefa.
 
 | Padrão | Ideia central | Melhor para | Custo | Evite quando |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ flowchart LR
 - **CoT** raciocina numa única passada, sem feedback do mundo externo.
 - **ReAct** fecha o loop: cada observação alimenta o próximo pensamento. É a base da maioria dos agentes em produção.
 - **Tree-of-Thoughts** explora **amplitude** (muitos caminhos em paralelo); **Reflexion** explora **profundidade** (um caminho, revisado).
-- **Sequential thinking** dá a qualquer um deles uma memória externa para o plano, para o agente revisar ou ramificar seus próprios pensamentos.
+- **Sequential thinking (MCP)** não é um padrão de raciocínio em si, e sim um **mecanismo complementar (memória de planejamento)**: dá a qualquer um deles uma memória externa para o plano, para o agente revisar ou ramificar seus próprios pensamentos.
 - Os padrões avançados se apoiam nos simples: ramos do ToT costumam ser cadeias CoT, e as tentativas do Reflexion costumam usar CoT ou ReAct.
 
 !!! note "Modelos de raciocínio"

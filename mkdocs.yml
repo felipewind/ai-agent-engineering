@@ -30,7 +30,7 @@ theme:
     - content.code.copy
     - content.tabs.link
 extra:
-  version: "0.3.0"  # semantic version, bump on releases
+  version: "0.3.1"  # semantic version, bump on releases
 extra_css: [assets/css/theme.css]
 markdown_extensions:
   - admonition

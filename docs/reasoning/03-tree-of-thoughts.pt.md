@@ -12,6 +12,8 @@ O ToT é um **procedimento de busca** sobre caminhos de raciocínio, não um pro
 4. **Podar** os ramos de baixo potencial e continuar expandindo os melhores.
 5. **Parar** quando um ramo chega a uma boa solução ou a uma profundidade máxima; devolver o de maior pontuação.
 
+O ciclo dos passos 2–4 se repete nível a nível (um diagrama de um nível só é uma simplificação).
+
 ```mermaid
 flowchart TD
   P[Problema] --> A[Pensamento A]

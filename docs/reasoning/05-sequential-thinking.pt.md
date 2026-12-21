@@ -1,4 +1,7 @@
-# Sequential thinking
+# Sequential thinking (MCP)
+
+!!! info "Mecanismo complementar (memória de planejamento)"
+    Diferente de CoT, ReAct, ToT e Reflexion, este não é um padrão de raciocínio. É uma ferramenta que guarda pensamentos e planos para que qualquer um desses padrões mantenha estado entre os passos.
 
 **Em uma linha:** dê ao agente um rascunho externo (uma ferramenta MCP) onde ele escreve pensamentos numerados que pode revisar, ramificar e estender enquanto trabalha.
 

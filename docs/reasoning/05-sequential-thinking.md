@@ -1,4 +1,7 @@
-# Sequential thinking
+# Sequential thinking (MCP)
+
+!!! info "Complementary mechanism (planning memory)"
+    Unlike CoT, ReAct, ToT and Reflexion, this is not a reasoning pattern. It is a tool that stores thoughts and plans so any of those patterns can keep state across steps.
 
 **In one line:** give the agent an external scratchpad (an MCP tool) where it writes numbered thoughts it can revise, branch and extend while it works.
 

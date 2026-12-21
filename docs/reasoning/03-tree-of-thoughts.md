@@ -12,6 +12,8 @@ ToT is a **search procedure** over reasoning paths, not a single prompt:
 4. **Prune** low-potential branches and keep expanding the best ones.
 5. **Stop** when a branch reaches a good solution or a maximum depth; return the best-scoring one.
 
+The loop of steps 2–4 repeats level by level (a one-level diagram is a simplification).
+
 ```mermaid
 flowchart TD
   P[Problem] --> A[Thought A]
