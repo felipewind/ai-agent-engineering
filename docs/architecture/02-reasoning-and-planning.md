@@ -49,4 +49,6 @@ A good termination gate checks evidence (is the required output present and vali
 !!! note "Dedicated reasoning models"
     Some models reason internally before answering. You still need limits, tools, and evaluation around them; the loop does not go away.
 
+Deep dive: [Reasoning patterns](../reasoning/index.md) (CoT, ReAct, Tree-of-Thoughts, Reflexion, sequential thinking).
+
 Next: [The agent loop](01-agent-loop.md), [Memory and retrieval](03-memory-and-rag.md).

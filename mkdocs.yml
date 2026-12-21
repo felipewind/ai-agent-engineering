@@ -30,7 +30,7 @@ theme:
     - content.code.copy
     - content.tabs.link
 extra:
-  version: "0.1.1"  # semantic version, bump on releases
+  version: "0.2.0"  # semantic version, bump on releases
 extra_css: [assets/css/theme.css]
 markdown_extensions:
   - admonition
@@ -110,6 +110,10 @@ plugins:
             "5. Quality and production": "5. Qualidade e produção"
             "A2A tester plan": "Plano do testador A2A"
             "Workflow vs. AI Agent": "Workflow com IA vs. Agente de IA"
+            "Reasoning patterns": "Padrões de raciocínio"
+            "Overview": "Visão geral"
+            "Sequential thinking": "Sequential thinking"
+            "Tip 2: Reasoning patterns": "Dica 2: Padrões de raciocínio"
 nav:
   - Home: index.md
   - Start here: learning-path.md
@@ -144,6 +148,14 @@ nav:
           - "LLM-as-judge and tracing": quality/03-judges-and-tracing.md
           - "Deployment and AgentOps": deployment/01-agentops.md
           - "Cost control and routing": deployment/02-cost-and-routing.md
+  - "Reasoning patterns":
+      - "Overview": reasoning/index.md
+      - "Chain-of-Thought": reasoning/01-chain-of-thought.md
+      - "ReAct": reasoning/02-react.md
+      - "Tree-of-Thoughts": reasoning/03-tree-of-thoughts.md
+      - "Reflexion": reasoning/04-reflexion.md
+      - "Sequential thinking": reasoning/05-sequential-thinking.md
+      - "Tip 2: Reasoning patterns": tips/02-reasoning-patterns.md
   - Slides: slides/index.md
   - Labs:
       - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md

@@ -49,4 +49,6 @@ Um bom portão de término verifica evidências (a saída exigida existe e é v�
 !!! note "Modelos de raciocínio dedicados"
     Alguns modelos raciocinam internamente antes de responder. Você ainda precisa de limites, ferramentas e avaliação ao redor deles; o loop não desaparece.
 
+Aprofunde: [Padrões de raciocínio](../reasoning/index.md) (CoT, ReAct, Tree-of-Thoughts, Reflexion, sequential thinking).
+
 Próximos: [O loop do agente](01-agent-loop.md), [Memória e recuperação](03-memory-and-rag.md).
