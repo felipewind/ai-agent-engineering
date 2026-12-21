@@ -30,7 +30,7 @@ theme:
     - content.code.copy
     - content.tabs.link
 extra:
-  version: "0.2.0"  # semantic version, bump on releases
+  version: "0.3.0"  # semantic version, bump on releases
 extra_css: [assets/css/theme.css]
 markdown_extensions:
   - admonition
@@ -114,6 +114,7 @@ plugins:
             "Overview": "Visão geral"
             "Sequential thinking": "Sequential thinking"
             "Tip 2: Reasoning patterns": "Dica 2: Padrões de raciocínio"
+            "Reasoning patterns (slides)": "Padrões de raciocínio (slides)"
 nav:
   - Home: index.md
   - Start here: learning-path.md
@@ -156,6 +157,7 @@ nav:
       - "Reflexion": reasoning/04-reflexion.md
       - "Sequential thinking": reasoning/05-sequential-thinking.md
       - "Tip 2: Reasoning patterns": tips/02-reasoning-patterns.md
+      - "Reasoning patterns (slides)": slides/reasoning-patterns.html
   - Slides: slides/index.md
   - Labs:
       - "Lab 1: Tool-using agent": labs/01-tool-using-agent.md

@@ -16,4 +16,4 @@ Five structures that make an LLM think in steps instead of jumping to a shallow 
 **Key takeaway:** reasoning patterns shape how the model thinks; they do not control it. Start with CoT or ReAct, and add Tree-of-Thoughts, Reflexion or sequential thinking only when you can measure the gain against the extra tokens and latency.
 </div>
 
-More: [Reasoning patterns](../reasoning/index.md).
+More: [Reasoning patterns](../reasoning/index.md) · [Slide deck](../slides/reasoning-patterns.html).

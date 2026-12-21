@@ -16,4 +16,4 @@ Cinco estruturas que fazem um LLM pensar em etapas em vez de pular para uma resp
 **Ideia-chave:** padrões de raciocínio orientam como o modelo pensa; não o controlam. Comece com CoT ou ReAct e adicione Tree-of-Thoughts, Reflexion ou sequential thinking só quando puder medir o ganho contra os tokens e a latência extras.
 </div>
 
-Mais: [Padrões de raciocínio](../reasoning/index.md).
+Mais: [Padrões de raciocínio](../reasoning/index.md) · [Apresentação](../slides/reasoning-patterns.html).
