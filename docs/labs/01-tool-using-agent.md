@@ -4,7 +4,7 @@
 
 **Goal:** build a small agent that answers questions by calling tools, with a step limit and logging. It is provider-neutral: you plug in any model client behind one function.
 
-**Prerequisites:** Python 3.10+, and access to any LLM that supports tool calling (hosted or local). Read [The agent loop](../architecture/01-agent-loop.md) first.
+**Prerequisites:** Python 3.10+. Read [The agent loop](../architecture/01-agent-loop.md) first. Runnable code with tests lives in [`labs/tool-using-agent`](https://github.com/felipewind/ai-agent-engineering/tree/main/labs/tool-using-agent) and runs offline with a scripted demo model — plug in any LLM that supports tool calling when you are ready.
 
 ## 1. Define tools
 

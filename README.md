@@ -11,7 +11,7 @@ A practical, open-source, vendor-neutral guide for software engineers who want t
 Follow the five stages in order — each builds on the previous:
 
 1. **Foundations** — how LLMs work, prompting, workflow vs. agent
-2. **Build** — the agent loop, tools and function calling, context engineering, reasoning patterns, memory and RAG, frameworks
+2. **Build** — the agent loop, tools and function calling, context engineering, structured outputs, reasoning patterns, memory and RAG, frameworks
 3. **Architecture and protocols** — multi-agent patterns, human-in-the-loop, MCP, A2A
 4. **Quality and production** — evaluation, security, LLM-as-judge and tracing, deployment, cost control
 5. **Labs** — a tool-using agent, a local A2A lab, and an A2A tester client
@@ -25,7 +25,7 @@ Start at [Start here](docs/learning-path.md). **Tips** (short visual cards) and 
 | `docs/` | The guide (MkDocs Material + static i18n). English pages are `page.md`; Portuguese siblings are `page.pt.md`. |
 | `docs/slides/` | Standalone HTML slide decks (bilingual) |
 | `docs/tools/` | The A2A tester web app |
-| `labs/` | Runnable lab code (A2A local lab, A2A tester proxy) |
+| `labs/` | Runnable lab code (tool-using agent, A2A local lab, A2A tester proxy) |
 | `scripts/check_docs.py` | Checks EN/PT page pairs, nav targets and internal links |
 
 ## Run locally

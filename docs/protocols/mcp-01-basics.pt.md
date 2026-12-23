@@ -55,3 +55,5 @@ sequenceDiagram
     Resultados de ferramentas podem conter instruções escritas por um atacante (prompt injection). Veja [Avaliando agentes](../quality/01-evaluating-agents.md#verificacoes-de-seguranca).
 
 Consulte a especificação oficial para transportes e detalhes de autorização atuais, pois o protocolo evolui.
+
+**Fontes:** [Model Context Protocol](https://modelcontextprotocol.io/) — especificação e documentação.

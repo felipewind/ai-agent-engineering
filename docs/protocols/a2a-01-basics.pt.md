@@ -37,3 +37,5 @@ Só se você tem agentes de verdade (veja a [Dica 1](../tips/01-workflow-vs-agen
 </div>
 
 Próximo: [Intermediário](a2a-02-intermediate.pt.md).
+
+**Fontes:** [Protocolo Agent2Agent (A2A)](https://a2a-protocol.org) — especificação e documentação.

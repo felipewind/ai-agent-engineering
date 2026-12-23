@@ -45,3 +45,5 @@ Tenha cuidado redobrado quando uma mesma execução reúne as três coisas: aces
 - Um gatilho de loop que faz o agente chamar uma ferramenta paga repetidamente.
 
 Adicione cada caso encontrado ao seu conjunto de avaliação para que continue corrigido. Relacionado: [Deploy e AgentOps](../deployment/01-agentops.md).
+
+**Fontes:** [OWASP GenAI Security Project](https://genai.owasp.org) — Top 10 para aplicações LLM e Top 10 para aplicações agênticas.

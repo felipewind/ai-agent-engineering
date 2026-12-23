@@ -32,4 +32,6 @@ Quando um agente se comporta mal, leia o contexto exato que ele recebeu antes de
 !!! note "Apodrecimento de contexto"
     Contextos longos degradam a atenção: fatos no meio são usados com menos confiabilidade que fatos no início ou no fim. Contexto mais curto e curado costuma vencer uma janela maior cheia de tudo o que você tem.
 
+**Fontes:** [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (Anthropic).
+
 Próxima: [Raciocínio e planejamento](02-reasoning-and-planning.md).

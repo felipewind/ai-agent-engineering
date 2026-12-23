@@ -4,7 +4,7 @@
 
 **Objetivo:** construir um pequeno agente que responde perguntas chamando ferramentas, com limite de passos e logs. É neutro quanto a provedor: você pluga qualquer cliente de modelo atrás de uma função.
 
-**Pré-requisitos:** Python 3.10+ e acesso a qualquer LLM com suporte a tool calling (hospedado ou local). Leia antes [O loop do agente](../architecture/01-agent-loop.md).
+**Pré-requisitos:** Python 3.10+. Leia [O loop do agente](../architecture/01-agent-loop.md) primeiro. O código executável com testes fica em [`labs/tool-using-agent`](https://github.com/felipewind/ai-agent-engineering/tree/main/labs/tool-using-agent) e roda offline com um modelo demo roteirizado — conecte qualquer LLM com suporte a ferramentas quando estiver pronto.
 
 ## 1. Defina as ferramentas
 

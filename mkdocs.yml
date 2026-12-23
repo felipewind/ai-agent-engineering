@@ -30,7 +30,7 @@ theme:
     - content.code.copy
     - content.tabs.link
 extra:
-  version: "0.4.0"  # semantic version, bump on releases
+  version: "0.5.0"  # semantic version, bump on releases
 extra_css: [assets/css/theme.css]
 markdown_extensions:
   - admonition
@@ -122,6 +122,8 @@ plugins:
             Reference: Referência
             "Tools and function calling": "Ferramentas e function calling"
             "Context engineering": "Engenharia de contexto"
+            "Structured outputs": "Saídas estruturadas"
+            "Comparing frameworks": "Comparando frameworks"
             "Tip 1: Workflow vs. Agent": "Dica 1: Workflow vs. Agente"
 nav:
   - Home: index.md
@@ -135,6 +137,7 @@ nav:
           - "The agent loop": architecture/01-agent-loop.md
           - "Tools and function calling": architecture/06-tools-and-function-calling.md
           - "Context engineering": architecture/07-context-engineering.md
+          - "Structured outputs": architecture/08-structured-outputs.md
           - "Reasoning and planning": architecture/02-reasoning-and-planning.md
           - "Reasoning patterns":
               - "Overview": reasoning/index.md
@@ -145,6 +148,7 @@ nav:
               - "Sequential thinking": reasoning/05-sequential-thinking.md
           - "Memory and retrieval (RAG)": architecture/03-memory-and-rag.md
           - "Frameworks overview": frameworks/01-overview.md
+          - "Comparing frameworks": frameworks/02-comparing-frameworks.md
       - "3. Architecture and protocols":
           - "Multi-agent patterns": architecture/04-multi-agent-patterns.md
           - "Human-in-the-loop": architecture/05-human-in-the-loop.md

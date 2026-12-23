@@ -55,3 +55,5 @@ sequenceDiagram
     Tool results can contain instructions written by an attacker (prompt injection). See [Evaluating agents](../quality/01-evaluating-agents.md#security-checks).
 
 Check the official specification for the current transports and authorization details, as the protocol evolves.
+
+**Sources:** [Model Context Protocol](https://modelcontextprotocol.io/) — specification and documentation.

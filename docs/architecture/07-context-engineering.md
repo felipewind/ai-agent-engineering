@@ -32,4 +32,6 @@ When an agent misbehaves, read the exact context it received before changing the
 !!! note "Context rot"
     Long contexts degrade attention: facts in the middle get used less reliably than facts at the start or end. Shorter, curated context usually beats a bigger window filled with everything you have.
 
+**Sources:** [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (Anthropic).
+
 Next: [Reasoning and planning](02-reasoning-and-planning.md).

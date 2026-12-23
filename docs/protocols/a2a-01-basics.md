@@ -37,3 +37,5 @@ Only if you have real agents (see [Tip 1](../tips/01-workflow-vs-agent.md)). A f
 </div>
 
 Next: [Intermediate](a2a-02-intermediate.md).
+
+**Sources:** [Agent2Agent (A2A) Protocol](https://a2a-protocol.org) — specification and documentation.

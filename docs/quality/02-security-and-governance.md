@@ -45,3 +45,5 @@ Be especially careful when one agent run has all three at once: access to privat
 - A loop trigger that makes the agent call a paid tool repeatedly.
 
 Add each case you find to your evaluation set so it stays fixed. Related: [Deployment and AgentOps](../deployment/01-agentops.md).
+
+**Sources:** [OWASP GenAI Security Project](https://genai.owasp.org) — Top 10 for LLM Applications and Top 10 for Agentic Applications.
