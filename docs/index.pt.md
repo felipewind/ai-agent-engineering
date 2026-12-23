@@ -17,10 +17,10 @@ hide:
 
 <p>🇧🇷 Português · 🇺🇸 <a href="../">Read in English →</a></p>
 
-## A trilha em seis passos
+## A trilha em cinco etapas
 
-<p class="ae-sub">Siga na ordem. Cada passo se apoia no anterior.</p>
+<p class="ae-sub">Siga na ordem. Cada etapa se apoia na anterior. Dicas e slides ficam em Referência, para revisão rápida.</p>
 
-<ol class="ae-path ae-path6"><li><div><strong>Fundamentos</strong><small>Como LLMs funcionam, prompts, workflow vs. agente</small></div></li><li><div><strong>RAG e frameworks</strong><small>Recuperação, LangChain e LangGraph</small></div></li><li><div><strong>Arquitetura de agentes</strong><small>O loop, planejamento, multiagente, humano no loop</small></div></li><li><div><strong>Protocolos</strong><small>MCP para ferramentas, A2A para agentes</small></div></li><li><div><strong>Qualidade e produção</strong><small>Avaliação, segurança, deploy, custo</small></div></li><li><div><strong>Laboratórios</strong><small>Prática</small></div></li></ol>
+<ol class="ae-path"><li><div><strong>Fundamentos</strong><small>Como LLMs funcionam, prompts, workflow vs. agente</small></div></li><li><div><strong>Construir</strong><small>O loop, ferramentas, contexto, raciocínio, RAG, frameworks</small></div></li><li><div><strong>Arquitetura e protocolos</strong><small>Multiagente, humano no loop, MCP, A2A</small></div></li><li><div><strong>Qualidade e produção</strong><small>Avaliação, segurança, tracing, deploy, custo</small></div></li><li><div><strong>Laboratórios</strong><small>Prática</small></div></li></ol>
 
 <p>Open source e bilíngue (English / Português). Achou um erro ou quer sugerir um tópico? Abra uma issue ou pull request no <a href="https://github.com/felipewind/ai-agent-engineering">GitHub</a>.</p>

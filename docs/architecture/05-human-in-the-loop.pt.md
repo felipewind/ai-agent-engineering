@@ -1,6 +1,6 @@
 # Humano no loop (human-in-the-loop)
 
-**Nível:** Intermediário · **Etapa:** 3. Agentes avançados
+**Nível:** Intermediário · **Etapa:** 3. Arquitetura e protocolos
 
 Autonomia é um dial, não um interruptor. O design human-in-the-loop (HITL) decide onde uma pessoa aprova, corrige ou assume, para que passos arriscados nunca rodem totalmente sem supervisão.
 

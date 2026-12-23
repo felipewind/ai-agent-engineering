@@ -1,6 +1,6 @@
 # Multi-agent patterns
 
-**Level:** Intermediate–Advanced · **Stage:** 3. Advanced Agents
+**Level:** Intermediate–Advanced · **Stage:** 3. Architecture and protocols
 
 Start with one agent. Split into several only when a single prompt or tool set becomes too broad to behave reliably, or when parts of the work need different permissions, models, or owners.
 

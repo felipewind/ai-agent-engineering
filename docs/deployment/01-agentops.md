@@ -1,6 +1,6 @@
 # Deployment and AgentOps
 
-**Level:** Advanced · **Stage:** 5. Production
+**Level:** Advanced · **Stage:** 4. Quality and production
 
 Shipping an agent is shipping a long-running, non-deterministic, tool-wielding service. Treat it like any production system, plus a few agent-specific concerns.
 

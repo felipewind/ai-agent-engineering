@@ -1,6 +1,6 @@
 # Evaluating agents
 
-**Level:** Intermediate–Advanced · **Stage:** 4. Quality & Evaluation
+**Level:** Intermediate–Advanced · **Stage:** 4. Quality and production
 
 Agents are non-deterministic and take many steps, so "it worked when I tried it" is not evidence. Evaluation turns quality into something you can measure and track.
 

@@ -1,6 +1,6 @@
 # LLM-as-judge e tracing em profundidade
 
-**Nível:** Avançado · **Etapa:** 4. Qualidade e avaliação
+**Nível:** Avançado · **Etapa:** 4. Qualidade e produção
 
 [Avaliando agentes](01-evaluating-agents.md) apresentou conjuntos de teste e tracing. Esta página aprofunda duas ferramentas que fazem a avaliação escalar: juízes baseados em modelo e traces.
 

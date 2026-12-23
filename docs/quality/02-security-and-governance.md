@@ -1,6 +1,6 @@
 # Security and governance
 
-**Level:** Intermediate–Advanced · **Stage:** 4. Quality & Evaluation
+**Level:** Intermediate–Advanced · **Stage:** 4. Quality and production
 
 An agent combines untrusted text, powerful tools, and autonomy. That mix needs deliberate controls. This page is a practical threat model and a checklist; it complements the [security checks](01-evaluating-agents.md#security-checks) in the evaluation guide.
 

@@ -1,6 +1,6 @@
 # Frameworks: visão geral neutra
 
-**Nível:** Intermediário · **Etapa:** 2. Desenvolvimento de agentes
+**Nível:** Intermediário · **Etapa:** 2. Construir
 
 Frameworks de agentes empacotam o loop, a chamada de ferramentas, o estado, o tracing e a ligação multiagente para você não reconstruir tudo. Eles são opcionais: o loop de [O loop do agente](../architecture/01-agent-loop.md) cabe em uma página de código.
 

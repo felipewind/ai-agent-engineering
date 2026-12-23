@@ -1,6 +1,6 @@
 # Lab 1: um agente com ferramentas
 
-**Nível:** Iniciante–Intermediário · **Tempo:** ~30 minutos · **Etapa:** 2. Desenvolvimento de Agentes
+**Nível:** Iniciante–Intermediário · **Tempo:** ~30 minutos · **Etapa:** 5. Laboratórios
 
 **Objetivo:** construir um pequeno agente que responde perguntas chamando ferramentas, com limite de passos e logs. É neutro quanto a provedor: você pluga qualquer cliente de modelo atrás de uma função.
 

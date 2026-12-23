@@ -1,6 +1,6 @@
 # Cost control and model routing
 
-**Level:** Intermediate–Advanced · **Stage:** 5. Production
+**Level:** Intermediate–Advanced · **Stage:** 4. Quality and production
 
 Agents multiply model calls, so cost and latency grow quickly. Treat them as design constraints from the start, next to quality.
 

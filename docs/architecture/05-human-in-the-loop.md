@@ -1,6 +1,6 @@
 # Human-in-the-loop
 
-**Level:** Intermediate · **Stage:** 3. Advanced Agents
+**Level:** Intermediate · **Stage:** 3. Architecture and protocols
 
 Autonomy is a dial, not a switch. Human-in-the-loop (HITL) design decides where a person approves, corrects, or takes over, so that risky steps are never fully unattended.
 

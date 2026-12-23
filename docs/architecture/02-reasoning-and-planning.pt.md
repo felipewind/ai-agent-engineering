@@ -1,6 +1,6 @@
 # Raciocínio e planejamento
 
-**Nível:** Intermediário · **Etapa:** 2. Desenvolvimento de agentes
+**Nível:** Intermediário · **Etapa:** 2. Construir
 
 Um modelo que responde de uma vez só costuma falhar em problemas de vários passos. Padrões de raciocínio e planejamento dão a ele espaço para pensar, verificar e revisar antes ou durante a ação.
 

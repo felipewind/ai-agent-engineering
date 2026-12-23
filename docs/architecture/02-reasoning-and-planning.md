@@ -1,6 +1,6 @@
 # Reasoning and planning
 
-**Level:** Intermediate · **Stage:** 2. Agent Development
+**Level:** Intermediate · **Stage:** 2. Build
 
 A model that answers in one shot often fails on multi-step problems. Reasoning and planning patterns give it room to think, check, and revise before or while it acts.
 

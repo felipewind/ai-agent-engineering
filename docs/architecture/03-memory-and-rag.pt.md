@@ -1,6 +1,6 @@
 # Memória e recuperação (RAG)
 
-**Nível:** Intermediário · **Etapa:** 2. Desenvolvimento de agentes
+**Nível:** Intermediário · **Etapa:** 2. Construir
 
 Um modelo só conhece seus dados de treino e o que está na janela de contexto. Memória e recuperação permitem que o agente use informações privadas, recentes ou de longa duração sem retreinar.
 

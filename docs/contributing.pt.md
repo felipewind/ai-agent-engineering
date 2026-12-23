@@ -17,12 +17,35 @@ Este é um guia open source e neutro quanto a fornecedores. Contribuições de q
 4. Visualize localmente e verifique erros:
 
 ```bash
-pip install mkdocs-material mkdocs-static-i18n
+pip install -r requirements.txt
+python scripts/check_docs.py
 mkdocs serve
 mkdocs build --strict
 ```
 
+O `check_docs.py` verifica se toda página em inglês tem uma irmã em português (e vice-versa), se todo destino do `nav` existe e se os links internos em Markdown resolvem. O CI roda as mesmas verificações em todo pull request.
+
 5. Abra um pull request descrevendo a mudança.
+
+## Template de página
+
+Páginas novas do guia começam com uma linha de metadados e terminam com ponteiros, para o leitor sempre saber onde está na trilha:
+
+```markdown
+# Título da página
+
+**Nível:** Iniciante | Intermediário | Avançado · **Etapa:** 1. Fundamentos | 2. Construir | 3. Arquitetura e protocolos | 4. Qualidade e produção | 5. Laboratórios
+
+Uma ou duas frases: o problema que esta página resolve.
+
+## ...conteúdo: diagrama ou tabela primeiro, depois exemplos curtos e trade-offs...
+
+**Lab:** link para o lab relacionado, quando existir.
+**Fontes:** artigos, especificações ou livros em que a página se baseia.
+Próxima: link para a próxima página da trilha.
+```
+
+Dicas e slides são material de Referência: resumem uma página do guia, não a substituem. Planos internos e o guia de estilo visual ficam no repositório, mas fora da navegação pública.
 
 ## Licença
 

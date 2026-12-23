@@ -1,6 +1,6 @@
 # LLM-as-judge and tracing in depth
 
-**Level:** Advanced · **Stage:** 4. Quality & Evaluation
+**Level:** Advanced · **Stage:** 4. Quality and production
 
 [Evaluating agents](01-evaluating-agents.md) introduced test sets and tracing. This page goes deeper on two tools that make evaluation scale: model-based judges and traces.
 

@@ -1,6 +1,6 @@
 # MCP: Basics
 
-**Level:** Intermediate · **Stage:** 3. Advanced Agents
+**Level:** Intermediate · **Stage:** 3. Architecture and protocols
 
 The **Model Context Protocol (MCP)** is an open protocol that standardizes how an AI application connects to external tools and data. Instead of writing a custom integration for every tool and every application, a tool is exposed once as an MCP **server** and any MCP-capable **client** can use it.
 

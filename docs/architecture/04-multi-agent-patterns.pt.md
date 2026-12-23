@@ -1,6 +1,6 @@
 # Padrões multiagente
 
-**Nível:** Intermediário–Avançado · **Etapa:** 3. Agentes avançados
+**Nível:** Intermediário–Avançado · **Etapa:** 3. Arquitetura e protocolos
 
 Comece com um agente. Divida em vários só quando um único prompt ou conjunto de ferramentas ficar amplo demais para se comportar bem, ou quando partes do trabalho exigirem permissões, modelos ou responsáveis diferentes.
 

@@ -1,6 +1,6 @@
 # O loop do agente
 
-**Nível:** Iniciante–Intermediário · **Etapa:** 2. Desenvolvimento de Agentes
+**Nível:** Iniciante–Intermediário · **Etapa:** 2. Construir
 
 Um agente é um modelo rodando em loop: decide, age por meio de ferramentas, observa o resultado e repete até poder responder ou precisar parar. (Se não tem certeza de que precisa de um agente, leia antes [Workflow com IA vs. Agente de IA](../tips/01-workflow-vs-agent.md).)
 

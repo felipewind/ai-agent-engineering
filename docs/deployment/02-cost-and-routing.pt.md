@@ -1,6 +1,6 @@
 # Controle de custo e roteamento de modelos
 
-**Nível:** Intermediário–Avançado · **Etapa:** 5. Produção
+**Nível:** Intermediário–Avançado · **Etapa:** 4. Qualidade e produção
 
 Agentes multiplicam chamadas ao modelo, então custo e latência crescem rápido. Trate-os como restrições de design desde o início, junto com a qualidade.
 

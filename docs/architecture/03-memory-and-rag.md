@@ -1,6 +1,6 @@
 # Memory and retrieval (RAG)
 
-**Level:** Intermediate · **Stage:** 2. Agent Development
+**Level:** Intermediate · **Stage:** 2. Build
 
 A model only knows its training data and what is in its context window. Memory and retrieval let an agent use private, fresh, or long-lived information without retraining.
 

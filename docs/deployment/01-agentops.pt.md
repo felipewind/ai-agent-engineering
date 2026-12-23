@@ -1,6 +1,6 @@
 # Deploy e AgentOps
 
-**Nível:** Avançado · **Etapa:** 5. Produção
+**Nível:** Avançado · **Etapa:** 4. Qualidade e produção
 
 Colocar um agente em produção é publicar um serviço de longa duração, não determinístico e que usa ferramentas. Trate-o como qualquer sistema de produção, mais algumas preocupações específicas de agentes.
 

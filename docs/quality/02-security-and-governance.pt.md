@@ -1,6 +1,6 @@
 # Segurança e governança
 
-**Nível:** Intermediário–Avançado · **Etapa:** 4. Qualidade e avaliação
+**Nível:** Intermediário–Avançado · **Etapa:** 4. Qualidade e produção
 
 Um agente combina texto não confiável, ferramentas poderosas e autonomia. Essa mistura exige controles deliberados. Esta página traz um modelo de ameaças prático e um checklist; ela complementa as [verificações de segurança](01-evaluating-agents.md#verificacoes-de-seguranca) do guia de avaliação.
 

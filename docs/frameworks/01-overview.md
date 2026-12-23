@@ -1,6 +1,6 @@
 # Frameworks: a vendor-neutral overview
 
-**Level:** Intermediate · **Stage:** 2. Agent Development
+**Level:** Intermediate · **Stage:** 2. Build
 
 Agent frameworks package the loop, tool calling, state, tracing, and multi-agent wiring so you do not rebuild them. They are optional: the loop in [The agent loop](../architecture/01-agent-loop.md) fits in a page of code.
 

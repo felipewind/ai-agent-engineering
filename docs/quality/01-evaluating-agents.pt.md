@@ -1,6 +1,6 @@
 # Avaliando agentes
 
-**Nível:** Intermediário–Avançado · **Etapa:** 4. Qualidade e Avaliação
+**Nível:** Intermediário–Avançado · **Etapa:** 4. Qualidade e produção
 
 Agentes são não determinísticos e executam muitos passos, então "funcionou quando testei" não é evidência. Avaliação transforma qualidade em algo mensurável e acompanhável.
 

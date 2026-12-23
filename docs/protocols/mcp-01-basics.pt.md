@@ -1,6 +1,6 @@
 # MCP: Básico
 
-**Nível:** Intermediário · **Etapa:** 3. Agentes Avançados
+**Nível:** Intermediário · **Etapa:** 3. Arquitetura e protocolos
 
 O **Model Context Protocol (MCP)** é um protocolo aberto que padroniza como uma aplicação de IA se conecta a ferramentas e dados externos. Em vez de escrever uma integração para cada ferramenta e cada aplicação, a ferramenta é exposta uma vez como **servidor** MCP e qualquer **cliente** compatível pode usá-la.
 

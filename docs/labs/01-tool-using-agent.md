@@ -1,6 +1,6 @@
 # Lab 1: a tool-using agent
 
-**Level:** Beginner–Intermediate · **Time:** ~30 minutes · **Stage:** 2. Agent Development
+**Level:** Beginner–Intermediate · **Time:** ~30 minutes · **Stage:** 5. Labs
 
 **Goal:** build a small agent that answers questions by calling tools, with a step limit and logging. It is provider-neutral: you plug in any model client behind one function.
 

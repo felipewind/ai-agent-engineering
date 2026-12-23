@@ -1,6 +1,6 @@
 # The agent loop
 
-**Level:** Beginner–Intermediate · **Stage:** 2. Agent Development
+**Level:** Beginner–Intermediate · **Stage:** 2. Build
 
 An agent is a model running in a loop: it decides, acts through tools, observes the result, and repeats until it can answer or must stop. (If you are not sure you need an agent, read [Workflow vs. AI Agent](../tips/01-workflow-vs-agent.md) first.)
 
