@@ -24,13 +24,16 @@ A task moves through states such as submitted, working, input-required, complete
 - **Message:** one turn of communication, made of **parts** (text, file, structured data).
 - **Artifact:** the output of a task (a report, a file, a JSON result).
 
-## Interaction modes
+## Execution modes
 
-| Mode | Use when |
-|---|---|
-| Request/response | Short tasks |
-| Streaming (SSE) | You want progress updates live |
-| Push notification (webhook) | Tasks run for minutes or hours |
+| Mode | How the client gets the result | Use when |
+|---|---|---|
+| Synchronous | In the response to `SendMessage` (the default) | The answer takes seconds |
+| Asynchronous | `returnImmediately: true`, then polling with `GetTask` | Updates are not urgent |
+| Streaming (SSE) | Events over the connection opened by `SendStreamingMessage` | You want progress updates live |
+| Push notification | The agent sends a `POST` to the client's webhook | Tasks run for minutes, hours or days |
+
+The [slide deck](../slides/a2a.html#15){ target=_blank } shows each mode with its diagram and messages. Details: [Streaming & Asynchronous Operations](https://a2a-protocol.org/latest/topics/streaming-and-async/).
 
 ## Minimal flow
 

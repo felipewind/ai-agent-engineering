@@ -24,13 +24,16 @@ Uma task passa por estados como submitted, working, input-required, completed, f
 - **Message:** um turno de comunicação, formado por **parts** (texto, arquivo, dados estruturados).
 - **Artifact:** a saída de uma task (relatório, arquivo, resultado JSON).
 
-## Modos de interação
+## Modos de execução
 
-| Modo | Use quando |
-|---|---|
-| Requisição/resposta | Tarefas curtas |
-| Streaming (SSE) | Quer progresso ao vivo |
-| Push notification (webhook) | Tarefas de minutos ou horas |
+| Modo | Como o cliente recebe o resultado | Use quando |
+|---|---|---|
+| Síncrono | Na resposta do `SendMessage` (o padrão) | A resposta leva segundos |
+| Assíncrono | `returnImmediately: true` e depois polling com `GetTask` | As atualizações não são urgentes |
+| Streaming (SSE) | Eventos pela conexão aberta com `SendStreamingMessage` | Quer progresso ao vivo |
+| Push notification | O agente envia um `POST` ao webhook do cliente | Tarefas de minutos, horas ou dias |
+
+A <a href="../../../slides/a2a.html?lang=pt#15" target="_blank">apresentação</a> mostra cada modo com diagrama e mensagens. Detalhes: [Streaming & Asynchronous Operations](https://a2a-protocol.org/latest/topics/streaming-and-async/).
 
 ## Fluxo mínimo
 

@@ -10,7 +10,7 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
 [data-lang=en] .pt,[data-lang=pt] .en{display:none!important}
 .deck{height:100%;position:relative}
-.slide{position:absolute;inset:0 0 56px 0;padding:4vh 7vw;display:none;flex-direction:column;justify-content:center;overflow:auto}
+.slide{position:absolute;inset:0 0 56px 0;padding:4vh 7vw;display:none;flex-direction:column;justify-content:safe center;overflow:auto}
 .slide.on{display:flex;animation:in .3s}
 @keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 .4em;line-height:1.1}
@@ -29,6 +29,28 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace}
 .pill{display:inline-block;padding:.1em .7em;border-radius:999px;background:#e2e8f0;margin:.15em;font-size:clamp(.85rem,1.6vw,1.2rem)}
 .pill.on{background:var(--acc);color:#fff;font-weight:700}
 .seq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.7rem,1.4vw,1rem);line-height:1.7}
+.cols.mid{align-items:center}
+.cols>*{min-width:0}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:.4em 0;font-size:clamp(.8rem,1.5vw,1.15rem)}
+th,td{text-align:left;vertical-align:top;padding:.55em .7em;border:1px solid #cbd5e1}
+th{background:#e0f2fe;color:var(--acc)}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:.9vw;margin:.5em -3vw 0}
+.modes .card{padding:.8em .6em;min-width:0}
+@media(max-width:1000px){.modes{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.modes{grid-template-columns:1fr}table{font-size:.72rem}th,td{padding:.35em;overflow-wrap:anywhere}}
+.dg{display:block;width:100%;height:auto;max-height:46vh;margin:.5em 0;flex-shrink:0}
+.cols pre{font-size:clamp(.7rem,1.18vw,1rem);line-height:1.36;margin:.3em 0}
+.modes .dg .sm{font-size:16px}
+.dg.sh{max-height:36vh}
+pre{flex-shrink:0}
+.full .dg{max-height:58vh}
+.dg text{font-family:inherit;fill:var(--fg)}
+.dg .sm{font-size:13.5px}.dg .md{font-size:16px}.dg .hd{font-size:17px;font-weight:700}.dg .wt{font-size:13.5px;font-weight:700;fill:#fff}
+.dg .lf{stroke:#94a3b8;stroke-width:1.5}.dg .ca{fill:var(--acc)}.dg .ra{fill:var(--acc2)}.dg .wk{fill:#c4b5fd;stroke:var(--acc2)}
+.dg .pnl{fill:#fff;stroke:#94a3b8;stroke-width:1.6}.dg .ca2{fill:#e0f2fe;stroke:var(--acc)}.dg .ra2{fill:#f3e8ff;stroke:var(--acc2)}
+.dg .wa{fill:#fef3c7;stroke:var(--warn)}.dg .okb{fill:#dcfce7;stroke:var(--ok)}.dg .erb{fill:#f1f5f9;stroke:#64748b}
+.dg .hid{fill:#fff;stroke:#a78bfa;stroke-dasharray:5 4}
+.src{font-size:clamp(.85rem,1.4vw,1.05rem)}
 .nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-top:1px solid #cbd5e1}
 button{background:#e2e8f0;color:var(--fg);border:0;border-radius:8px;padding:.5em 1em;font-size:1rem;cursor:pointer}
 button:hover{background:var(--acc);color:#fff}
@@ -83,29 +105,37 @@ button:hover{background:var(--acc);color:#fff}
 </div>
 <p class="en">Four building blocks: <span class="pill">Agent Card</span><span class="pill">Message</span><span class="pill">Task</span><span class="pill">Artifact</span></p>
 <p class="pt">Quatro blocos: <span class="pill">Agent Card</span><span class="pill">Message</span><span class="pill">Task</span><span class="pill">Artifact</span></p>
-<p class="mut en">Everything is JSON, carried over HTTPS (JSON-RPC 2.0 in this deck).</p>
-<p class="mut pt">Tudo é JSON, trafegado por HTTPS (JSON-RPC 2.0 neste deck).</p>
+<p class="mut en">The examples in this deck follow A2A 1.0 and use JSON-RPC 2.0 over HTTPS.</p>
+<p class="mut pt">Os exemplos deste deck seguem o A2A 1.0 e usam JSON-RPC 2.0 sobre HTTPS.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Opaque on purpose</span><span class="pt">Opaco de propósito</span></h2>
+<svg class="dg" viewBox="0 0 900 240" role="img" aria-label="Only the Agent Card, messages, tasks and artifacts cross the boundary / Só o Agent Card, messages, tasks e artifacts atravessam a fronteira"><defs><marker id="op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="10" y="30" width="190" height="180" rx="10" class="pnl ca2"/><text x="105" y="56" text-anchor="middle" class="hd en">Client agent</text><text x="105" y="56" text-anchor="middle" class="hd pt">Agente cliente</text><rect x="560" y="10" width="330" height="220" rx="10" class="pnl ra2"/><text x="725" y="36" text-anchor="middle" class="hd en">Remote agent</text><text x="725" y="36" text-anchor="middle" class="hd pt">Agente remoto</text><rect x="600" y="56" width="250" height="34" rx="10" class="hid"/><text x="725" y="78" text-anchor="middle" class="sm en">model and prompts</text><text x="725" y="78" text-anchor="middle" class="sm pt">modelo e prompts</text><rect x="600" y="98" width="250" height="34" rx="10" class="hid"/><text x="725" y="120" text-anchor="middle" class="sm en">tools and data sources</text><text x="725" y="120" text-anchor="middle" class="sm pt">ferramentas e fontes de dados</text><rect x="600" y="140" width="250" height="34" rx="10" class="hid"/><text x="725" y="162" text-anchor="middle" class="sm en">memory and plans</text><text x="725" y="162" text-anchor="middle" class="sm pt">memória e planos</text><rect x="600" y="182" width="250" height="34" rx="10" class="hid"/><text x="725" y="204" text-anchor="middle" class="sm en">framework and code</text><text x="725" y="204" text-anchor="middle" class="sm pt">framework e código</text><line x1="556" y1="80" x2="204" y2="80" stroke="#475569" stroke-width="1.8" marker-end="url(#op)"/><text x="380" y="72" text-anchor="middle" class="md">Agent Card</text><line x1="204" y1="130" x2="556" y2="130" stroke="#475569" stroke-width="1.8" marker-end="url(#op)"/><text x="380" y="122" text-anchor="middle" class="md">Messages</text><line x1="556" y1="180" x2="204" y2="180" stroke="#475569" stroke-width="1.8" marker-end="url(#op)"/><text x="380" y="172" text-anchor="middle" class="md">Tasks, Messages, Artifacts</text>
+</svg><p class="en">Only protocol objects cross the boundary. The remote team can replace everything inside the dashed boxes and the client keeps working.</p>
+<p class="pt">Só objetos do protocolo atravessam a fronteira. O time remoto pode trocar tudo o que está tracejado e o cliente continua funcionando.</p>
 </section>
 
 <section class="slide">
 <span class="step en">Step 1 · Discovery</span><span class="step pt">Passo 1 · Descoberta</span>
 <h2><span class="en">The client fetches the Agent Card</span><span class="pt">O cliente busca o Agent Card</span></h2>
-<p class="en">Like a business card at a well-known URL. No auth needed to read it.</p>
-<p class="pt">Como um cartão de visitas em uma URL conhecida. Normalmente não exige autenticação.</p>
-<pre><code><span class="c">GET https://hotel.example.com/.well-known/agent-card.json</span>
+<p class="en">A JSON document at a well-known URL. Public cards can be read without credentials.</p>
+<p class="pt">Um documento JSON em uma URL conhecida. Cards públicos podem ser lidos sem credenciais.</p><pre><code><span class="c">GET https://hotel.example.com/.well-known/agent-card.json</span>
 
 {
-  <span class="k">"name"</span>: <span class="s">"Hotel Agent"</span>,
+  <span class="k">"name"</span>: <span class="s">"Hotel Agent"</span>, <span class="k">"version"</span>: <span class="s">"1.0.0"</span>,
   <span class="k">"description"</span>: <span class="s">"Finds and books hotel rooms"</span>,
-  <span class="k">"url"</span>: <span class="s">"https://hotel.example.com/a2a"</span>,
-  <span class="k">"version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="k">"supportedInterfaces"</span>: [{ <span class="k">"url"</span>: <span class="s">"https://hotel.example.com/a2a"</span>,
+    <span class="k">"protocolBinding"</span>: <span class="s">"JSONRPC"</span>, <span class="k">"protocolVersion"</span>: <span class="s">"1.0"</span> }],
   <span class="k">"capabilities"</span>: { <span class="k">"streaming"</span>: true, <span class="k">"pushNotifications"</span>: true },
-  <span class="k">"securitySchemes"</span>: { <span class="k">"oauth"</span>: { <span class="k">"type"</span>: <span class="s">"oauth2"</span> } },
+  <span class="k">"defaultInputModes"</span>: [<span class="s">"text/plain"</span>],
+  <span class="k">"defaultOutputModes"</span>: [<span class="s">"text/plain"</span>, <span class="s">"application/json"</span>],
+  <span class="k">"securitySchemes"</span>: { <span class="k">"bearer"</span>: { <span class="k">"httpAuthSecurityScheme"</span>: { <span class="k">"scheme"</span>: <span class="s">"Bearer"</span> } } },
   <span class="k">"skills"</span>: [{
-    <span class="k">"id"</span>: <span class="s">"book-room"</span>,
-    <span class="k">"name"</span>: <span class="s">"Book a room"</span>,
-    <span class="k">"description"</span>: <span class="s">"Search and book rooms by city and dates"</span>
-  }]
+    <span class="k">"id"</span>: <span class="s">"book-room"</span>, <span class="k">"name"</span>: <span class="s">"Book a room"</span>,
+    <span class="k">"description"</span>: <span class="s">"Search and book rooms by city and dates"</span>,
+    <span class="k">"tags"</span>: [<span class="s">"hotel"</span>, <span class="s">"booking"</span>] }]
 }</code></pre>
 </section>
 
@@ -113,186 +143,338 @@ button:hover{background:var(--acc);color:#fff}
 <span class="step en">Step 1 · Discovery</span><span class="step pt">Passo 1 · Descoberta</span>
 <h2><span class="en">What the client reads from the card</span><span class="pt">O que o cliente lê no card</span></h2>
 <ul class="en">
-<li><b>url</b>: where to send requests.</li>
+<li><b>supportedInterfaces</b>: where to send requests, with which binding and protocol version.</li>
 <li><b>skills</b>: is this agent right for my goal?</li>
 <li><b>capabilities</b>: can I stream? Can it call me back?</li>
+<li><b>defaultInputModes / defaultOutputModes</b>: which media types it accepts and returns.</li>
 <li><b>securitySchemes</b>: how must I authenticate?</li>
 </ul>
 <ul class="pt">
-<li><b>url</b>: para onde enviar os pedidos.</li>
+<li><b>supportedInterfaces</b>: para onde enviar os pedidos, com qual binding e versão do protocolo.</li>
 <li><b>skills</b>: este agente serve para o meu objetivo?</li>
 <li><b>capabilities</b>: posso usar streaming? Ele pode me chamar de volta?</li>
+<li><b>defaultInputModes / defaultOutputModes</b>: quais tipos de mídia ele aceita e devolve.</li>
 <li><b>securitySchemes</b>: como preciso me autenticar?</li>
 </ul>
-<p class="mut en">Field names follow the A2A spec but evolve between versions. Check a2a-protocol.org.</p>
-<p class="mut pt">Os nomes seguem a especificação A2A, mas mudam entre versões. Confira em a2a-protocol.org.</p>
+</section>
+
+<section class="slide">
+<span class="step en">Step 1 · Discovery</span><span class="step pt">Passo 1 · Descoberta</span>
+<h2><span class="en">Three ways to find a card</span><span class="pt">Três formas de encontrar um card</span></h2>
+<table>
+<tr><th><span class="en">Strategy</span><span class="pt">Estratégia</span></th><th><span class="en">How it works</span><span class="pt">Como funciona</span></th><th><span class="en">Good for</span><span class="pt">Indicado para</span></th></tr>
+<tr><td><span class="en"><b>Well-known URL</b></span><span class="pt"><b>URL conhecida</b></span></td><td><span class="en">You know the domain and read <code>/.well-known/agent-card.json</code></span><span class="pt">Você sabe o domínio e lê <code>/.well-known/agent-card.json</code></span></td><td><span class="en">Public agents, or agents inside one domain</span><span class="pt">Agentes públicos ou de um mesmo domínio</span></td></tr>
+<tr><td><span class="en"><b>Registry</b></span><span class="pt"><b>Registro</b></span></td><td><span class="en">You search a catalog by skill, tag or provider</span><span class="pt">Você pesquisa em um catálogo por skill, tag ou provedor</span></td><td><span class="en">Companies and marketplaces with many agents</span><span class="pt">Empresas e marketplaces com muitos agentes</span></td></tr>
+<tr><td><span class="en"><b>Direct configuration</b></span><span class="pt"><b>Configuração direta</b></span></td><td><span class="en">The card or its URL is in your settings</span><span class="pt">O card ou a URL dele está na sua configuração</span></td><td><span class="en">Private agents and development</span><span class="pt">Agentes privados e desenvolvimento</span></td></tr>
+</table><p class="mut en">The spec does not define a standard registry API. A card with sensitive details must be protected: require authentication, or serve those details in the authenticated extended card.</p>
+<p class="mut pt">A especificação não define uma API padrão de registro. Um card com detalhes sensíveis precisa de proteção: exija autenticação ou entregue esses detalhes no card estendido autenticado.</p>
+</section>
+
+<section class="slide">
+<h2><span class="en">Same operations, three bindings</span><span class="pt">As mesmas operações, três bindings</span></h2>
+<table>
+<tr><th><span class="en">Operation</span><span class="pt">Operação</span></th><th>JSON-RPC 2.0</th><th>gRPC</th><th>HTTP+JSON</th></tr>
+<tr><td><span class="en">Send a message</span><span class="pt">Enviar mensagem</span></td><td><code>SendMessage</code></td><td><code>SendMessage</code></td><td><code>POST /message:send</code></td></tr>
+<tr><td><span class="en">Send and stream</span><span class="pt">Enviar com streaming</span></td><td><code>SendStreamingMessage</code></td><td><code>SendStreamingMessage</code></td><td><code>POST /message:stream</code></td></tr>
+<tr><td><span class="en">Read a task</span><span class="pt">Consultar task</span></td><td><code>GetTask</code></td><td><code>GetTask</code></td><td><code>GET /tasks/{id}</code></td></tr>
+<tr><td><span class="en">Cancel a task</span><span class="pt">Cancelar task</span></td><td><code>CancelTask</code></td><td><code>CancelTask</code></td><td><code>POST /tasks/{id}:cancel</code></td></tr>
+<tr><td><span class="en">Reconnect to a stream</span><span class="pt">Reconectar ao stream</span></td><td><code>SubscribeToTask</code></td><td><code>SubscribeToTask</code></td><td><code>GET /tasks/{id}:subscribe</code></td></tr>
+</table><p class="mut en">A binding changes how the call travels, not what it means. The card lists the bindings each agent offers.</p>
+<p class="mut pt">O binding muda como a chamada trafega, não o que ela significa. O card lista os bindings que cada agente oferece.</p>
 </section>
 
 <section class="slide">
 <span class="step en">Step 2 · Request</span><span class="step pt">Passo 2 · Pedido</span>
 <h2><span class="en">The client sends a Message</span><span class="pt">O cliente envia uma Message</span></h2>
-<p class="en">A message has a <b>role</b> (user = the client) and <b>parts</b> (text, files, data).</p>
-<p class="pt">Uma message tem um <b>role</b> (user = o cliente) e <b>parts</b> (texto, arquivos, dados).</p>
-<pre><code><span class="c">POST https://hotel.example.com/a2a
-Authorization: Bearer eyJhbGciOi...</span>
+<p class="en">A message has a <b>role</b> (<code>ROLE_USER</code> = the client) and <b>parts</b> (text, files, data).</p>
+<p class="pt">Uma message tem um <b>role</b> (<code>ROLE_USER</code> = o cliente) e <b>parts</b> (texto, arquivos, dados).</p><pre><code><span class="c">POST https://hotel.example.com/a2a</span>
+<span class="c">A2A-Version: 1.0</span>
+<span class="c">Authorization: Bearer eyJhbGciOi...</span>
 
 {
-  <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>,
-  <span class="k">"id"</span>: 1,
-  <span class="k">"method"</span>: <span class="s h">"message/send"</span>,
+  <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 1,
+  <span class="k">"method"</span>: <span class="s h">"SendMessage"</span>,
   <span class="k">"params"</span>: {
     <span class="k">"message"</span>: {
-      <span class="k">"role"</span>: <span class="s">"user"</span>,
-      <span class="k">"messageId"</span>: <span class="s">"m-001"</span>,
-      <span class="k">"parts"</span>: [{ <span class="k">"kind"</span>: <span class="s">"text"</span>,
-        <span class="k">"text"</span>: <span class="s">"Book a room in Lisbon, May 3-5"</span> }]
-    }
+      <span class="k">"role"</span>: <span class="s">"ROLE_USER"</span>, <span class="k">"messageId"</span>: <span class="s">"m-001"</span>,
+      <span class="k">"parts"</span>: [{ <span class="k">"text"</span>: <span class="s">"Book a room in Lisbon, May 3-5"</span> }] },
+    <span class="k">"configuration"</span>: { <span class="k">"returnImmediately"</span>: true }
   }
-}</code></pre>
+}</code></pre><p class="mut en"><code>returnImmediately</code> selects the execution mode. We will get to that in a moment.</p>
+<p class="mut pt"><code>returnImmediately</code> escolhe o modo de execução. Chegaremos lá em instantes.</p>
 </section>
 
 <section class="slide">
-<span class="step en">Step 3 · Task</span><span class="step pt">Passo 3 · Task</span>
-<h2><span class="en">The remote agent answers with a Task</span><span class="pt">O agente remoto responde com uma Task</span></h2>
+<span class="step en">Step 3 · Response</span><span class="step pt">Passo 3 · Resposta</span>
+<h2><span class="en">Message or Task? The remote agent chooses</span><span class="pt">Message ou Task? O agente remoto escolhe</span></h2>
+<svg class="dg" viewBox="0 0 970 240" role="img" aria-label="The remote agent replies with a Message or a Task / O agente remoto responde com uma Message ou uma Task"><defs><marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="20" y="85" width="190" height="70" rx="10" class="pnl ca2"/><text x="115" y="126" text-anchor="middle" class="hd">SendMessage</text><rect x="330" y="75" width="210" height="90" rx="10" class="pnl ra2"/><text x="435" y="112" text-anchor="middle" class="hd en">Remote agent</text><text x="435" y="112" text-anchor="middle" class="hd pt">Agente remoto</text><text x="435" y="138" text-anchor="middle" class="md en">decides</text><text x="435" y="138" text-anchor="middle" class="md pt">decide</text><rect x="660" y="10" width="300" height="90" rx="10" class="pnl"/><text x="810" y="46" text-anchor="middle" class="hd">Message</text><text x="810" y="74" text-anchor="middle" class="md en">answered, nothing to track</text><text x="810" y="74" text-anchor="middle" class="md pt">respondido, nada a acompanhar</text><rect x="660" y="140" width="300" height="90" rx="10" class="pnl"/><text x="810" y="176" text-anchor="middle" class="hd">Task</text><text x="810" y="204" text-anchor="middle" class="md en">has an id, a state and artifacts</text><text x="810" y="204" text-anchor="middle" class="md pt">tem id, estado e artifacts</text><path d="M210 120H326" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#mt)"/><path d="M540 108C600 100 600 55 656 55" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#mt)"/><path d="M540 132C600 140 600 185 656 185" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#mt)"/>
+</svg><p class="en">The same request can produce either one, so the client must handle both. Simple agents may always reply with a Message; others model even a short answer as a completed Task.</p>
+<p class="pt">O mesmo pedido pode gerar qualquer um dos dois, então o cliente precisa tratar ambos. Agentes simples podem responder sempre com Message; outros modelam até uma resposta curta como uma Task concluída.</p>
+</section>
+
+<section class="slide">
+<span class="step en">Step 3 · Response</span><span class="step pt">Passo 3 · Resposta</span>
+<h2><span class="en">Here, the answer is a Task</span><span class="pt">Aqui, a resposta é uma Task</span></h2>
 <p class="en">The work has an <b>id</b> and a <b>state</b>, so both sides can track it, even if it takes hours.</p>
-<p class="pt">O trabalho ganha um <b>id</b> e um <b>estado</b>, para os dois lados acompanharem, mesmo se levar horas.</p>
-<pre><code>{
+<p class="pt">O trabalho ganha um <b>id</b> e um <b>estado</b>, para os dois lados acompanharem, mesmo se levar horas.</p><pre><code>{
   <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 1,
   <span class="k">"result"</span>: {
-    <span class="k">"kind"</span>: <span class="s">"task"</span>,
-    <span class="k">"id"</span>: <span class="s h">"task-42"</span>,
-    <span class="k">"contextId"</span>: <span class="s">"ctx-7"</span>,
-    <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"working"</span> }
+    <span class="k">"task"</span>: {
+      <span class="k">"id"</span>: <span class="s h">"task-42"</span>,
+      <span class="k">"contextId"</span>: <span class="s">"ctx-7"</span>,
+      <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"TASK_STATE_WORKING"</span> }
+    }
   }
-}</code></pre>
-<p class="mut en"><code>contextId</code> groups related tasks into one conversation.</p>
+}</code></pre><p class="mut en"><code>contextId</code> groups related tasks into one conversation.</p>
 <p class="mut pt"><code>contextId</code> agrupa tasks relacionadas em uma mesma conversa.</p>
 </section>
 
 <section class="slide">
 <h2><span class="en">Task lifecycle</span><span class="pt">Ciclo de vida da Task</span></h2>
-<p><span class="pill">submitted</span> → <span class="pill on">working</span> → <span class="pill">input-required</span> ⇄ <span class="pill on">working</span> → <span class="pill">completed</span></p>
-<p class="mut">failed · canceled · rejected · auth-required</p>
-<ul class="en">
-<li><b>working</b>: the agent is busy.</li>
-<li><b>input-required</b>: it needs an answer from you (or a human).</li>
-<li><b>completed / failed / canceled</b>: final states, nothing changes afterwards.</li>
+<svg class="dg sh" viewBox="0 0 840 246" role="img" aria-label="Task states: active, interrupted and terminal / Estados da task: ativos, interrompidos e finais"><defs><marker id="lc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="10" y="100" width="150" height="46" rx="10" class="pnl "/><text x="85.0" y="129" text-anchor="middle" class="hd">SUBMITTED</text><rect x="260" y="100" width="150" height="46" rx="10" class="pnl ca2"/><text x="335.0" y="129" text-anchor="middle" class="hd">WORKING</text><rect x="230" y="10" width="210" height="46" rx="10" class="pnl wa"/><text x="335.0" y="39" text-anchor="middle" class="hd">INPUT_REQUIRED</text><rect x="230" y="190" width="210" height="46" rx="10" class="pnl wa"/><text x="335.0" y="219" text-anchor="middle" class="hd">AUTH_REQUIRED</text><rect x="660" y="10" width="170" height="46" rx="10" class="pnl okb"/><text x="745.0" y="39" text-anchor="middle" class="hd">COMPLETED</text><rect x="660" y="70" width="170" height="46" rx="10" class="pnl erb"/><text x="745.0" y="99" text-anchor="middle" class="hd">FAILED</text><rect x="660" y="130" width="170" height="46" rx="10" class="pnl erb"/><text x="745.0" y="159" text-anchor="middle" class="hd">CANCELED</text><rect x="660" y="190" width="170" height="46" rx="10" class="pnl erb"/><text x="745.0" y="219" text-anchor="middle" class="hd">REJECTED</text><path d="M160 123H256" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#lc)"/><path d="M335 100V60" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#lc)" marker-start="url(#lc)"/><path d="M335 146V186" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#lc)" marker-start="url(#lc)"/><path d="M410 123H600" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#lc)"/><path d="M640 12H612V234H640" fill="none" stroke="#475569" stroke-width="1.7"/><text x="506" y="114" text-anchor="middle" class="sm en">ends in one of</text><text x="506" y="114" text-anchor="middle" class="sm pt">termina em um destes</text>
+</svg><ul class="en">
+<li><b style="color:var(--acc)">Active</b>: the agent has the task and is working on it.</li>
+<li><b style="color:var(--warn)">Interrupted</b>: it waits for an answer or a credential, then continues.</li>
+<li><b>Terminal</b>: the task never restarts. A change request becomes a new task.</li>
 </ul>
 <ul class="pt">
-<li><b>working</b>: o agente está trabalhando.</li>
-<li><b>input-required</b>: precisa de uma resposta sua (ou de um humano).</li>
-<li><b>completed / failed / canceled</b>: estados finais, nada muda depois.</li>
-</ul>
+<li><b style="color:var(--acc)">Ativo</b>: o agente recebeu a task e está trabalhando nela.</li>
+<li><b style="color:var(--warn)">Interrompido</b>: espera uma resposta ou credencial e depois continua.</li>
+<li><b>Final</b>: a task nunca recomeça. Um pedido de mudança vira uma nova task.</li>
+</ul><p class="mut en">On the wire each state has the prefix <code>TASK_STATE_</code>. The arrows show the usual path; an agent can also reject a task right after it is submitted.</p>
+<p class="mut pt">No JSON, cada estado tem o prefixo <code>TASK_STATE_</code>. As setas mostram o caminho usual; um agente também pode rejeitar uma task logo após o envio.</p>
 </section>
 
 <section class="slide">
 <span class="step en">Step 4 · Clarify</span><span class="step pt">Passo 4 · Esclarecer</span>
-<h2><span class="en">The agent asks a question: input-required</span><span class="pt">O agente faz uma pergunta: input-required</span></h2>
-<p class="en">Agents are not APIs: they can ask back. Note the same <code>taskId</code> in the reply.</p>
-<p class="pt">Agentes não são APIs: podem perguntar de volta. Repare no mesmo <code>taskId</code> na resposta.</p>
-<pre><code><span class="c">← remote agent</span>
-{ <span class="k">"result"</span>: { <span class="k">"kind"</span>: <span class="s">"task"</span>, <span class="k">"id"</span>: <span class="s">"task-42"</span>,
-  <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"input-required"</span>,
-    <span class="k">"message"</span>: { <span class="k">"role"</span>: <span class="s">"agent"</span>, <span class="k">"parts"</span>: [{ <span class="k">"kind"</span>: <span class="s">"text"</span>,
-      <span class="k">"text"</span>: <span class="s">"Single or double room?"</span> }] } } } }
+<h2><span class="en">The agent asks a question: input required</span><span class="pt">O agente faz uma pergunta: input required</span></h2>
+<p class="en">The client finds the question in the task and replies with the same <code>taskId</code> and <code>contextId</code>.</p>
+<p class="pt">O cliente encontra a pergunta na task e responde com o mesmo <code>taskId</code> e <code>contextId</code>.</p><pre><code><span class="c">← remote agent (GetTask result)</span>
+{ <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 2, <span class="k">"result"</span>: { <span class="k">"id"</span>: <span class="s h">"task-42"</span>, <span class="k">"contextId"</span>: <span class="s">"ctx-7"</span>,
+  <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"TASK_STATE_INPUT_REQUIRED"</span>,
+    <span class="k">"message"</span>: { <span class="k">"role"</span>: <span class="s">"ROLE_AGENT"</span>, <span class="k">"messageId"</span>: <span class="s">"m-101"</span>,
+      <span class="k">"parts"</span>: [{ <span class="k">"text"</span>: <span class="s">"Single or double room?"</span> }] } } } }
 
 <span class="c">→ client</span>
-{ <span class="k">"method"</span>: <span class="s">"message/send"</span>, <span class="k">"params"</span>: { <span class="k">"message"</span>: {
-  <span class="k">"role"</span>: <span class="s">"user"</span>, <span class="k">"taskId"</span>: <span class="s h">"task-42"</span>, <span class="k">"messageId"</span>: <span class="s">"m-002"</span>,
-  <span class="k">"parts"</span>: [{ <span class="k">"kind"</span>: <span class="s">"text"</span>, <span class="k">"text"</span>: <span class="s">"Double"</span> }] } } }</code></pre>
+{ <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 3, <span class="k">"method"</span>: <span class="s">"SendMessage"</span>, <span class="k">"params"</span>: { <span class="k">"message"</span>: {
+  <span class="k">"role"</span>: <span class="s">"ROLE_USER"</span>, <span class="k">"messageId"</span>: <span class="s">"m-002"</span>,
+  <span class="k">"taskId"</span>: <span class="s h">"task-42"</span>, <span class="k">"contextId"</span>: <span class="s">"ctx-7"</span>,
+  <span class="k">"parts"</span>: [{ <span class="k">"text"</span>: <span class="s">"Double"</span> }] } } }</code></pre>
 </section>
 
 <section class="slide">
-<span class="step en">Step 5 · Progress</span><span class="step pt">Passo 5 · Progresso</span>
-<h2><span class="en">Streaming with SSE</span><span class="pt">Streaming com SSE</span></h2>
-<p class="en">Use <code>message/stream</code> instead of <code>message/send</code>: the connection stays open and events arrive live.</p>
-<p class="pt">Use <code>message/stream</code> no lugar de <code>message/send</code>: a conexão fica aberta e os eventos chegam ao vivo.</p>
-<pre><code><span class="c">HTTP/1.1 200 OK
-Content-Type: text/event-stream</span>
+<span class="step en">Step 5 · Follow the work</span><span class="step pt">Passo 5 · Acompanhar o trabalho</span>
+<h2><span class="en">Four execution modes</span><span class="pt">Quatro modos de execução</span></h2>
+<p class="en">They all start with a message. What changes is how the client learns that the work is done.</p>
+<p class="pt">Todos começam com uma mensagem. O que muda é como o cliente descobre que o trabalho terminou.</p><div class="modes"><div class="card"><b>1. <span class="en">Synchronous</span><span class="pt">Síncrono</span></b><svg class="dg" viewBox="0 0 310 188" role="img" aria-label="The client waits for the finished task / O cliente espera a task terminar"><defs><marker id="o1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="180" class="lf"/><line x1="250" y1="34" x2="250" y2="180" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="194" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="250" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="250" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><rect x="244" y="82" width="12" height="58" rx="3" class="wk"/><text x="155.0" y="56" text-anchor="middle" class="sm">SendMessage</text><line x1="62" y1="62" x2="242" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#o1)"/><text x="155.0" y="148" text-anchor="middle" class="sm">COMPLETED</text><line x1="242" y1="154" x2="62" y2="154" stroke="#475569" stroke-width="1.6" marker-end="url(#o1)"/>
+</svg></div><div class="card"><b>2. <span class="en">Asynchronous</span><span class="pt">Assíncrono</span></b><svg class="dg" viewBox="0 0 310 198" role="img" aria-label="The client gets a task and polls it / O cliente recebe uma task e consulta"><defs><marker id="o2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="190" class="lf"/><line x1="250" y1="34" x2="250" y2="190" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="194" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="250" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="250" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><text x="155.0" y="56" text-anchor="middle" class="sm">SendMessage</text><line x1="62" y1="62" x2="242" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/><text x="155.0" y="90" text-anchor="middle" class="sm">SUBMITTED</text><line x1="242" y1="96" x2="62" y2="96" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/><text x="155.0" y="124" text-anchor="middle" class="sm">GetTask</text><line x1="62" y1="130" x2="242" y2="130" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/><text x="155.0" y="158" text-anchor="middle" class="sm">COMPLETED</text><line x1="242" y1="164" x2="62" y2="164" stroke="#475569" stroke-width="1.6" marker-end="url(#o2)"/>
+</svg></div><div class="card"><b>3. <span class="en">Streaming</span><span class="pt">Streaming</span></b><svg class="dg" viewBox="0 0 310 198" role="img" aria-label="Events arrive over one open connection / Eventos chegam por uma conexão aberta"><defs><marker id="o3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="190" class="lf"/><line x1="250" y1="34" x2="250" y2="190" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="194" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="250" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="250" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><text x="155.0" y="56" text-anchor="middle" class="sm">SendStreamingMessage</text><line x1="62" y1="62" x2="242" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#o3)"/><text x="155.0" y="90" text-anchor="middle" class="sm">statusUpdate</text><line x1="242" y1="96" x2="62" y2="96" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#o3)"/><text x="155.0" y="124" text-anchor="middle" class="sm">artifactUpdate</text><line x1="242" y1="130" x2="62" y2="130" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#o3)"/><text x="155.0" y="158" text-anchor="middle" class="sm">COMPLETED</text><line x1="242" y1="164" x2="62" y2="164" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#o3)"/>
+</svg></div><div class="card"><b>4. <span class="en">Push notification</span><span class="pt">Push notification</span></b><svg class="dg" viewBox="0 0 310 198" role="img" aria-label="The agent calls a webhook, then the client reads the task / O agente chama um webhook e o cliente lê a task"><defs><marker id="o4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="190" class="lf"/><line x1="250" y1="34" x2="250" y2="190" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="194" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="250" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="250" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><rect x="244" y="116" width="12" height="34" rx="3" class="wk"/><text x="155.0" y="56" text-anchor="middle" class="sm">SendMessage + URL</text><line x1="62" y1="62" x2="242" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#o4)"/><text x="155.0" y="90" text-anchor="middle" class="sm">SUBMITTED</text><line x1="242" y1="96" x2="62" y2="96" stroke="#475569" stroke-width="1.6" marker-end="url(#o4)"/><text x="155.0" y="158" text-anchor="middle" class="sm">POST webhook</text><line x1="242" y1="164" x2="62" y2="164" stroke="#475569" stroke-width="1.6" marker-end="url(#o4)"/>
+</svg></div></div>
+</section>
 
-data: {"result":{"kind":"status-update","taskId":"task-42","status":{"state":"working"},"final":false}}
+<section class="slide">
+<span class="step en">Execution mode 1 of 4 · Synchronous</span><span class="step pt">Modo de execução 1 de 4 · Síncrono</span>
+<h2><span class="en">Wait for the answer</span><span class="pt">Esperar pela resposta</span></h2>
+<p class="en">This is the default of <code>SendMessage</code>. The call returns when the task finishes, or when it stops to ask for input or a credential.</p>
+<p class="pt">É o padrão do <code>SendMessage</code>. A chamada retorna quando a task termina, ou quando ela para e pede uma informação ou credencial.</p><div class="cols mid"><div><svg class="dg" viewBox="0 0 440 188" role="img" aria-label="The client waits for the finished task / O cliente espera a task terminar"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="180" class="lf"/><line x1="380" y1="34" x2="380" y2="180" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="324" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="380" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="380" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><rect x="374" y="82" width="12" height="58" rx="3" class="wk"/><text x="220.0" y="56" text-anchor="middle" class="sm">SendMessage</text><line x1="62" y1="62" x2="372" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#m1)"/><text x="220.0" y="148" text-anchor="middle" class="sm">Task: COMPLETED + artifacts</text><line x1="372" y1="154" x2="62" y2="154" stroke="#475569" stroke-width="1.6" marker-end="url(#m1)"/>
+</svg></div><div><pre><code>{
+  <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 1,
+  <span class="k">"method"</span>: <span class="s h">"SendMessage"</span>,
+  <span class="k">"params"</span>: {
+    <span class="k">"message"</span>: { <span class="k">"role"</span>: <span class="s">"ROLE_USER"</span>,
+      <span class="k">"messageId"</span>: <span class="s">"m-010"</span>,
+      <span class="k">"parts"</span>: [{ <span class="k">"text"</span>: <span class="s">"Is parking free?"</span> }] },
+    <span class="k">"configuration"</span>: {
+      <span class="k">"returnImmediately"</span>: false }
+  }
+}</code></pre></div></div><p class="en"><b>Use it</b> for answers that take seconds. <b>Watch out</b> for proxy and client timeouts: a long task can outlive the HTTP request.</p>
+<p class="pt"><b>Use</b> para respostas que levam segundos. <b>Cuidado</b> com timeouts do proxy e do cliente: uma task longa pode durar mais que a requisição HTTP.</p>
+</section>
 
-data: {"result":{"kind":"status-update","taskId":"task-42","status":{"state":"working",
-      "message":{"role":"agent","parts":[{"kind":"text","text":"Checking 12 hotels..."}]}},"final":false}}
+<section class="slide">
+<span class="step en">Execution mode 2 of 4 · Asynchronous</span><span class="step pt">Modo de execução 2 de 4 · Assíncrono</span>
+<h2><span class="en">Get a task now, ask for it later</span><span class="pt">Receber a task agora, consultar depois</span></h2>
+<p class="en">With <code>returnImmediately: true</code>, the agent returns the task as soon as it is created. The client then polls with <code>GetTask</code>.</p>
+<p class="pt">Com <code>returnImmediately: true</code>, o agente devolve a task assim que ela é criada. Depois o cliente consulta com <code>GetTask</code>.</p><div class="cols mid"><div><svg class="dg" viewBox="0 0 440 266" role="img" aria-label="The client gets a task and polls it / O cliente recebe uma task e consulta"><defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="258" class="lf"/><line x1="380" y1="34" x2="380" y2="258" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="324" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="380" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="380" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><text x="220.0" y="56" text-anchor="middle" class="sm">SendMessage (returnImmediately)</text><line x1="62" y1="62" x2="372" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#m2)"/><text x="220.0" y="90" text-anchor="middle" class="sm">Task: SUBMITTED</text><line x1="372" y1="96" x2="62" y2="96" stroke="#475569" stroke-width="1.6" marker-end="url(#m2)"/><text x="220.0" y="124" text-anchor="middle" class="sm">GetTask</text><line x1="62" y1="130" x2="372" y2="130" stroke="#475569" stroke-width="1.6" marker-end="url(#m2)"/><text x="220.0" y="158" text-anchor="middle" class="sm">WORKING</text><line x1="372" y1="164" x2="62" y2="164" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m2)"/><text x="220.0" y="192" text-anchor="middle" class="sm">GetTask</text><line x1="62" y1="198" x2="372" y2="198" stroke="#475569" stroke-width="1.6" marker-end="url(#m2)"/><text x="220.0" y="226" text-anchor="middle" class="sm">COMPLETED + artifacts</text><line x1="372" y1="232" x2="62" y2="232" stroke="#475569" stroke-width="1.6" marker-end="url(#m2)"/>
+</svg></div><div><pre><code><span class="c">// in SendMessage</span>
+<span class="k">"configuration"</span>: { <span class="k">"returnImmediately"</span>: true }
 
-data: {"result":{"kind":"artifact-update","taskId":"task-42","artifact":{...}}}
+<span class="c">// later, as often as you need</span>
+{
+  <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 2,
+  <span class="k">"method"</span>: <span class="s h">"GetTask"</span>,
+  <span class="k">"params"</span>: { <span class="k">"id"</span>: <span class="s">"task-42"</span>,
+              <span class="k">"historyLength"</span>: 0 }
+}</code></pre></div></div><p class="en"><b>Use it</b> when updates are not urgent, or a firewall blocks incoming calls. <b>Watch out</b> for tight loops: increase the interval between calls.</p>
+<p class="pt"><b>Use</b> quando as atualizações não são urgentes ou um firewall bloqueia chamadas de entrada. <b>Cuidado</b> com loops apertados: aumente o intervalo entre as chamadas.</p>
+</section>
 
-data: {"result":{"kind":"status-update","taskId":"task-42","status":{"state":"completed"},"final":true}}</code></pre>
+<section class="slide">
+<span class="step en">Execution mode 3 of 4 · Streaming</span><span class="step pt">Modo de execução 3 de 4 · Streaming</span>
+<h2><span class="en">Keep one connection open</span><span class="pt">Manter uma conexão aberta</span></h2>
+<p class="en"><code>SendStreamingMessage</code> returns Server-Sent Events. Each event carries exactly one <code>task</code>, <code>message</code>, <code>statusUpdate</code> or <code>artifactUpdate</code>.</p>
+<p class="pt"><code>SendStreamingMessage</code> devolve Server-Sent Events. Cada evento traz exatamente um <code>task</code>, <code>message</code>, <code>statusUpdate</code> ou <code>artifactUpdate</code>.</p><div class="cols mid"><div><svg class="dg" viewBox="0 0 440 232" role="img" aria-label="Events arrive over one open connection / Eventos chegam por uma conexão aberta"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="224" class="lf"/><line x1="380" y1="34" x2="380" y2="224" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="324" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="380" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="380" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><text x="220.0" y="56" text-anchor="middle" class="sm">SendStreamingMessage</text><line x1="62" y1="62" x2="372" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#m3)"/><text x="220.0" y="90" text-anchor="middle" class="sm">task</text><line x1="372" y1="96" x2="62" y2="96" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m3)"/><text x="220.0" y="124" text-anchor="middle" class="sm">statusUpdate: WORKING</text><line x1="372" y1="130" x2="62" y2="130" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m3)"/><text x="220.0" y="158" text-anchor="middle" class="sm">artifactUpdate</text><line x1="372" y1="164" x2="62" y2="164" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m3)"/><text x="220.0" y="192" text-anchor="middle" class="sm">statusUpdate: COMPLETED</text><line x1="372" y1="198" x2="62" y2="198" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m3)"/>
+</svg></div><div><pre><code><span class="c">Content-Type: text/event-stream</span>
+data: {<span class="k">"jsonrpc"</span>:<span class="s">"2.0"</span>,<span class="k">"id"</span>:1,<span class="k">"result"</span>:{
+ <span class="k">"task"</span>:{<span class="k">"id"</span>:<span class="s">"task-42"</span>,<span class="k">"contextId"</span>:<span class="s">"ctx-7"</span>,
+  <span class="k">"status"</span>:{<span class="k">"state"</span>:<span class="s">"TASK_STATE_SUBMITTED"</span>}}}}
+
+data: {<span class="k">"jsonrpc"</span>:<span class="s">"2.0"</span>,<span class="k">"id"</span>:1,<span class="k">"result"</span>:{
+ <span class="k">"artifactUpdate"</span>:{<span class="k">"taskId"</span>:<span class="s">"task-42"</span>,
+  <span class="k">"contextId"</span>:<span class="s">"ctx-7"</span>,<span class="k">"artifact"</span>:{<span class="k">"artifactId"</span>:<span class="s">"a-1"</span>,
+   <span class="k">"parts"</span>:[{<span class="k">"text"</span>:<span class="s">"3 rooms found"</span>}]}}}}
+
+data: {<span class="k">"jsonrpc"</span>:<span class="s">"2.0"</span>,<span class="k">"id"</span>:1,<span class="k">"result"</span>:{
+ <span class="k">"statusUpdate"</span>:{<span class="k">"taskId"</span>:<span class="s">"task-42"</span>,
+  <span class="k">"contextId"</span>:<span class="s">"ctx-7"</span>,
+  <span class="k">"status"</span>:{<span class="k">"state"</span>:<span class="s h">"TASK_STATE_COMPLETED"</span>}}}}</code></pre></div></div><p class="en"><b>Use it</b> for live progress or text that grows. The stream closes at a terminal state. If it drops earlier, <code>SubscribeToTask</code> reconnects. Needs <code>capabilities.streaming</code>.</p>
+<p class="pt"><b>Use</b> para progresso ao vivo ou texto que cresce. O stream fecha em um estado final. Se cair antes, <code>SubscribeToTask</code> reconecta. Exige <code>capabilities.streaming</code>.</p>
+</section>
+
+<section class="slide">
+<span class="step en">Execution mode 4 of 4 · Push notification</span><span class="step pt">Modo de execução 4 de 4 · Push notification</span>
+<h2><span class="en">Let the agent call you</span><span class="pt">Deixar o agente chamar você</span></h2>
+<p class="en">The client gives a webhook URL. The agent sends a <code>POST</code> there when something important changes, so no connection stays open.</p>
+<p class="pt">O cliente informa a URL de um webhook. O agente envia um <code>POST</code> quando algo importante muda, sem manter conexão aberta.</p><div class="cols mid"><div><svg class="dg" viewBox="0 0 440 272" role="img" aria-label="The agent calls a webhook, then the client reads the task / O agente chama um webhook e o cliente lê a task"><defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="264" class="lf"/><line x1="380" y1="34" x2="380" y2="264" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="324" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="380" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="380" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><rect x="374" y="116" width="12" height="40" rx="3" class="wk"/><text x="220.0" y="56" text-anchor="middle" class="sm">SendMessage + webhook URL</text><line x1="62" y1="62" x2="372" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#m4)"/><text x="220.0" y="90" text-anchor="middle" class="sm">Task: SUBMITTED</text><line x1="372" y1="96" x2="62" y2="96" stroke="#475569" stroke-width="1.6" marker-end="url(#m4)"/><text x="220.0" y="164" text-anchor="middle" class="sm">POST webhook: COMPLETED</text><line x1="372" y1="170" x2="62" y2="170" stroke="#475569" stroke-width="1.6" marker-end="url(#m4)"/><text x="220.0" y="198" text-anchor="middle" class="sm">GetTask</text><line x1="62" y1="204" x2="372" y2="204" stroke="#475569" stroke-width="1.6" marker-end="url(#m4)"/><text x="220.0" y="232" text-anchor="middle" class="sm">Task + artifacts</text><line x1="372" y1="238" x2="62" y2="238" stroke="#475569" stroke-width="1.6" marker-end="url(#m4)"/>
+</svg></div><div><pre><code><span class="c">// in SendMessage</span>
+<span class="k">"configuration"</span>: {
+  <span class="k">"returnImmediately"</span>: true,
+  <span class="k">"taskPushNotificationConfig"</span>: {
+    <span class="k">"url"</span>: <span class="s">"https://travel.example.com/hooks/a2a"</span>,
+    <span class="k">"token"</span>: <span class="s">"per-task-random-value"</span>,
+    <span class="k">"authentication"</span>: { <span class="k">"scheme"</span>: <span class="s">"Bearer"</span> } } }
+
+<span class="c">// body the webhook receives</span>
+{ <span class="k">"statusUpdate"</span>: {
+    <span class="k">"taskId"</span>: <span class="s">"task-42"</span>, <span class="k">"contextId"</span>: <span class="s">"ctx-7"</span>,
+    <span class="k">"status"</span>: {
+      <span class="k">"state"</span>: <span class="s h">"TASK_STATE_COMPLETED"</span> } } }</code></pre></div></div><p class="en"><b>Use it</b> for jobs of minutes to days, or clients that go offline. For a task that already exists, call <code>CreateTaskPushNotificationConfig</code>. Needs <code>capabilities.pushNotifications</code>.</p>
+<p class="pt"><b>Use</b> para trabalhos de minutos a dias ou clientes que ficam offline. Para uma task que já existe, chame <code>CreateTaskPushNotificationConfig</code>. Exige <code>capabilities.pushNotifications</code>.</p>
+</section>
+
+<section class="slide">
+<span class="step en">Execution mode 4 of 4 · Push notification</span><span class="step pt">Modo de execução 4 de 4 · Push notification</span>
+<h2><span class="en">A webhook needs protection on both sides</span><span class="pt">Um webhook precisa de proteção dos dois lados</span></h2>
+<div class="cols"><div class="card b"><b><span class="en">Remote agent (sends the POST)</span><span class="pt">Agente remoto (envia o POST)</span></b><ul class="en">
+<li>Do not call any URL a client sends: that opens the door to SSRF.</li>
+<li>Use an allowlist, or verify who owns the URL.</li>
+<li>Authenticate with the scheme the client asked for.</li>
+</ul>
+<ul class="pt">
+<li>Não chame qualquer URL que o cliente enviar: isso abre a porta para SSRF.</li>
+<li>Use uma allowlist ou verifique quem é dono da URL.</li>
+<li>Autentique com o esquema que o cliente pediu.</li>
+</ul></div><div class="card"><b><span class="en">Client (owns the webhook)</span><span class="pt">Cliente (dono do webhook)</span></b><ul class="en">
+<li>Verify the signature or credential, and the <code>token</code>.</li>
+<li>Reject old timestamps and repeated event ids.</li>
+<li>Treat the POST as a hint, then confirm with <code>GetTask</code>.</li>
+</ul>
+<ul class="pt">
+<li>Verifique a assinatura ou credencial e o <code>token</code>.</li>
+<li>Rejeite timestamps antigos e ids de evento repetidos.</li>
+<li>Trate o POST como um aviso e confirme com <code>GetTask</code>.</li>
+</ul></div></div>
+</section>
+
+<section class="slide">
+<h2><span class="en">Which mode should I use?</span><span class="pt">Qual modo devo usar?</span></h2>
+<table>
+<tr><th><span class="en">Mode</span><span class="pt">Modo</span></th><th><span class="en">Who starts the update</span><span class="pt">Quem inicia a atualização</span></th><th><span class="en">Best for</span><span class="pt">Ideal para</span></th><th><span class="en">Cost</span><span class="pt">Custo</span></th></tr>
+<tr><td><span class="en"><b>Synchronous</b></span><span class="pt"><b>Síncrono</b></span></td><td><span class="en">Nobody: it is the response</span><span class="pt">Ninguém: é a própria resposta</span></td><td><span class="en">Short answers</span><span class="pt">Respostas curtas</span></td><td><span class="en">The client is blocked</span><span class="pt">O cliente fica bloqueado</span></td></tr>
+<tr><td><span class="en"><b>Asynchronous</b></span><span class="pt"><b>Assíncrono</b></span></td><td><span class="en">Client, with <code>GetTask</code></span><span class="pt">Cliente, com <code>GetTask</code></span></td><td><span class="en">Background work, simple clients</span><span class="pt">Trabalho em segundo plano, clientes simples</span></td><td><span class="en">Extra calls, later news</span><span class="pt">Mais chamadas, notícia atrasada</span></td></tr>
+<tr><td><b>Streaming</b></td><td><span class="en">Agent, over the open connection</span><span class="pt">Agente, pela conexão aberta</span></td><td><span class="en">Live progress on a screen</span><span class="pt">Progresso ao vivo na tela</span></td><td><span class="en">One open connection per client</span><span class="pt">Uma conexão aberta por cliente</span></td></tr>
+<tr><td><b>Push notification</b></td><td><span class="en">Agent, with a <code>POST</code></span><span class="pt">Agente, com um <code>POST</code></span></td><td><span class="en">Very long jobs, offline clients</span><span class="pt">Trabalhos muito longos, clientes offline</span></td><td><span class="en">A public, secured webhook</span><span class="pt">Um webhook público e protegido</span></td></tr>
+</table><p class="en">Modes combine: stream while the screen is open, and register a webhook for when it closes. <code>GetTask</code> works as a fallback in every case that has a task.</p>
+<p class="pt">Os modos se combinam: use streaming com a tela aberta e registre um webhook para quando ela fechar. <code>GetTask</code> serve de reserva sempre que existe uma task.</p>
 </section>
 
 <section class="slide">
 <span class="step en">Step 6 · Result</span><span class="step pt">Passo 6 · Resultado</span>
 <h2><span class="en">The final answer is an Artifact</span><span class="pt">A resposta final é um Artifact</span></h2>
 <p class="en">Messages are conversation. <b>Artifacts</b> are the deliverable: a booking, a report, a file.</p>
-<p class="pt">Messages são a conversa. <b>Artifacts</b> são a entrega: uma reserva, um relatório, um arquivo.</p>
-<pre><code>{
+<p class="pt">Messages são a conversa. <b>Artifacts</b> são a entrega: uma reserva, um relatório, um arquivo.</p><pre><code>{
+  <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 4,
   <span class="k">"result"</span>: {
-    <span class="k">"kind"</span>: <span class="s">"task"</span>, <span class="k">"id"</span>: <span class="s">"task-42"</span>,
-    <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"completed"</span> },
+    <span class="k">"id"</span>: <span class="s">"task-42"</span>, <span class="k">"contextId"</span>: <span class="s">"ctx-7"</span>,
+    <span class="k">"status"</span>: { <span class="k">"state"</span>: <span class="s h">"TASK_STATE_COMPLETED"</span> },
     <span class="k">"artifacts"</span>: [{
       <span class="k">"artifactId"</span>: <span class="s">"a-1"</span>,
       <span class="k">"name"</span>: <span class="s">"booking-confirmation"</span>,
-      <span class="k">"parts"</span>: [{ <span class="k">"kind"</span>: <span class="s">"data"</span>,
-        <span class="k">"data"</span>: { <span class="k">"hotel"</span>: <span class="s">"Hotel Lisboa"</span>, <span class="k">"nights"</span>: 2, <span class="k">"code"</span>: <span class="s">"X7Q2"</span> } }]
+      <span class="k">"parts"</span>: [{
+        <span class="k">"data"</span>: { <span class="k">"hotel"</span>: <span class="s">"Hotel Lisboa"</span>, <span class="k">"nights"</span>: 2, <span class="k">"code"</span>: <span class="s">"X7Q2"</span> },
+        <span class="k">"mediaType"</span>: <span class="s">"application/json"</span> }]
     }]
   }
 }</code></pre>
 </section>
 
 <section class="slide">
-<span class="step en">Long tasks</span><span class="step pt">Tarefas longas</span>
-<h2><span class="en">Push notifications and polling</span><span class="pt">Push notifications e polling</span></h2>
-<p class="en">If the task takes minutes or hours, do not hold a connection open.</p>
-<p class="pt">Se a tarefa leva minutos ou horas, não mantenha uma conexão aberta.</p>
-<pre><code><span class="c">// client registers a webhook, remote agent calls it on each change</span>
-{ <span class="k">"method"</span>: <span class="s">"tasks/pushNotificationConfig/set"</span>,
-  <span class="k">"params"</span>: { <span class="k">"taskId"</span>: <span class="s">"task-42"</span>,
-    <span class="k">"pushNotificationConfig"</span>: { <span class="k">"url"</span>: <span class="s">"https://travel.example.com/hooks/a2a"</span> } } }
-
-<span class="c">// or the client simply asks later, and can cancel</span>
-{ <span class="k">"method"</span>: <span class="s">"tasks/get"</span>,    <span class="k">"params"</span>: { <span class="k">"id"</span>: <span class="s">"task-42"</span> } }
-{ <span class="k">"method"</span>: <span class="s">"tasks/cancel"</span>, <span class="k">"params"</span>: { <span class="k">"id"</span>: <span class="s">"task-42"</span> } }</code></pre>
+<h2><span class="en">Changing a finished result</span><span class="pt">Mudar um resultado já concluído</span></h2>
+<p class="en"><code>task-42</code> is complete and cannot restart. To change the booking, send a message in the same context and point to the old task.</p>
+<p class="pt">A <code>task-42</code> terminou e não pode recomeçar. Para mudar a reserva, envie uma message no mesmo contexto e aponte para a task antiga.</p><pre><code>{ <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: 5, <span class="k">"method"</span>: <span class="s">"SendMessage"</span>, <span class="k">"params"</span>: { <span class="k">"message"</span>: {
+  <span class="k">"role"</span>: <span class="s">"ROLE_USER"</span>, <span class="k">"messageId"</span>: <span class="s">"m-003"</span>,
+  <span class="k">"contextId"</span>: <span class="s h">"ctx-7"</span>,
+  <span class="k">"referenceTaskIds"</span>: [<span class="s h">"task-42"</span>],
+  <span class="k">"parts"</span>: [{ <span class="k">"text"</span>: <span class="s">"Add one more night"</span> }] } } }</code></pre><p class="en">If the agent needs to work on it, it creates a new task in <code>ctx-7</code>. The old result stays intact, and several follow-ups can run in parallel.</p>
+<p class="pt">Se precisar trabalhar no pedido, o agente cria uma nova task em <code>ctx-7</code>. O resultado antigo fica intacto, e vários pedidos podem correr em paralelo.</p>
 </section>
 
 <section class="slide">
 <h2><span class="en">The full flow</span><span class="pt">O fluxo completo</span></h2>
-<pre class="seq"><code>Client                                   Remote agent
-  |-- GET /.well-known/agent-card.json ---->|   <span class="c">1 discover</span>
-  |<------------- Agent Card --------------|
-  |-- message/send "Book a room..." ------->|   <span class="c">2 request</span>
-  |<-- Task task-42 (working) --------------|   <span class="c">3 task</span>
-  |<-- input-required "Single or double?" --|   <span class="c">4 clarify</span>
-  |-- message/send "Double" (task-42) ----->|
-  |<-- status-update: working... -----------|   <span class="c">5 progress (SSE)</span>
-  |<-- artifact-update: confirmation -------|   <span class="c">6 result</span>
-  |<-- status-update: completed (final) ----|</code></pre>
-<p class="mut en">The client never saw how the hotel agent works inside. That is the point.</p>
+<div class="full"><svg class="dg" viewBox="0 0 620 334" role="img" aria-label="The whole exchange, from the card to the artifact / A troca completa, do card ao artifact"><defs><marker id="ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<line x1="60" y1="34" x2="60" y2="326" class="lf"/><line x1="560" y1="34" x2="560" y2="326" class="lf"/><rect x="4" y="4" width="112" height="28" rx="7" class="bx ca"/><text x="60" y="23" text-anchor="middle" class="wt en">Client</text><text x="60" y="23" text-anchor="middle" class="wt pt">Cliente</text><rect x="504" y="4" width="112" height="28" rx="7" class="bx ra"/><text x="560" y="23" text-anchor="middle" class="wt en">Remote agent</text><text x="560" y="23" text-anchor="middle" class="wt pt">Agente remoto</text><text x="310.0" y="56" text-anchor="middle" class="sm">GET /.well-known/agent-card.json</text><line x1="62" y1="62" x2="552" y2="62" stroke="#475569" stroke-width="1.6" marker-end="url(#ff)"/><text x="310.0" y="90" text-anchor="middle" class="sm">Agent Card</text><line x1="552" y1="96" x2="62" y2="96" stroke="#475569" stroke-width="1.6" marker-end="url(#ff)"/><text x="310.0" y="124" text-anchor="middle" class="sm">SendMessage: "Book a room..."</text><line x1="62" y1="130" x2="552" y2="130" stroke="#475569" stroke-width="1.6" marker-end="url(#ff)"/><text x="310.0" y="158" text-anchor="middle" class="sm">task-42: WORKING</text><line x1="552" y1="164" x2="62" y2="164" stroke="#475569" stroke-width="1.6" marker-end="url(#ff)"/><text x="310.0" y="192" text-anchor="middle" class="sm">GetTask</text><line x1="62" y1="198" x2="552" y2="198" stroke="#475569" stroke-width="1.6" marker-end="url(#ff)"/><text x="310.0" y="226" text-anchor="middle" class="sm">INPUT_REQUIRED: "Single or double room?"</text><line x1="552" y1="232" x2="62" y2="232" stroke="#475569" stroke-width="1.6" marker-end="url(#ff)"/><text x="310.0" y="260" text-anchor="middle" class="sm">SendMessage: "Double" (task-42)</text><line x1="62" y1="266" x2="552" y2="266" stroke="#475569" stroke-width="1.6" marker-end="url(#ff)"/><text x="310.0" y="294" text-anchor="middle" class="sm">COMPLETED + booking-confirmation</text><line x1="552" y1="300" x2="62" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#ff)"/>
+</svg></div><p class="mut en">The client never saw how the hotel agent works inside. That is the point.</p>
 <p class="mut pt">O cliente nunca viu como o agente de hotéis funciona por dentro. Esse é o ponto.</p>
 </section>
 
 <section class="slide">
 <h2><span class="en">Security in one slide</span><span class="pt">Segurança em um slide</span></h2>
 <ul class="en">
-<li>Always TLS; authenticate with OAuth 2.0/OIDC or API keys declared in the card.</li>
+<li>Always TLS; authenticate with OAuth 2.0/OIDC or API keys declared in the card. Credentials go in HTTP headers, never in the message.</li>
 <li>Verify signed Agent Cards before trusting them.</li>
 <li>Treat remote agent output as <b>untrusted input</b> (prompt injection).</li>
 <li>Scope tokens per skill; cap delegation depth to avoid loops.</li>
-<li>Use <code>input-required</code> for human approval of risky actions.</li>
+<li>Use <code>INPUT_REQUIRED</code> for human approval of risky actions.</li>
 </ul>
 <ul class="pt">
-<li>Sempre TLS; autentique com OAuth 2.0/OIDC ou chaves de API declaradas no card.</li>
+<li>Sempre TLS; autentique com OAuth 2.0/OIDC ou chaves de API declaradas no card. Credenciais vão nos headers HTTP, nunca na message.</li>
 <li>Verifique Agent Cards assinados antes de confiar neles.</li>
 <li>Trate a saída do agente remoto como <b>entrada não confiável</b> (prompt injection).</li>
 <li>Limite tokens por skill; limite a profundidade de delegação para evitar loops.</li>
-<li>Use <code>input-required</code> para aprovação humana em ações arriscadas.</li>
+<li>Use <code>INPUT_REQUIRED</code> para aprovação humana em ações arriscadas.</li>
 </ul>
 </section>
 
 <section class="slide">
+<h2><span class="en">Reading older examples: 0.3 and 1.0</span><span class="pt">Lendo exemplos antigos: 0.3 e 1.0</span></h2>
+<table>
+<tr><th></th><th>A2A 0.3</th><th>A2A 1.0</th></tr>
+<tr><td><span class="en">Methods</span><span class="pt">Métodos</span></td><td><code>message/send</code>, <code>tasks/get</code></td><td><code>SendMessage</code>, <code>GetTask</code></td></tr>
+<tr><td><span class="en">States</span><span class="pt">Estados</span></td><td><code>"input-required"</code></td><td><code>"TASK_STATE_INPUT_REQUIRED"</code></td></tr>
+<tr><td>Parts</td><td><code>{"kind": "text", "text": "..."}</code></td><td><code>{"text": "..."}</code></td></tr>
+<tr><td><span class="en">Stream events</span><span class="pt">Eventos do stream</span></td><td><code>"kind": "status-update"</code>, <code>"final"</code></td><td><code>"statusUpdate": {...}</code></td></tr>
+<tr><td><span class="en">Address in the card</span><span class="pt">Endereço no card</span></td><td><code>url</code></td><td><code>supportedInterfaces[]</code></td></tr>
+</table><p class="en">Send the header <code>A2A-Version: 1.0</code> on every request. An agent that receives no version must assume 0.3.</p>
+<p class="pt">Envie o header <code>A2A-Version: 1.0</code> em toda requisição. Um agente que não recebe a versão deve assumir 0.3.</p>
+</section>
+
+<section class="slide">
 <h2><span class="en">Recap</span><span class="pt">Resumo</span></h2>
-<ol class="en"><li>Discover the agent via its <b>Agent Card</b>.</li><li>Send a <b>Message</b> to its endpoint.</li><li>Track the work as a <b>Task</b> with states.</li><li>Follow progress by streaming, webhook or polling.</li><li>Receive results as <b>Artifacts</b>.</li></ol>
-<ol class="pt"><li>Descubra o agente pelo <b>Agent Card</b>.</li><li>Envie uma <b>Message</b> ao endpoint dele.</li><li>Acompanhe o trabalho como uma <b>Task</b> com estados.</li><li>Siga o progresso por streaming, webhook ou polling.</li><li>Receba os resultados como <b>Artifacts</b>.</li></ol>
-<p><a style="color:var(--acc)" href="https://a2a-protocol.org" target="_blank" rel="noopener">a2a-protocol.org</a></p>
+<ol class="en"><li>Discover the agent via its <b>Agent Card</b>.</li><li>Send a <b>Message</b> to its endpoint.</li><li>Track the work as a <b>Task</b> with states.</li><li>Pick an execution mode: synchronous, asynchronous, streaming or push notification.</li><li>Receive results as <b>Artifacts</b>.</li></ol>
+<ol class="pt"><li>Descubra o agente pelo <b>Agent Card</b>.</li><li>Envie uma <b>Message</b> ao endpoint dele.</li><li>Acompanhe o trabalho como uma <b>Task</b> com estados.</li><li>Escolha um modo de execução: síncrono, assíncrono, streaming ou push notification.</li><li>Receba os resultados como <b>Artifacts</b>.</li></ol>
+<p class="src"><b><span class="en">Sources</span><span class="pt">Fontes</span>:</b> <a style="color:var(--acc)" href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener">A2A specification</a> · <a style="color:var(--acc)" href="https://a2a-protocol.org/latest/topics/life-of-a-task/" target="_blank" rel="noopener">Life of a Task</a> · <a style="color:var(--acc)" href="https://a2a-protocol.org/latest/topics/streaming-and-async/" target="_blank" rel="noopener">Streaming &amp; Async</a> · <a style="color:var(--acc)" href="https://a2a-protocol.org/latest/topics/agent-discovery/" target="_blank" rel="noopener">Agent Discovery</a> · <a style="color:var(--acc)" href="https://a2a-protocol.org/latest/topics/enterprise-ready/" target="_blank" rel="noopener">Enterprise Features</a> · <a style="color:var(--acc)" href="https://a2a-protocol.org/latest/whats-new-v1/" target="_blank" rel="noopener">What's New in v1.0</a></p>
+<p><a style="color:var(--acc)" href="a2a-lab.html"><span class="en">Practice: run the local A2A lab →</span><span class="pt">Pratique: rode o laboratório A2A local →</span></a></p>
 <p><a style="color:var(--acc)" id="back" href="../">← AI Agent Engineering</a></p>
 </section>
 
